@@ -4990,7 +4990,7 @@ listing = [
 ]
 
 [example.notes]
-"dot_bytes.arm64.gcc" = [['zip1', 'the bytes of x become 16 bits wide'], ['sxtl ', 'and those of w'], ['mul ', 'multiply'], ['saddw ', 'make them 32 bits wide and add']]
+"dot_bytes.arm64.gcc" = [['zip1', 'make x 16 bits wide'], ['sxtl ', 'and w'], ['mul ', 'multiply'], ['saddw ', 'make it 32 bits wide, and add']]
 "dot_bytes_usdot.arm64.gcc" = [['usdot', '16 products, added in fours']]
 
 [[measure]]
