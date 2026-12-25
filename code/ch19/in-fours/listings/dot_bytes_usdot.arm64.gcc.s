@@ -12,7 +12,7 @@ dot_bytes:
 .L4:
     ldr     q30, [x0, x3]
     ldr     q29, [x1, x3]
-    usdot   v31.4s, v30.16b, v29.16b
+    usdot   v31.4s, v30.16b, v29.16b  // 16 products, added in fours
     add     x3, x3, 16
     cmp     x4, x3
     bne     .L4
