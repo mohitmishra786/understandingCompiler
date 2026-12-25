@@ -2184,6 +2184,7 @@ dir = "ch09/exercises/4-too-many-steps"
 solution = "ch09/solutions/4-too-many-steps"
 title = "Too many steps"
 forbid = ['\bpragma\b']
+refused = true
 
 [[exercise]]
 id = "09-5"
@@ -3198,6 +3199,10 @@ listing = [
     { name = "fill_past", source = "c/past.c", expect = [{ has = ['movntdq'] }] },
 ]
 
+[example.notes]
+"send_price.x86-64.gcc" = [['movnti', 'the price, past the cache'], ['sfence', 'wait until it has arrived'], ['mov ', 'then the flag']]
+"clock_now.x86-64.gcc" = [['lfence', 'first finish what is above'], ['rdtsc', 'the time in edx and eax'], ['sal', 'put the two halves together']]
+
 [[measure]]
 dir = "ch13/past-the-cache"
 output = "fence-times.txt"
@@ -3880,6 +3885,7 @@ dir = "ch15/exercises/5-same-in-both"
 solution = "ch15/solutions/5-same-in-both"
 title = "One result from both builds"
 check = "check.sh"
+no_explorer = "a whole program, and the page builds libraries"
 
 [[example]]
 id = "16-01"
@@ -4979,9 +4985,13 @@ idea = "An instruction for sums of products of bytes makes the widening unnecess
 explorer = [["c/dot.c", "gcc", "-O3 -mavxvnni -fno-unroll-loops"], ["c/dot.c", "clang", "-O3 -mavxvnni -fno-unroll-loops"]]
 listing = [
     { name = "dot_bytes", source = "c/dot.c", flags = "-O3", targets = ["x86-64", "arm64"], compilers = ["gcc"] },
-    { name = "dot_bytes_vnni", function = "dot_bytes", source = "c/dot.c", flags = "-O3 -mavxvnni -fno-unroll-loops", expect = [{ has = ['vpdpbusd'] }] },
+    { name = "dot_bytes_vnni", function = "dot_bytes", source = "c/dot.c", flags = "-O3 -mavxvnni -fno-unroll-loops", expect = [{ has = ['vpdpbusd'], only = ["gcc"] }] },
     { name = "dot_bytes_usdot", function = "dot_bytes", source = "c/dot.c", flags = "-O3 -march=armv8.6-a", targets = ["arm64"], compilers = ["gcc"], expect = [{ has = ['usdot'] }] },
 ]
+
+[example.notes]
+"dot_bytes.arm64.gcc" = [['zip1', 'the bytes of x become 16 bits wide'], ['sxtl ', 'and those of w'], ['mul ', 'multiply'], ['saddw ', 'make them 32 bits wide and add']]
+"dot_bytes_usdot.arm64.gcc" = [['usdot', '16 products, added in fours']]
 
 [[measure]]
 dir = "ch19/in-fours"

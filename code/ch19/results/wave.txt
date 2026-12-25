@@ -1,0 +1,6 @@
+$ gcc -O2 show.c c/wave.c -o show && ./show
+   n    products   loads, one by    loads, array  steps
+                             one
+   4          64             128              32     10
+  32       32768           65536            2048     94
+ 256    16777216        33554432          131072    766

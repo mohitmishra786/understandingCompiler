@@ -17,7 +17,8 @@ widened again and added. `vpdpbusd` on x86-64 and `usdot` on Arm64 take four pai
 of bytes for each sum of 32 bits, multiply them and add all four products to the
 sum. Nothing has to be widened, because the wide result is part of the instruction.
 
-The compiler finds this by itself in a plain loop, if it may use the instruction.
+GCC finds this by itself in a plain loop, if it may use the instruction. Clang 23.1.8
+takes `vpdpwssd` on x86-64, which needs numbers of 16 bits, so it still widens.
 
 ## Answer
 
