@@ -11,5 +11,5 @@ int main(void)
     for (unsigned i = 0; i < sizeof x; i++)
         x[i] = (unsigned char)(i * 37), w[i] = (signed char)(i % 251 - 125);
     bench_header();
-    bench("one product", go, 0, 200.0 * sizeof x);
+    bench("64 products", go, 0, 200.0 * sizeof x / 64);
 }
