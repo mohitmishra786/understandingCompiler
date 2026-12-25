@@ -28,11 +28,19 @@ def load():
         if unknown := set(ex["notes"]) - stems:
             sys.exit(f"{ex['dir']}: notes for listings that do not exist: {sorted(unknown)}")
     for ex in table.get("exercise", []):  # the listing of a solution lies next to the starter
+        starters = [p.name for p in sorted((CODE / ex["dir"]).iterdir()) if p.suffix in COMPILERS and p.name != "test.c"]
+        if starters:
+            ex.setdefault("explorer", [[name, tool, FLAGS[tool]] for name in starters for tool in COMPILERS[pathlib.Path(name).suffix]])
         for item in ex.setdefault("listing", []):
             item.setdefault("function", item["name"])
             item.setdefault("compilers", COMPILERS[pathlib.Path(item["source"]).suffix])
             item.setdefault("targets", ["x86-64"])
     return table
+
+
+def linked(table):
+    """The examples and exercises that Compiler Explorer can open."""
+    return [e for e in table["example"] + table.get("exercise", []) if "explorer" in e]
 
 
 def here(entry):

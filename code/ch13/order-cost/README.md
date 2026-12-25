@@ -22,4 +22,4 @@ On Arm64 release and `seq_cst` are both `stlr`, and acquire and `seq_cst` are bo
 The store with `memory_order_seq_cst` on x86-64.
 
 <!-- explorer -->
-[Open this example in Compiler Explorer](https://godbolt.org/clientstate/eNqtkt1Kw0AQhV9lGW9aSYVEUIk%2Fr%2BADGAnL7BAXNjvp%2Fkgk9N3NmqRiLb3QkpsNc%2Fg%2BOJwBPHmv2XooXwbQCso8AyNtE2VDUAJCBp6jw%2FRzoS2aqEg8%2BKBk4Fbj1dtTZSv7zloJH9hR7cjIntRqutfaBnEZOBPp0a%2FFIObDlKa%2BMxp1WKVIn4mWWnYfNTtFbkGt78XuUEHS05kUCfVL4Wlbow%2FnUMyoSVHZRDAs1dGiZEhsRyE6uyi%2BwnuDDKdK2sMlbqN29F%2F4jDmAHyvnD%2FAfxYw7Q247bch9bxGwyW%2BK8cRdmEYKm%2BdCbMb5PWJ%2BC7tsyWHabHGd350Iv47fJ9vbEA8%3D)
+[Open this example in Compiler Explorer](https://godbolt.org/clientstate/eNqtk81qwzAQhF9lUS9JcBLsQlvcn3tPfYC6GCFtE1H9ONK6uIS8e6XaMSUNOTTBF5sdf7MMO1sWMATlbGDl65Ypyco8Y5rbVctXyEomWMaCa71IH1fKCt1KhIdAkpMzSizWT5Wt7KdTEgI5j7VHzTuUk35eK0swI5dBeummsIVh0Kuxa7QSiiZJ0mVg0Dj%2FVTsv0e9R03vYHVogD3ghi4T6YxFwU4tAl7AYUL1FZRNBOy6PBsUpsT1S6%2B3e4kc8OnA6FdII52LTKo%2FnwgfMAfxYOP%2BAHwSznMEzBbDcIDQ%2BAuJpgo7nCbTmkdmvkgG3EoQzjdLoAxj%2BgVGAENJ%2F7h0ULWC2%2FLWtiNfdmrOjGDD9trEV4wpjc5hY5TdFHLmG%2Bkqx%2BUsB81iWR5Hfsl2214nUsOI6vzshfovPN273T2o%3D)

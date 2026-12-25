@@ -1,13 +1,14 @@
-"""Compiler Explorer links for the examples.
+"""Compiler Explorer links for the examples and the exercises.
 
 Usage: python3 tools/explorer.py           open every link that changed
        python3 tools/explorer.py --all     open every link
 
-A link holds the source, the compilers and the flags, and stores nothing on
-the server. gen_index.py writes the links into INDEX.md and the READMEs. This
-script compiles every pane through the service, one example at a time in
-three threads, and remembers the result in explorer.json, so that unchanged
-examples are not sent again.
+A long link holds the source, the compilers and the flags, and stores nothing
+on the server. gen_index.py writes these links into INDEX.md and the READMEs.
+This script compiles every pane through the service, one example at a time in
+three threads. Then it asks the service for a short link, which can be
+printed. explorer.json keeps the short links, so that unchanged examples are
+not sent again.
 """
 import base64
 import concurrent.futures as futures
@@ -38,7 +39,8 @@ def whole(path):
     for line in path.read_text().splitlines():
         own = re.match(r'#include "(.+)"', line)
         if own:
-            yield from whole(path.parent / own[1])
+            header = path.parent / own[1]
+            yield from whole(header if header.exists() else CODE / "common" / own[1])
         else:
             yield line
 
@@ -84,6 +86,14 @@ def fetch(url, body=None):
             time.sleep(max(wait, int(asked) if asked.isdigit() else 0))
 
 
+def shorten(example):
+    """The same address for the same content, however often one asks."""
+    short = json.loads(fetch(f"{SITE}/api/shortener", panes(example))[1])["url"]
+    if not re.fullmatch(rf"{SITE}/z/\w+", short):
+        raise ValueError(f"{short} is not a short link")
+    return short
+
+
 def check(example):
     """Open the page, then compile each pane the way the page does."""
     problems = []
@@ -109,17 +119,27 @@ def check(example):
 
 
 def main():
-    linked = [e for e in examples.load()["example"] if "explorer" in e]
+    linked = examples.linked(examples.load())
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     now = {e["id"]: digest(e) for e in linked}
-    todo = [e for e in linked if "--all" in sys.argv or cache.get(e["id"]) != now[e["id"]]]
+    todo = [e for e in linked if "--all" in sys.argv or cache.get(e["id"], {}).get("content") != now[e["id"]]]
     bad = 0
+
+    def visit(example):
+        problems, short = check(example), None
+        if not problems:
+            try:
+                short = shorten(example)
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
+                problems.append(f"no short link: {e}")
+        return problems, short
+
     with futures.ThreadPoolExecutor(3) as pool:
-        for e, result in zip(todo, pool.map(check, todo)):
-            print(f"{e['id']}: {'; '.join(result) or 'opens and compiles'}")
+        for e, (result, short) in zip(todo, pool.map(visit, todo)):
+            print(f"{e['id']}: {'; '.join(result) or f'opens and compiles, {short}'}", flush=True)
             bad += bool(result)
             if not result:
-                cache[e["id"]] = now[e["id"]]
+                cache[e["id"]] = {"content": now[e["id"]], "short": short}
     cache = {k: v for k, v in sorted(cache.items()) if k in now}
     CACHE.write_text(json.dumps(cache, indent=1) + "\n")
     print(f"checked {len(todo)} of {len(linked)} links, {bad} problems")

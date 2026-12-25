@@ -142,7 +142,7 @@ jobs:
 
   explorer:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Open the Compiler Explorer links that changed
@@ -152,3 +152,5 @@ jobs:
         with:
           name: explorer
           path: code/explorer.json
+      - name: Compare the short links with the committed ones
+        run: git diff --exit-code code/explorer.json

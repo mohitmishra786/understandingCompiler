@@ -1,4 +1,4 @@
-# The code of Understanding Compiler Optimization
+# The code of How Compilers Optimize Your Code
 
 Every example is a small folder with one question in it. [INDEX.md](INDEX.md)
 lists them all. This folder needs nothing outside itself.
