@@ -14,13 +14,13 @@ dot_bytes:
     ldr     q30, [x0, x3]
     ldr     q28, [x1, x3]
     add     x3, x3, 16
-    zip1    v29.16b, v30.16b, v27.16b
+    zip1    v29.16b, v30.16b, v27.16b  // make x 16 bits wide
     zip2    v30.16b, v30.16b, v27.16b
-    sxtl    v26.8h, v28.8b
+    sxtl    v26.8h, v28.8b        // and w
     sxtl2   v28.8h, v28.16b
-    mul     v29.8h, v29.8h, v26.8h
+    mul     v29.8h, v29.8h, v26.8h  // multiply
     mul     v30.8h, v30.8h, v28.8h
-    saddw   v31.4s, v31.4s, v29.4h
+    saddw   v31.4s, v31.4s, v29.4h  // make it 32 bits wide, and add
     saddw2  v31.4s, v31.4s, v29.8h
     saddw   v31.4s, v31.4s, v30.4h
     saddw2  v31.4s, v31.4s, v30.8h
