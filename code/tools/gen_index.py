@@ -59,9 +59,10 @@ for e in sorted(table["example"], key=lambda e: e["id"]):
     for item in e["listing"]:
         if not re.search(rf"\b{re.escape(item['function'])}\b", called) and not item.get("untested"):
             problems.append(f"{e['dir']}: no test names {item['function']}")
-out += ["", "# Exercises", "", "| Exercise | Task | Solution |", "|---|---|---|"]
+out += ["", "# Exercises", "", "| Exercise | Task | Solution | Try it |", "|---|---|---|---|"]
 for x in sorted(table.get("exercise", []), key=lambda x: x["id"]):
-    out.append(f"| {x['id']} | [{x['title']}]({x['dir']}/) | [solution]({x['solution']}/) |")
+    out.append(f"| {x['id']} | [{x['title']}]({x['dir']}/) | [solution]({x['solution']}/) | "
+               + (f"[open]({explorer.link(x)}) |" if "explorer" in x else "|"))
 write(CODE / "INDEX.md", "\n".join(out) + "\n")
 print("\n".join(problems))
 print(f"{len(table['example'])} examples, {len(table.get('exercise', []))} exercises, {len(problems)} problems")

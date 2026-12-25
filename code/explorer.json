@@ -1,183 +1,1094 @@
 {
- "01-01": "4f361fca4931eb0b",
- "01-02": "50ef58b0f95900d8",
- "01-03": "f5a068589d5ef835",
- "01-04": "6289979daebc83e6",
- "01-05": "59453a5feddbb3aa",
- "01-06": "4db52ae01e4d0c49",
- "01-07": "0c8bec5bc5ed431e",
- "01-08": "4f7ea21bf3e205d8",
- "01-09": "6bc708e2f53f1a0d",
- "01-10": "062578994eafbb12",
- "01-11": "a43578f26f2bc6fb",
- "01-12": "a79fcc8a4bf7431c",
- "01-13": "4b22669fe9b8f08c",
- "01-14": "c06005cd91e64822",
- "02-01": "2c90547fbd0563d6",
- "02-02": "fd5ceeaf148dfb30",
- "02-03": "3c48bd8328661362",
- "02-04": "62f5e16b138b8bdf",
- "02-05": "a7b2807b02e8964b",
- "02-06": "4e91f36965ab1c38",
- "02-07": "bbd89058728beb84",
- "02-08": "8ac6812b8e4000b6",
- "02-09": "4cd26d952153768b",
- "03-01": "cdddeadfdb301bd5",
- "03-02": "d24bfc2d46265f4c",
- "03-03": "7f56c40ad021e5a3",
- "03-04": "e2913a1d80663b24",
- "03-05": "dce6d9ae3dea8573",
- "03-06": "b747bf9d68b246dd",
- "03-07": "ab3e65f91d091af9",
- "03-08": "ed1eda23db21f839",
- "03-09": "70163d7e0294dcb7",
- "03-10": "75bbc15297fa6f62",
- "03-11": "7c61831d591fed4c",
- "03-12": "d911d65dc377d6d9",
- "04-01": "80eaeb7ed7629df6",
- "04-02": "62cc5eb20386ca4a",
- "04-03": "088fa8717b2681ff",
- "04-04": "d531148ef19184d3",
- "04-05": "e7b4384c0c5eb4f6",
- "04-06": "7a7ca5bcaa30c371",
- "04-07": "ef12cd9c8a72caa7",
- "04-08": "30d01e7dd534fdd9",
- "04-09": "da52af6edf032d4a",
- "04-10": "a748499e824d0c21",
- "04-11": "1b145325840964db",
- "04-12": "fb00015ea78e36ab",
- "05-01": "ccfc1da2ea504cdb",
- "05-02": "5c18313fb79cab79",
- "05-03": "0aa243b3b0b072fa",
- "05-04": "b6e1c28e37bea6cb",
- "05-05": "168d42f722e7f2b5",
- "05-06": "060b34ed99dfaae5",
- "05-07": "ee8ab02861eba548",
- "05-08": "a71d10cba1d72d48",
- "05-09": "15d31c136b52af83",
- "05-10": "b76e4821ebf69b98",
- "05-11": "7a2a6ee48fa81c4a",
- "06-01": "6d137eae5c53741b",
- "06-02": "fa87be688d815f0a",
- "06-03": "52a902a1a0a8f973",
- "06-04": "141b8a6bcbd94575",
- "06-05": "45eb334c062e1d89",
- "06-06": "6d06c3edcfeed823",
- "06-07": "1ad5c3fe7c0f7aa6",
- "06-08": "eb5020d6e8180e21",
- "06-09": "aa686d4550d13608",
- "06-10": "1db5af18760a84c4",
- "06-11": "da2011ff156e083b",
- "06-12": "d252c659308a7b84",
- "07-01": "779c356c2ff73720",
- "07-02": "ce09c75c875108b5",
- "07-03": "3aad2f8f91f241d7",
- "07-04": "320bb277046d87f1",
- "07-05": "4e8df1cf77d2995f",
- "07-06": "0353d7a22f488296",
- "07-07": "70d56b4df784c141",
- "07-08": "3e8fe517caf4120f",
- "07-09": "5ce254c8876adb91",
- "07-10": "daa3b00c4be108e4",
- "07-11": "e8d5296d33911b2c",
- "07-12": "7493c609615665f3",
- "07-13": "d399876d1f077d79",
- "08-01": "c783b61362d11a6a",
- "08-02": "87f6a1117ed108d5",
- "08-03": "20ce61c26dd3ba2f",
- "08-04": "3cdcef1f09a11906",
- "08-05": "fa813be1a6fa91d0",
- "08-06": "a70c6465021d2c01",
- "08-07": "f7b0e2e9e50e918a",
- "08-08": "35c56476a7f2b1b6",
- "08-09": "ac7e06f5cdcf3b90",
- "08-10": "baa9655f88f5b5d3",
- "08-11": "fc8412d8570dc188",
- "08-12": "5d3d36baf967e9cc",
- "09-01": "daf8024aa8504ce1",
- "09-02": "b35956df522acc36",
- "09-03": "89f2ee12af5cf107",
- "09-04": "089a1def71292998",
- "09-05": "c4e8b5b716dcf551",
- "09-06": "4489ff89e799dce5",
- "09-07": "deedf73145cae887",
- "09-08": "e7332e0bec79a4bc",
- "09-09": "03088e573ac8ea39",
- "09-10": "b0bd62efd1dc2277",
- "09-12": "bb20920c8f76eb8a",
- "10-01": "16e914bd3319bd3c",
- "10-02": "35165386bccddea8",
- "10-03": "3b8993a5439d5fab",
- "10-04": "87bdced713c88dd9",
- "10-05": "5428f9cdca97d0ea",
- "10-06": "740efa54b3911fdf",
- "10-07": "2ca92e9345da59ad",
- "10-08": "105c057210ea2f53",
- "10-09": "6645701c1a506a51",
- "10-10": "f3f64e19d92156f8",
- "11-01": "25da65b68d5ca043",
- "11-02": "9b6ee4e00c6eb06e",
- "11-03": "0644bd29885544b6",
- "11-04": "3c1d71c8a3d784ea",
- "11-05": "2d1800f5a63fe3aa",
- "11-06": "583fab735b28176f",
- "11-07": "149400426e78c9c4",
- "11-08": "c4bed472385fd178",
- "11-09": "8e008084c88e8e7c",
- "11-10": "bd7ee6b62c313908",
- "11-11": "632e8610810653e7",
- "11-12": "16db5a8c62194c03",
- "12-01": "20f541f1d08f062e",
- "12-02": "9727b87ad6b9010c",
- "12-03": "0465d22f57d09d0a",
- "12-04": "c3a3fabaea3046ef",
- "12-05": "992320f3ce5ee05e",
- "12-06": "463a4f8a7846d236",
- "12-07": "08340435a77a6085",
- "12-08": "7b75180d1772d570",
- "12-09": "00ba00efe9191a1f",
- "12-10": "253ff7ef6757318f",
- "12-11": "d6305f6635733d42",
- "12-12": "f0afc9720bac8227",
- "13-01": "e3fb6ddcb6e5be70",
- "13-02": "bf5fdc0d7b58cb9f",
- "13-03": "947971e8a6aa7e80",
- "13-04": "a9271f70d70fcca9",
- "13-05": "4b01c0e535860080",
- "13-06": "f322d326ee4ec2cd",
- "13-07": "2b42c409bf3d3569",
- "13-08": "2fceeeac688d87d1",
- "13-09": "e1a67136a60857cc",
- "13-10": "d0d0d4009107c0ba",
- "13-11": "5293e343e69b4b2d",
- "13-12": "8b18c3c0416b731e",
- "14-01": "e6195e3df2f36079",
- "14-02": "61d6ffd183529216",
- "14-06": "c91ec8f9fcd9df83",
- "14-07": "b7e710b8a995bc2c",
- "14-08": "a1338711416a949c",
- "14-09": "17956919e8e05089",
- "14-10": "6fdc94de7ad575d9",
- "15-01": "4ed0bf1d1a78bee9",
- "15-05": "ea6bcbfb9a5bda3f",
- "15-06": "ef5e066780cce6fc",
- "15-09": "dd73ab1cb74d2a64",
- "15-10": "ec504106baf3bc2f",
- "15-11": "95f0582568d137fe",
- "15-12": "7c2a00f24d20b4a4",
- "16-01": "5fa669a232a189c9",
- "16-08": "551666f543d07090",
- "17-03": "7d6fea951e710493",
- "17-08": "fb22fc3d8c899ce7",
- "17-11": "e96955ea6f53037f",
- "18-02": "3db742a0eb330884",
- "18-04": "b1a69e7b33ffffed",
- "18-05": "1d18fae2cbd5537b",
- "18-06": "9e1226e7ea7bf6e2",
- "18-07": "8d8ed5e6c993f322",
- "18-10": "2544e451c00cf1af",
- "19-01": "9c71a0acb2a268ce",
- "19-02": "a8419d835085305b",
- "19-06": "adbf709c0b89781a",
- "B-01": "ed35f3e48ae66287"
+ "01-01": {
+  "content": "4f361fca4931eb0b",
+  "short": "https://godbolt.org/z/nMs6TYKGs"
+ },
+ "01-02": {
+  "content": "50ef58b0f95900d8",
+  "short": "https://godbolt.org/z/fchhThWW5"
+ },
+ "01-03": {
+  "content": "f5a068589d5ef835",
+  "short": "https://godbolt.org/z/Yco9dfz4c"
+ },
+ "01-04": {
+  "content": "6289979daebc83e6",
+  "short": "https://godbolt.org/z/TWqrje6Wh"
+ },
+ "01-05": {
+  "content": "59453a5feddbb3aa",
+  "short": "https://godbolt.org/z/jPrvfhe7x"
+ },
+ "01-06": {
+  "content": "4db52ae01e4d0c49",
+  "short": "https://godbolt.org/z/z1xs4bjs8"
+ },
+ "01-07": {
+  "content": "0c8bec5bc5ed431e",
+  "short": "https://godbolt.org/z/rPovEMx61"
+ },
+ "01-08": {
+  "content": "4f7ea21bf3e205d8",
+  "short": "https://godbolt.org/z/En4j4bY8Y"
+ },
+ "01-09": {
+  "content": "6bc708e2f53f1a0d",
+  "short": "https://godbolt.org/z/c5jM16x94"
+ },
+ "01-10": {
+  "content": "062578994eafbb12",
+  "short": "https://godbolt.org/z/151GrqebP"
+ },
+ "01-11": {
+  "content": "a43578f26f2bc6fb",
+  "short": "https://godbolt.org/z/eM8j1bePs"
+ },
+ "01-12": {
+  "content": "a79fcc8a4bf7431c",
+  "short": "https://godbolt.org/z/hj8MGfxW7"
+ },
+ "01-13": {
+  "content": "4b22669fe9b8f08c",
+  "short": "https://godbolt.org/z/bdosseqY1"
+ },
+ "01-14": {
+  "content": "c06005cd91e64822",
+  "short": "https://godbolt.org/z/jb5frvfYK"
+ },
+ "01-3": {
+  "content": "95678a8480cb5ff0",
+  "short": "https://godbolt.org/z/ojYEbTz3h"
+ },
+ "01-4": {
+  "content": "2b3d15fbbcb9ec61",
+  "short": "https://godbolt.org/z/495xxWrKr"
+ },
+ "02-01": {
+  "content": "2c90547fbd0563d6",
+  "short": "https://godbolt.org/z/PToEE38ea"
+ },
+ "02-02": {
+  "content": "fd5ceeaf148dfb30",
+  "short": "https://godbolt.org/z/edqM9YdPz"
+ },
+ "02-03": {
+  "content": "3c48bd8328661362",
+  "short": "https://godbolt.org/z/n3jobPWWj"
+ },
+ "02-04": {
+  "content": "62f5e16b138b8bdf",
+  "short": "https://godbolt.org/z/69KsWWxK8"
+ },
+ "02-05": {
+  "content": "a7b2807b02e8964b",
+  "short": "https://godbolt.org/z/8Mncvf1Yd"
+ },
+ "02-06": {
+  "content": "4e91f36965ab1c38",
+  "short": "https://godbolt.org/z/7433nn9nx"
+ },
+ "02-07": {
+  "content": "bbd89058728beb84",
+  "short": "https://godbolt.org/z/133z3M7os"
+ },
+ "02-08": {
+  "content": "8ac6812b8e4000b6",
+  "short": "https://godbolt.org/z/hE4xWMMMP"
+ },
+ "02-09": {
+  "content": "4cd26d952153768b",
+  "short": "https://godbolt.org/z/ejvPvPh1e"
+ },
+ "02-1": {
+  "content": "094991756ef6ae25",
+  "short": "https://godbolt.org/z/bhshcf4TK"
+ },
+ "02-2": {
+  "content": "886d35f63ced571c",
+  "short": "https://godbolt.org/z/e5vd4MvhM"
+ },
+ "02-3": {
+  "content": "d09f6d2319d0697a",
+  "short": "https://godbolt.org/z/7G5PxP76r"
+ },
+ "02-4": {
+  "content": "fc83b61ec30b5ac7",
+  "short": "https://godbolt.org/z/e5GqWT9a7"
+ },
+ "03-01": {
+  "content": "cdddeadfdb301bd5",
+  "short": "https://godbolt.org/z/afe134q69"
+ },
+ "03-02": {
+  "content": "d24bfc2d46265f4c",
+  "short": "https://godbolt.org/z/7GWjhWEbq"
+ },
+ "03-03": {
+  "content": "7f56c40ad021e5a3",
+  "short": "https://godbolt.org/z/36W1MdoaE"
+ },
+ "03-04": {
+  "content": "e2913a1d80663b24",
+  "short": "https://godbolt.org/z/KdbqbrzEE"
+ },
+ "03-05": {
+  "content": "dce6d9ae3dea8573",
+  "short": "https://godbolt.org/z/aGrcxen9o"
+ },
+ "03-06": {
+  "content": "b747bf9d68b246dd",
+  "short": "https://godbolt.org/z/xMWY6e896"
+ },
+ "03-07": {
+  "content": "ab3e65f91d091af9",
+  "short": "https://godbolt.org/z/Wb8bo378r"
+ },
+ "03-08": {
+  "content": "ed1eda23db21f839",
+  "short": "https://godbolt.org/z/eY1nqcvYY"
+ },
+ "03-09": {
+  "content": "70163d7e0294dcb7",
+  "short": "https://godbolt.org/z/bd8T39P63"
+ },
+ "03-1": {
+  "content": "dcb91bf005c5b13c",
+  "short": "https://godbolt.org/z/MWoKMGn9P"
+ },
+ "03-10": {
+  "content": "75bbc15297fa6f62",
+  "short": "https://godbolt.org/z/fnj6dc514"
+ },
+ "03-11": {
+  "content": "7c61831d591fed4c",
+  "short": "https://godbolt.org/z/Trbnsjva7"
+ },
+ "03-12": {
+  "content": "d911d65dc377d6d9",
+  "short": "https://godbolt.org/z/589EYTEWb"
+ },
+ "03-2": {
+  "content": "1b0a396492513287",
+  "short": "https://godbolt.org/z/MareM1GqT"
+ },
+ "03-3": {
+  "content": "8663264e2647a401",
+  "short": "https://godbolt.org/z/jjo4bsjM1"
+ },
+ "03-4": {
+  "content": "66d8f2a8e6d8fee5",
+  "short": "https://godbolt.org/z/o373d1xv9"
+ },
+ "04-01": {
+  "content": "80eaeb7ed7629df6",
+  "short": "https://godbolt.org/z/ocfhzxeTh"
+ },
+ "04-02": {
+  "content": "62cc5eb20386ca4a",
+  "short": "https://godbolt.org/z/q56fe4YEh"
+ },
+ "04-03": {
+  "content": "088fa8717b2681ff",
+  "short": "https://godbolt.org/z/xWvazv1nd"
+ },
+ "04-04": {
+  "content": "d531148ef19184d3",
+  "short": "https://godbolt.org/z/MaTv63nb7"
+ },
+ "04-05": {
+  "content": "e7b4384c0c5eb4f6",
+  "short": "https://godbolt.org/z/onbvPbEP6"
+ },
+ "04-06": {
+  "content": "7a7ca5bcaa30c371",
+  "short": "https://godbolt.org/z/xEoG53drn"
+ },
+ "04-07": {
+  "content": "ef12cd9c8a72caa7",
+  "short": "https://godbolt.org/z/7qE616v8o"
+ },
+ "04-08": {
+  "content": "30d01e7dd534fdd9",
+  "short": "https://godbolt.org/z/7v3GqP3x7"
+ },
+ "04-09": {
+  "content": "da52af6edf032d4a",
+  "short": "https://godbolt.org/z/GEhMfj9YE"
+ },
+ "04-1": {
+  "content": "94dc62775febcf69",
+  "short": "https://godbolt.org/z/evM9nsYca"
+ },
+ "04-10": {
+  "content": "a748499e824d0c21",
+  "short": "https://godbolt.org/z/dv7sT67Ta"
+ },
+ "04-11": {
+  "content": "1b145325840964db",
+  "short": "https://godbolt.org/z/8vhaePKK8"
+ },
+ "04-12": {
+  "content": "fb00015ea78e36ab",
+  "short": "https://godbolt.org/z/v838hMrqv"
+ },
+ "04-2": {
+  "content": "d6c9927f2023bbf4",
+  "short": "https://godbolt.org/z/6GE11caEK"
+ },
+ "04-3": {
+  "content": "b99750ecfc17d11a",
+  "short": "https://godbolt.org/z/6nnEceb8q"
+ },
+ "04-4": {
+  "content": "3b1b7a45c3e7dd8c",
+  "short": "https://godbolt.org/z/fxx3x9oYf"
+ },
+ "04-5": {
+  "content": "0b09a620d73c05ae",
+  "short": "https://godbolt.org/z/M443xPhKM"
+ },
+ "05-01": {
+  "content": "ccfc1da2ea504cdb",
+  "short": "https://godbolt.org/z/h9Px3sq7v"
+ },
+ "05-02": {
+  "content": "5c18313fb79cab79",
+  "short": "https://godbolt.org/z/Mfx1fE8c3"
+ },
+ "05-03": {
+  "content": "0aa243b3b0b072fa",
+  "short": "https://godbolt.org/z/Yqxqebj6f"
+ },
+ "05-04": {
+  "content": "b6e1c28e37bea6cb",
+  "short": "https://godbolt.org/z/17M4nW6nW"
+ },
+ "05-05": {
+  "content": "168d42f722e7f2b5",
+  "short": "https://godbolt.org/z/dbnvdKahY"
+ },
+ "05-06": {
+  "content": "060b34ed99dfaae5",
+  "short": "https://godbolt.org/z/GEYTva81P"
+ },
+ "05-07": {
+  "content": "ee8ab02861eba548",
+  "short": "https://godbolt.org/z/bv5z7Y8zn"
+ },
+ "05-08": {
+  "content": "a71d10cba1d72d48",
+  "short": "https://godbolt.org/z/oj49b7rTE"
+ },
+ "05-09": {
+  "content": "15d31c136b52af83",
+  "short": "https://godbolt.org/z/dz88GhTr8"
+ },
+ "05-1": {
+  "content": "f1aae9fb32648ad1",
+  "short": "https://godbolt.org/z/19qzhnEPW"
+ },
+ "05-10": {
+  "content": "b76e4821ebf69b98",
+  "short": "https://godbolt.org/z/PhMooK5eq"
+ },
+ "05-11": {
+  "content": "7a2a6ee48fa81c4a",
+  "short": "https://godbolt.org/z/qnxfWjEY3"
+ },
+ "05-2": {
+  "content": "5bdc39f35a8b45a0",
+  "short": "https://godbolt.org/z/TsfnG3Ec6"
+ },
+ "05-3": {
+  "content": "d278e6f3efff9b75",
+  "short": "https://godbolt.org/z/vhzchvGfz"
+ },
+ "05-4": {
+  "content": "243465cef32613e3",
+  "short": "https://godbolt.org/z/YTKo48s9s"
+ },
+ "05-5": {
+  "content": "f701fc0a782dee14",
+  "short": "https://godbolt.org/z/q5jb4oWzv"
+ },
+ "06-01": {
+  "content": "6d137eae5c53741b",
+  "short": "https://godbolt.org/z/fecPGr59E"
+ },
+ "06-02": {
+  "content": "fa87be688d815f0a",
+  "short": "https://godbolt.org/z/W6Mobn9vr"
+ },
+ "06-03": {
+  "content": "52a902a1a0a8f973",
+  "short": "https://godbolt.org/z/jTM8PY4Gc"
+ },
+ "06-04": {
+  "content": "141b8a6bcbd94575",
+  "short": "https://godbolt.org/z/3hbfKTaEf"
+ },
+ "06-05": {
+  "content": "45eb334c062e1d89",
+  "short": "https://godbolt.org/z/qd5s6qK1v"
+ },
+ "06-06": {
+  "content": "6d06c3edcfeed823",
+  "short": "https://godbolt.org/z/4rGvbrnnv"
+ },
+ "06-07": {
+  "content": "1ad5c3fe7c0f7aa6",
+  "short": "https://godbolt.org/z/r6Gr37foj"
+ },
+ "06-08": {
+  "content": "eb5020d6e8180e21",
+  "short": "https://godbolt.org/z/1aG15db54"
+ },
+ "06-09": {
+  "content": "aa686d4550d13608",
+  "short": "https://godbolt.org/z/x4a645zPx"
+ },
+ "06-1": {
+  "content": "6c7c6deca07f0d56",
+  "short": "https://godbolt.org/z/Mer53sMqq"
+ },
+ "06-10": {
+  "content": "1db5af18760a84c4",
+  "short": "https://godbolt.org/z/j1aaT5jGj"
+ },
+ "06-11": {
+  "content": "da2011ff156e083b",
+  "short": "https://godbolt.org/z/35hr1vooK"
+ },
+ "06-12": {
+  "content": "d252c659308a7b84",
+  "short": "https://godbolt.org/z/5o3od4b4o"
+ },
+ "06-2": {
+  "content": "937c3c54eb548b51",
+  "short": "https://godbolt.org/z/x89EvYfe4"
+ },
+ "06-3": {
+  "content": "2b9fc604c89756ca",
+  "short": "https://godbolt.org/z/bnE7dsq7Y"
+ },
+ "06-4": {
+  "content": "5cf37b71854727d1",
+  "short": "https://godbolt.org/z/xj19r88dP"
+ },
+ "06-5": {
+  "content": "ebe13c859f68e2fc",
+  "short": "https://godbolt.org/z/87Tj7zY61"
+ },
+ "07-01": {
+  "content": "779c356c2ff73720",
+  "short": "https://godbolt.org/z/r48bxo1a6"
+ },
+ "07-02": {
+  "content": "ce09c75c875108b5",
+  "short": "https://godbolt.org/z/4M41axv9r"
+ },
+ "07-03": {
+  "content": "3aad2f8f91f241d7",
+  "short": "https://godbolt.org/z/3K9Y977aq"
+ },
+ "07-04": {
+  "content": "320bb277046d87f1",
+  "short": "https://godbolt.org/z/71ao9G87s"
+ },
+ "07-05": {
+  "content": "4e8df1cf77d2995f",
+  "short": "https://godbolt.org/z/T55esEY4j"
+ },
+ "07-06": {
+  "content": "0353d7a22f488296",
+  "short": "https://godbolt.org/z/YKnG55T4r"
+ },
+ "07-07": {
+  "content": "70d56b4df784c141",
+  "short": "https://godbolt.org/z/5eM64W3a6"
+ },
+ "07-08": {
+  "content": "3e8fe517caf4120f",
+  "short": "https://godbolt.org/z/6nW7K8rrv"
+ },
+ "07-09": {
+  "content": "5ce254c8876adb91",
+  "short": "https://godbolt.org/z/Kfdr15xEv"
+ },
+ "07-1": {
+  "content": "f65a453317093c98",
+  "short": "https://godbolt.org/z/9nov9exeG"
+ },
+ "07-10": {
+  "content": "daa3b00c4be108e4",
+  "short": "https://godbolt.org/z/9ejbj7811"
+ },
+ "07-11": {
+  "content": "e8d5296d33911b2c",
+  "short": "https://godbolt.org/z/zzas3xche"
+ },
+ "07-12": {
+  "content": "7493c609615665f3",
+  "short": "https://godbolt.org/z/f78Yx8nco"
+ },
+ "07-13": {
+  "content": "d399876d1f077d79",
+  "short": "https://godbolt.org/z/3b684YEjc"
+ },
+ "07-2": {
+  "content": "27ac7c5d7f99fcc5",
+  "short": "https://godbolt.org/z/objdfxEjM"
+ },
+ "07-3": {
+  "content": "b6b3ca1c2c74a6fb",
+  "short": "https://godbolt.org/z/xTxbccWEa"
+ },
+ "07-4": {
+  "content": "6442ec14a0507f5d",
+  "short": "https://godbolt.org/z/dT5bxTvxa"
+ },
+ "07-5": {
+  "content": "5dfe56216de12091",
+  "short": "https://godbolt.org/z/adT6ro44G"
+ },
+ "08-01": {
+  "content": "c783b61362d11a6a",
+  "short": "https://godbolt.org/z/adab4nGe9"
+ },
+ "08-02": {
+  "content": "87f6a1117ed108d5",
+  "short": "https://godbolt.org/z/YoE7b8nP5"
+ },
+ "08-03": {
+  "content": "20ce61c26dd3ba2f",
+  "short": "https://godbolt.org/z/eT1PsPcab"
+ },
+ "08-04": {
+  "content": "3cdcef1f09a11906",
+  "short": "https://godbolt.org/z/eGEf6nWj1"
+ },
+ "08-05": {
+  "content": "fa813be1a6fa91d0",
+  "short": "https://godbolt.org/z/EqMfdE7T4"
+ },
+ "08-06": {
+  "content": "a70c6465021d2c01",
+  "short": "https://godbolt.org/z/E66xcd4c7"
+ },
+ "08-07": {
+  "content": "f7b0e2e9e50e918a",
+  "short": "https://godbolt.org/z/YqvKh6f73"
+ },
+ "08-08": {
+  "content": "35c56476a7f2b1b6",
+  "short": "https://godbolt.org/z/Mr7feTqsx"
+ },
+ "08-09": {
+  "content": "ac7e06f5cdcf3b90",
+  "short": "https://godbolt.org/z/G9jnMfdd5"
+ },
+ "08-1": {
+  "content": "30c7e3a827924196",
+  "short": "https://godbolt.org/z/MqxxacK7q"
+ },
+ "08-10": {
+  "content": "baa9655f88f5b5d3",
+  "short": "https://godbolt.org/z/Y8oq1EGsW"
+ },
+ "08-11": {
+  "content": "fc8412d8570dc188",
+  "short": "https://godbolt.org/z/88r4hf3s6"
+ },
+ "08-12": {
+  "content": "5d3d36baf967e9cc",
+  "short": "https://godbolt.org/z/eqzx9Ehqz"
+ },
+ "08-2": {
+  "content": "9ca5af42487c8f1a",
+  "short": "https://godbolt.org/z/bo9KTh6q8"
+ },
+ "08-3": {
+  "content": "bee44e71e762cd25",
+  "short": "https://godbolt.org/z/56db4hden"
+ },
+ "08-4": {
+  "content": "8885303472740b5a",
+  "short": "https://godbolt.org/z/qv6Ybz37j"
+ },
+ "08-5": {
+  "content": "b924b8d30870120c",
+  "short": "https://godbolt.org/z/qPx48fTKM"
+ },
+ "09-01": {
+  "content": "daf8024aa8504ce1",
+  "short": "https://godbolt.org/z/fGP8q83qa"
+ },
+ "09-02": {
+  "content": "b35956df522acc36",
+  "short": "https://godbolt.org/z/3jE44hbPx"
+ },
+ "09-03": {
+  "content": "89f2ee12af5cf107",
+  "short": "https://godbolt.org/z/1TxqKPGK3"
+ },
+ "09-04": {
+  "content": "089a1def71292998",
+  "short": "https://godbolt.org/z/x5e4dxs1x"
+ },
+ "09-05": {
+  "content": "c4e8b5b716dcf551",
+  "short": "https://godbolt.org/z/T871rzjYd"
+ },
+ "09-06": {
+  "content": "4489ff89e799dce5",
+  "short": "https://godbolt.org/z/TW8zeq3W3"
+ },
+ "09-07": {
+  "content": "deedf73145cae887",
+  "short": "https://godbolt.org/z/o4YYrz8aa"
+ },
+ "09-08": {
+  "content": "e7332e0bec79a4bc",
+  "short": "https://godbolt.org/z/7YsY6dGsP"
+ },
+ "09-09": {
+  "content": "03088e573ac8ea39",
+  "short": "https://godbolt.org/z/8Pz4qz4x9"
+ },
+ "09-1": {
+  "content": "0793455ba4f3a0dc",
+  "short": "https://godbolt.org/z/MWo164aYq"
+ },
+ "09-10": {
+  "content": "b0bd62efd1dc2277",
+  "short": "https://godbolt.org/z/bEWW1qxz4"
+ },
+ "09-12": {
+  "content": "bb20920c8f76eb8a",
+  "short": "https://godbolt.org/z/zYP3ava1o"
+ },
+ "09-2": {
+  "content": "6fd202f0851827c9",
+  "short": "https://godbolt.org/z/61n1YvheE"
+ },
+ "09-3": {
+  "content": "8101f05d1b485a0b",
+  "short": "https://godbolt.org/z/hvsdYPxox"
+ },
+ "09-4": {
+  "content": "e32e4315acbfde50",
+  "short": "https://godbolt.org/z/dGovja5o8"
+ },
+ "09-5": {
+  "content": "c58b065208eeb453",
+  "short": "https://godbolt.org/z/no79Wa7Gb"
+ },
+ "10-01": {
+  "content": "16e914bd3319bd3c",
+  "short": "https://godbolt.org/z/E6jsn7vnx"
+ },
+ "10-02": {
+  "content": "35165386bccddea8",
+  "short": "https://godbolt.org/z/6WMGedsoT"
+ },
+ "10-03": {
+  "content": "3b8993a5439d5fab",
+  "short": "https://godbolt.org/z/38r6ofPYa"
+ },
+ "10-04": {
+  "content": "87bdced713c88dd9",
+  "short": "https://godbolt.org/z/x3f17hM8d"
+ },
+ "10-05": {
+  "content": "5428f9cdca97d0ea",
+  "short": "https://godbolt.org/z/bYcPY3ax8"
+ },
+ "10-06": {
+  "content": "740efa54b3911fdf",
+  "short": "https://godbolt.org/z/nbedYvT3z"
+ },
+ "10-07": {
+  "content": "2ca92e9345da59ad",
+  "short": "https://godbolt.org/z/anb51Wrj8"
+ },
+ "10-08": {
+  "content": "105c057210ea2f53",
+  "short": "https://godbolt.org/z/dW41fxe6q"
+ },
+ "10-09": {
+  "content": "6645701c1a506a51",
+  "short": "https://godbolt.org/z/6zax8scd1"
+ },
+ "10-1": {
+  "content": "b1404d1495c3fd2f",
+  "short": "https://godbolt.org/z/4jMT7q3M3"
+ },
+ "10-10": {
+  "content": "f3f64e19d92156f8",
+  "short": "https://godbolt.org/z/zoEr1a9cd"
+ },
+ "10-2": {
+  "content": "066ce961a7e28600",
+  "short": "https://godbolt.org/z/j3zbvvKo6"
+ },
+ "10-3": {
+  "content": "66bb4b6eb29f126d",
+  "short": "https://godbolt.org/z/91WrG4Tfv"
+ },
+ "10-4": {
+  "content": "a4dd169f14bd24af",
+  "short": "https://godbolt.org/z/xMaTdhffK"
+ },
+ "10-5": {
+  "content": "6d6befc047802761",
+  "short": "https://godbolt.org/z/jjqGee8PY"
+ },
+ "11-01": {
+  "content": "25da65b68d5ca043",
+  "short": "https://godbolt.org/z/EddbeEbMf"
+ },
+ "11-02": {
+  "content": "9b6ee4e00c6eb06e",
+  "short": "https://godbolt.org/z/K3W4fvTqG"
+ },
+ "11-03": {
+  "content": "0644bd29885544b6",
+  "short": "https://godbolt.org/z/o77bK85nx"
+ },
+ "11-04": {
+  "content": "3c1d71c8a3d784ea",
+  "short": "https://godbolt.org/z/xjaGbxa16"
+ },
+ "11-05": {
+  "content": "2d1800f5a63fe3aa",
+  "short": "https://godbolt.org/z/9W8f3fhcr"
+ },
+ "11-06": {
+  "content": "583fab735b28176f",
+  "short": "https://godbolt.org/z/nP38rMKvT"
+ },
+ "11-07": {
+  "content": "149400426e78c9c4",
+  "short": "https://godbolt.org/z/eocTMvx45"
+ },
+ "11-08": {
+  "content": "c4bed472385fd178",
+  "short": "https://godbolt.org/z/chYfhW991"
+ },
+ "11-09": {
+  "content": "8e008084c88e8e7c",
+  "short": "https://godbolt.org/z/d16es7Mhr"
+ },
+ "11-1": {
+  "content": "b92f55c48bee2d29",
+  "short": "https://godbolt.org/z/nPe41TrEd"
+ },
+ "11-10": {
+  "content": "bd7ee6b62c313908",
+  "short": "https://godbolt.org/z/5rrsE41rG"
+ },
+ "11-11": {
+  "content": "632e8610810653e7",
+  "short": "https://godbolt.org/z/nj4E7sbMs"
+ },
+ "11-12": {
+  "content": "16db5a8c62194c03",
+  "short": "https://godbolt.org/z/vvh7v9r8W"
+ },
+ "11-2": {
+  "content": "98ac481149740f63",
+  "short": "https://godbolt.org/z/1xaqjcbxK"
+ },
+ "11-3": {
+  "content": "9e0d8959726e7a3b",
+  "short": "https://godbolt.org/z/fzz3d7Y1s"
+ },
+ "11-4": {
+  "content": "d881653458bdbe09",
+  "short": "https://godbolt.org/z/s3f5hdjMo"
+ },
+ "11-5": {
+  "content": "4761fbf912f7d718",
+  "short": "https://godbolt.org/z/TxdPnanKj"
+ },
+ "12-01": {
+  "content": "20f541f1d08f062e",
+  "short": "https://godbolt.org/z/zz98dPn1s"
+ },
+ "12-02": {
+  "content": "9727b87ad6b9010c",
+  "short": "https://godbolt.org/z/9MGzPMevY"
+ },
+ "12-03": {
+  "content": "0465d22f57d09d0a",
+  "short": "https://godbolt.org/z/zP189aMEs"
+ },
+ "12-04": {
+  "content": "c3a3fabaea3046ef",
+  "short": "https://godbolt.org/z/TW8EGsffq"
+ },
+ "12-05": {
+  "content": "992320f3ce5ee05e",
+  "short": "https://godbolt.org/z/b46bdjahE"
+ },
+ "12-06": {
+  "content": "463a4f8a7846d236",
+  "short": "https://godbolt.org/z/qoqnb8WrK"
+ },
+ "12-07": {
+  "content": "08340435a77a6085",
+  "short": "https://godbolt.org/z/c38e51sT1"
+ },
+ "12-08": {
+  "content": "7b75180d1772d570",
+  "short": "https://godbolt.org/z/WjGzr6ajr"
+ },
+ "12-09": {
+  "content": "00ba00efe9191a1f",
+  "short": "https://godbolt.org/z/KnbGePnsd"
+ },
+ "12-1": {
+  "content": "3e1612c36913d3e2",
+  "short": "https://godbolt.org/z/W6Ko81edK"
+ },
+ "12-10": {
+  "content": "253ff7ef6757318f",
+  "short": "https://godbolt.org/z/9aEchd4xT"
+ },
+ "12-11": {
+  "content": "d6305f6635733d42",
+  "short": "https://godbolt.org/z/PYE77sYKe"
+ },
+ "12-12": {
+  "content": "f0afc9720bac8227",
+  "short": "https://godbolt.org/z/odsWdGGx8"
+ },
+ "12-2": {
+  "content": "e0a761fb980795f4",
+  "short": "https://godbolt.org/z/Y5jo5ff15"
+ },
+ "12-3": {
+  "content": "00807e5902524f5c",
+  "short": "https://godbolt.org/z/3a9Y5s7PE"
+ },
+ "12-4": {
+  "content": "9556d0a90f105bc2",
+  "short": "https://godbolt.org/z/zvn6Tfhjd"
+ },
+ "12-5": {
+  "content": "ee055f0c9530550f",
+  "short": "https://godbolt.org/z/6WM13e1KK"
+ },
+ "13-01": {
+  "content": "e3fb6ddcb6e5be70",
+  "short": "https://godbolt.org/z/1hxhd1v9v"
+ },
+ "13-02": {
+  "content": "bf5fdc0d7b58cb9f",
+  "short": "https://godbolt.org/z/cdacef6dn"
+ },
+ "13-03": {
+  "content": "947971e8a6aa7e80",
+  "short": "https://godbolt.org/z/h6n3E7qxv"
+ },
+ "13-04": {
+  "content": "a9271f70d70fcca9",
+  "short": "https://godbolt.org/z/GMM9vYzEv"
+ },
+ "13-05": {
+  "content": "4b01c0e535860080",
+  "short": "https://godbolt.org/z/9KvsEGx8n"
+ },
+ "13-06": {
+  "content": "7897a8eeb7762172",
+  "short": "https://godbolt.org/z/G9scT4nq4"
+ },
+ "13-07": {
+  "content": "2b42c409bf3d3569",
+  "short": "https://godbolt.org/z/vKvd6zeW6"
+ },
+ "13-08": {
+  "content": "2fceeeac688d87d1",
+  "short": "https://godbolt.org/z/6nfTd6s9a"
+ },
+ "13-09": {
+  "content": "e1a67136a60857cc",
+  "short": "https://godbolt.org/z/r7Y4zbdc5"
+ },
+ "13-1": {
+  "content": "675e5baf6aeb9047",
+  "short": "https://godbolt.org/z/q5jjnh6dh"
+ },
+ "13-10": {
+  "content": "d0d0d4009107c0ba",
+  "short": "https://godbolt.org/z/vzY1Mr4d8"
+ },
+ "13-11": {
+  "content": "5293e343e69b4b2d",
+  "short": "https://godbolt.org/z/f7Ph7Y7cq"
+ },
+ "13-12": {
+  "content": "8b18c3c0416b731e",
+  "short": "https://godbolt.org/z/6rjb8cYGh"
+ },
+ "13-13": {
+  "content": "a5aad060eb486906",
+  "short": "https://godbolt.org/z/qzE869oeG"
+ },
+ "13-2": {
+  "content": "508bc4737376e92d",
+  "short": "https://godbolt.org/z/dzf3T46ce"
+ },
+ "13-3": {
+  "content": "d498cbe18eaba272",
+  "short": "https://godbolt.org/z/KoYeqfvh1"
+ },
+ "13-4": {
+  "content": "0141ac6360fdda6c",
+  "short": "https://godbolt.org/z/6MvdnK7zb"
+ },
+ "13-5": {
+  "content": "25d39f9377f44a77",
+  "short": "https://godbolt.org/z/3o8Ybanns"
+ },
+ "14-01": {
+  "content": "e6195e3df2f36079",
+  "short": "https://godbolt.org/z/zo98Y46ET"
+ },
+ "14-02": {
+  "content": "61d6ffd183529216",
+  "short": "https://godbolt.org/z/6qacM8Yv8"
+ },
+ "14-06": {
+  "content": "c91ec8f9fcd9df83",
+  "short": "https://godbolt.org/z/bob9oWo9z"
+ },
+ "14-07": {
+  "content": "b7e710b8a995bc2c",
+  "short": "https://godbolt.org/z/aqo5Tahz4"
+ },
+ "14-08": {
+  "content": "a1338711416a949c",
+  "short": "https://godbolt.org/z/rcdG614nn"
+ },
+ "14-09": {
+  "content": "17956919e8e05089",
+  "short": "https://godbolt.org/z/P7E1h8W38"
+ },
+ "14-1": {
+  "content": "f83d4553255460c2",
+  "short": "https://godbolt.org/z/1TGc3qPhP"
+ },
+ "14-10": {
+  "content": "6fdc94de7ad575d9",
+  "short": "https://godbolt.org/z/G6e46qsYW"
+ },
+ "14-2": {
+  "content": "88d0da3b363264f4",
+  "short": "https://godbolt.org/z/Y36z4Y8rr"
+ },
+ "14-3": {
+  "content": "aaefc0c4a8205ce5",
+  "short": "https://godbolt.org/z/T4x6bsd39"
+ },
+ "14-4": {
+  "content": "4275cd9f6f465a39",
+  "short": "https://godbolt.org/z/7EWT59dfM"
+ },
+ "14-5": {
+  "content": "72f69c6ddbd630d5",
+  "short": "https://godbolt.org/z/acM6soheh"
+ },
+ "15-01": {
+  "content": "4ed0bf1d1a78bee9",
+  "short": "https://godbolt.org/z/hn6hP7jcW"
+ },
+ "15-05": {
+  "content": "ea6bcbfb9a5bda3f",
+  "short": "https://godbolt.org/z/q3j4W65ME"
+ },
+ "15-06": {
+  "content": "ef5e066780cce6fc",
+  "short": "https://godbolt.org/z/8rx8xooK9"
+ },
+ "15-09": {
+  "content": "dd73ab1cb74d2a64",
+  "short": "https://godbolt.org/z/8693dPM8K"
+ },
+ "15-1": {
+  "content": "b7b376f86e92f756",
+  "short": "https://godbolt.org/z/aaxb4KMYW"
+ },
+ "15-10": {
+  "content": "ec504106baf3bc2f",
+  "short": "https://godbolt.org/z/7PYnbr61x"
+ },
+ "15-11": {
+  "content": "95f0582568d137fe",
+  "short": "https://godbolt.org/z/7Y6a5hdGo"
+ },
+ "15-12": {
+  "content": "7c2a00f24d20b4a4",
+  "short": "https://godbolt.org/z/f6xzPo4vb"
+ },
+ "15-2": {
+  "content": "1b999a4f5e92dc2b",
+  "short": "https://godbolt.org/z/hfqGjnMb8"
+ },
+ "15-3": {
+  "content": "a6e2ebb52490c3a9",
+  "short": "https://godbolt.org/z/e38Pdxv89"
+ },
+ "15-4": {
+  "content": "58f7a18de12cc433",
+  "short": "https://godbolt.org/z/asxY1dT9n"
+ },
+ "16-01": {
+  "content": "5fa669a232a189c9",
+  "short": "https://godbolt.org/z/3shhYaKcb"
+ },
+ "16-08": {
+  "content": "551666f543d07090",
+  "short": "https://godbolt.org/z/7hcxs3xj7"
+ },
+ "16-1": {
+  "content": "0128ebd9583da6bd",
+  "short": "https://godbolt.org/z/zfWbhT9jf"
+ },
+ "16-2": {
+  "content": "2e6fa8fcb25b742b",
+  "short": "https://godbolt.org/z/Wa4odq3Md"
+ },
+ "16-3": {
+  "content": "8be6fd540ad87210",
+  "short": "https://godbolt.org/z/x6d554ETj"
+ },
+ "16-4": {
+  "content": "d39a21994b3d4287",
+  "short": "https://godbolt.org/z/q8sbc8dh7"
+ },
+ "16-5": {
+  "content": "fb4cd1fd929b3d44",
+  "short": "https://godbolt.org/z/4on5Wqnjx"
+ },
+ "17-03": {
+  "content": "7d6fea951e710493",
+  "short": "https://godbolt.org/z/ee68M8rcT"
+ },
+ "17-08": {
+  "content": "fb22fc3d8c899ce7",
+  "short": "https://godbolt.org/z/33s4Ex9MM"
+ },
+ "17-1": {
+  "content": "22030ff6b7cd9810",
+  "short": "https://godbolt.org/z/Ev7jY5bWo"
+ },
+ "17-11": {
+  "content": "e96955ea6f53037f",
+  "short": "https://godbolt.org/z/d51ecY7Tb"
+ },
+ "17-2": {
+  "content": "69a26c13fe6e2963",
+  "short": "https://godbolt.org/z/PE1fs58ex"
+ },
+ "17-3": {
+  "content": "05739f078ab73fd0",
+  "short": "https://godbolt.org/z/neq7bWMsd"
+ },
+ "17-4": {
+  "content": "91f1ce0ace9c3482",
+  "short": "https://godbolt.org/z/WP39rzPzd"
+ },
+ "17-5": {
+  "content": "0b93fd7c69acb9a2",
+  "short": "https://godbolt.org/z/31MjvTcKx"
+ },
+ "18-02": {
+  "content": "3db742a0eb330884",
+  "short": "https://godbolt.org/z/aea64sYno"
+ },
+ "18-04": {
+  "content": "b1a69e7b33ffffed",
+  "short": "https://godbolt.org/z/aYno6hnsr"
+ },
+ "18-05": {
+  "content": "1d18fae2cbd5537b",
+  "short": "https://godbolt.org/z/P36qTMM46"
+ },
+ "18-06": {
+  "content": "9e1226e7ea7bf6e2",
+  "short": "https://godbolt.org/z/ddr5Kqzej"
+ },
+ "18-07": {
+  "content": "8d8ed5e6c993f322",
+  "short": "https://godbolt.org/z/fv9TGMh4j"
+ },
+ "18-1": {
+  "content": "6acebdd4b6f4785c",
+  "short": "https://godbolt.org/z/89dr7vKTn"
+ },
+ "18-10": {
+  "content": "2544e451c00cf1af",
+  "short": "https://godbolt.org/z/1KqYfW3Ez"
+ },
+ "18-2": {
+  "content": "e282000b297e9ea6",
+  "short": "https://godbolt.org/z/hGYb5aoad"
+ },
+ "18-3": {
+  "content": "140784dab8310223",
+  "short": "https://godbolt.org/z/Go3Yo5Th6"
+ },
+ "18-4": {
+  "content": "a1a31df754546934",
+  "short": "https://godbolt.org/z/jEG6seaPo"
+ },
+ "18-5": {
+  "content": "cac936194cf507ce",
+  "short": "https://godbolt.org/z/Ef3fcWEaq"
+ },
+ "19-01": {
+  "content": "9c71a0acb2a268ce",
+  "short": "https://godbolt.org/z/6M7xz85dE"
+ },
+ "19-02": {
+  "content": "a8419d835085305b",
+  "short": "https://godbolt.org/z/bq7c33qb3"
+ },
+ "19-06": {
+  "content": "adbf709c0b89781a",
+  "short": "https://godbolt.org/z/5PW3bE3jT"
+ },
+ "19-1": {
+  "content": "3272f750698c1bbb",
+  "short": "https://godbolt.org/z/j8ha9c5cK"
+ },
+ "19-12": {
+  "content": "9658c42e2fd712f6",
+  "short": "https://godbolt.org/z/sMePK8cvq"
+ },
+ "19-13": {
+  "content": "7804e3586c891d90",
+  "short": "https://godbolt.org/z/4qhTrqxqK"
+ },
+ "19-2": {
+  "content": "822532ff4b13b082",
+  "short": "https://godbolt.org/z/W6qT9nxxv"
+ },
+ "19-3": {
+  "content": "5f9e33b7b1503f17",
+  "short": "https://godbolt.org/z/WTzqG5sGP"
+ },
+ "19-4": {
+  "content": "cff21ca68c963ba3",
+  "short": "https://godbolt.org/z/1PconYYsv"
+ },
+ "19-5": {
+  "content": "7e00a22f20c9dac9",
+  "short": "https://godbolt.org/z/KbdabvKKc"
+ },
+ "B-01": {
+  "content": "ed35f3e48ae66287",
+  "short": "https://godbolt.org/z/4h1j4KGGr"
+ }
 }

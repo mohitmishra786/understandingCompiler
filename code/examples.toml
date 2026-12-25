@@ -2,7 +2,8 @@
 # Compiler Explorer links are all made from this file.
 #
 # [[example]]   id is chapter-number, dir is relative to this file
-#   explorer    the panes of the Compiler Explorer link: source, compiler, flags
+#   explorer    the panes of the Compiler Explorer link: source, compiler, flags.
+#               An exercise gets GCC and Clang with -O2 for each of its sources
 #   refused     every pane shows an error, because that is the point
 #   listing     one function for each line. Defaults: function = name, both C
 #               compilers for C, -O2 or its counterpart, and x86-64 only
@@ -2183,6 +2184,7 @@ dir = "ch09/exercises/4-too-many-steps"
 solution = "ch09/solutions/4-too-many-steps"
 title = "Too many steps"
 forbid = ['\bpragma\b']
+refused = true
 
 [[exercise]]
 id = "09-5"
@@ -3083,6 +3085,7 @@ listing = [
     { name = "store_seq_cst", source = "c/store.c", targets = ["x86-64", "arm64"] },
     { name = "load_acquire", source = "c/store.c", targets = ["x86-64", "arm64"] },
     { name = "load_seq_cst", source = "c/store.c", targets = ["x86-64", "arm64"] },
+    { name = "load_consume", source = "c/store.c", targets = ["x86-64", "arm64"], expect = [{ has = ['ldar'], only = ["arm64"] }] },
 ]
 
 [[measure]]
@@ -3182,6 +3185,39 @@ commands = [
 ]
 exit = [66, 1]
 mask = [['\(pid=\d+\)', ''], ['0x[0-9a-f]+', '0x...'], ['goroutine \d+', 'goroutine n']]
+
+[[example]]
+id = "13-13"
+dir = "ch13/past-the-cache"
+title = "Stores that go past the cache"
+idea = "A store that does not enter the cache needs a fence on x86-64 too"
+machines = ["x86_64"]
+explorer = [["c/past.c", "gcc", "-O2"], ["c/past.c", "clang", "-O2"]]
+listing = [
+    { name = "send_price", source = "c/past.c", expect = [{ has = ['movnti', 'sfence'] }] },
+    { name = "clock_now", source = "c/past.c", expect = [{ has = ['lfence', 'rdtsc'] }] },
+    { name = "fill_past", source = "c/past.c", expect = [{ has = ['movntdq'] }] },
+]
+
+[example.notes]
+"send_price.x86-64.gcc" = [['movnti', 'the price, past the cache'], ['sfence', 'wait until it has arrived'], ['mov ', 'then the flag']]
+"clock_now.x86-64.gcc" = [['lfence', 'first finish what is above'], ['rdtsc', 'the time in edx and eax'], ['sal', 'put the two halves together']]
+
+[[measure]]
+dir = "ch13/past-the-cache"
+output = "fence-times.txt"
+machines = ["x86_64"]
+commands = ["gcc -O2 bench.c c/past.c -o bench && ./bench"]
+
+[[program]]
+dir = "ch13/early-mail"
+output = "riscv.txt"
+commands = [
+    "clang --target=riscv64 -std=c17 -ffreestanding -O2 -S c/mail.c",
+    "sed -n '/^put_release:/,/End/p;/^look_acquire:/,/End/p' mail.s",
+]
+mask = [['\s*#.*', '']]
+hide = ['^\s*\.(cfi|p2align|size|type|globl)', '^\.Lfunc', '^$']
 
 [[exercise]]
 id = "13-1"
@@ -3849,6 +3885,7 @@ dir = "ch15/exercises/5-same-in-both"
 solution = "ch15/solutions/5-same-in-both"
 title = "One result from both builds"
 check = "check.sh"
+no_explorer = "a whole program, and the page builds libraries"
 
 [[example]]
 id = "16-01"
@@ -4939,6 +4976,43 @@ commands = [
     "lscpu | grep -E '^(CPU\\(s\\)|Thread|Core|Socket|NUMA node\\(s\\))'",
     "./distance",
 ]
+
+[[example]]
+id = "19-12"
+dir = "ch19/in-fours"
+title = "Four products at once"
+idea = "An instruction for sums of products of bytes makes the widening unnecessary"
+explorer = [["c/dot.c", "gcc", "-O3 -mavxvnni -fno-unroll-loops"], ["c/dot.c", "clang", "-O3 -mavxvnni -fno-unroll-loops"]]
+listing = [
+    { name = "dot_bytes", source = "c/dot.c", flags = "-O3", targets = ["x86-64", "arm64"], compilers = ["gcc"] },
+    { name = "dot_bytes_vnni", function = "dot_bytes", source = "c/dot.c", flags = "-O3 -mavxvnni -fno-unroll-loops", expect = [{ has = ['vpdpbusd'], only = ["gcc"] }] },
+    { name = "dot_bytes_usdot", function = "dot_bytes", source = "c/dot.c", flags = "-O3 -march=armv8.6-a", targets = ["arm64"], compilers = ["gcc"], expect = [{ has = ['usdot'] }] },
+]
+
+[example.notes]
+"dot_bytes.arm64.gcc" = [['zip1', 'make x 16 bits wide'], ['sxtl ', 'and w'], ['mul ', 'multiply'], ['saddw ', 'make it 32 bits wide, and add']]
+"dot_bytes_usdot.arm64.gcc" = [['usdot', '16 products, added in fours']]
+
+[[measure]]
+dir = "ch19/in-fours"
+output = "dot-times.txt"
+commands = [
+    "gcc -O3 bench.c c/dot.c -o bench && ./bench",
+    "gcc -O3 -march=native bench.c c/dot.c -o bench && ./bench",
+]
+
+[[example]]
+id = "19-13"
+dir = "ch19/number-wave"
+title = "Numbers that pass through"
+idea = "An array of small units loads each number once and uses it many times"
+explorer = [["c/wave.c", "gcc", "-O2"]]
+listing = []
+
+[[program]]
+dir = "ch19/number-wave"
+output = "wave.txt"
+commands = ["gcc -O2 show.c c/wave.c -o show && ./show"]
 
 [[exercise]]
 id = "19-1"

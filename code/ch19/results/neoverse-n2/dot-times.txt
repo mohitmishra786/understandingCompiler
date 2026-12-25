@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   1a0e6e65eda4cc076e2bc38714324529cba89898
+Date:     2026-12-25
+
+$ gcc -O3 bench.c c/dot.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+64 products                  9.28     9.28    11.18    31.57    60.36
+$ gcc -O3 -march=native bench.c c/dot.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+64 products                  1.02     0.99     2.47     3.50    12.44

@@ -1,10 +1,10 @@
-# Understanding Compiler Optimization: the code
+# How Compilers Optimize Your Code: the code
 
-The programs of the book *Understanding Compiler Optimization: From source
-code to assembly*. Each example is a small folder with one question in it: a
-function, the assembly that the compilers make of it, a test, and an
-explanation. They are in C, C++, Rust, Go and Zig, and some in C#, Java and
-JavaScript.
+The programs of the book *How Compilers Optimize Your Code: A Practical Guide
+to Reading Assembly and Writing Faster Programs*. Each example is a small
+folder with one question in it: a function, the assembly that the compilers
+make of it, a test, and an explanation. They are in C, C++, Rust, Go and Zig,
+and some in C#, Java and JavaScript.
 
 This repository has the code only. The text of the book is not in it.
 
@@ -24,8 +24,8 @@ Without Docker, `make ch04` uses the compilers that it finds. It needs Python
 3.11 or later, and GCC or Clang. [`code/README.md`](code/README.md) has the
 other commands.
 
-[`code/INDEX.md`](code/INDEX.md) lists all 224 examples and 92 exercises.
-Most examples have a link that opens them in Compiler Explorer, where you can
+[`code/INDEX.md`](code/INDEX.md) lists all 227 examples and 92 exercises.
+Most of them have a link that opens them in Compiler Explorer, where you can
 change them without installing anything.
 
 ## What is where

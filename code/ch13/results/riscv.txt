@@ -1,0 +1,17 @@
+$ clang --target=riscv64 -std=c17 -ffreestanding -O2 -S c/mail.c
+$ sed -n '/^put_release:/,/End/p;/^look_acquire:/,/End/p' mail.s
+put_release:
+        sw      a1, 0(a0)
+        li      a1, 1
+        fence   rw, w
+        sw      a1, 64(a0)
+        ret
+look_acquire:
+        lw      a1, 64(a0)
+        fence   r, rw
+        beqz    a1, .LBB3_2
+        lw      a0, 0(a0)
+        ret
+.LBB3_2:
+        li      a0, -1
+        ret
