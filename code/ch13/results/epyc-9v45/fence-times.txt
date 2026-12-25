@@ -1,0 +1,17 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   9f2fee4724100df3347fe4a970eb77f41a8efe86
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/past.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+store                        0.23     0.23     0.31     none     none
+store, sfence                0.27     0.27     0.30     none     none
+store, lfence                4.94     4.92     5.13     none     none
+store, mfence               18.67    18.53    18.87     none     none
+store, fence of C            4.74     4.66     4.81     none     none
+64 bytes of 64 MB:
+fill                         2.08     2.05     2.21     none     none
+fill_past                    1.45     1.43     1.85     none     none

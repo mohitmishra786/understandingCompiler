@@ -575,6 +575,10 @@
   "content": "8101f05d1b485a0b",
   "short": "https://godbolt.org/z/hvsdYPxox"
  },
+ "09-4": {
+  "content": "e32e4315acbfde50",
+  "short": "https://godbolt.org/z/dGovja5o8"
+ },
  "09-5": {
   "content": "c58b065208eeb453",
   "short": "https://godbolt.org/z/no79Wa7Gb"
@@ -932,8 +936,8 @@
   "short": "https://godbolt.org/z/hfqGjnMb8"
  },
  "15-3": {
-  "content": "13cb92d96c74e783",
-  "short": "https://godbolt.org/z/9GT3hzvhY"
+  "content": "a6e2ebb52490c3a9",
+  "short": "https://godbolt.org/z/e38Pdxv89"
  },
  "15-4": {
   "content": "58f7a18de12cc433",
