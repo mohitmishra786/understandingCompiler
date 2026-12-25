@@ -1,0 +1,39 @@
+# Runs a script inside the pinned image and prints the result, to find out
+# what a compiler does before an example is written.
+name: lab
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Shell script, run in an empty folder
+        required: true
+      machine:
+        description: Runner
+        type: choice
+        default: ubuntu-24.04
+        options: [ubuntu-24.04, ubuntu-24.04-arm]
+      image:
+        description: Dockerfile in code/docker, without its ending
+        default: compilers
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ${{ inputs.machine }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+        with:
+          file: ${{ inputs.image }}.Dockerfile
+          tag: ${{ inputs.image == 'compilers' && 'compiler-book' || inputs.image }}
+      - run: sudo sysctl kernel.perf_event_paranoid=-1
+      - name: Result
+        env:
+          SCRIPT: ${{ inputs.script }}
+          IMAGE: ${{ inputs.image == 'compilers' && 'compiler-book' || inputs.image }}
+        run: |
+          printf '%s' "$SCRIPT" > "$RUNNER_TEMP/lab.sh"
+          lscpu | grep 'Model name'
+          docker run --rm --security-opt seccomp=unconfined --cap-add PERFMON --cap-add SYS_PTRACE \
+            -v "$PWD/code":/code -v "$RUNNER_TEMP/lab.sh":/lab.sh -w /tmp "$IMAGE" sh /lab.sh
