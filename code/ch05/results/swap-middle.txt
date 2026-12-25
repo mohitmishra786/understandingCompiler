@@ -1,0 +1,3 @@
+$ gcc -O2 show.c c/swap.c -o show && ./show
+plain  50 40 30 20 10
+xor    50 40 0 20 10

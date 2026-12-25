@@ -1,0 +1,25 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Java 25.0.5.1
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ javac -d . java/Boxes.java
+$ java -Dbox=7 Boxes 2>&1
+         10 calls   128.00 ns each
+        100 calls    43.13 ns each
+      1,000 calls    68.13 ns each
+     10,000 calls    19.99 ns each
+    100,000 calls    13.49 ns each
+  1,000,000 calls     2.24 ns each
+ 10,000,000 calls     0.60 ns each
+100,000,000 calls     0.59 ns each
+$ java -Dbox=7 -Xint Boxes 2>&1
+         10 calls   120.00 ns each
+        100 calls    38.33 ns each
+      1,000 calls    23.96 ns each
+     10,000 calls    22.28 ns each
+    100,000 calls    22.62 ns each
+  1,000,000 calls    22.23 ns each
+ 10,000,000 calls    22.29 ns each
+100,000,000 calls    22.27 ns each

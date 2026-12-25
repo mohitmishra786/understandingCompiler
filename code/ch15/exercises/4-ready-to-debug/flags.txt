@@ -1,0 +1,4 @@
+# Exercise 4: these are the flags of a build that customers use. Now a crash has to be
+# examined, and perf shall show who called whom. Keep the program fast, and give it
+# line numbers and a frame pointer.
+-O2

@@ -1,0 +1,24 @@
+$ gcc -O2 bench.c c/station.c c/sensor.c -o bench
+$ nm bench | grep -cE ' (warmest|celsius)$'
+2
+$ gcc -O2 -flto bench.c c/station.c c/sensor.c -o bench
+$ nm bench | grep -cE ' (warmest|celsius)$'
+0
+$ objdump -d --no-addresses --no-show-raw-insn -M intel bench | sed \
+    -n '/<all>/,/jne/{/PTR .rax.$/,$p}'
+        movdqa xmm1,XMMWORD PTR [rax]
+        add    rax,0x10
+        movdqa xmm0,xmm1
+        psrad  xmm0,0x1f
+        pand   xmm0,xmm4
+        paddd  xmm0,xmm1
+        psrad  xmm0,0x3
+        paddd  xmm0,xmm3
+        movdqa xmm1,xmm0
+        pcmpgtd xmm1,xmm2
+        pand   xmm0,xmm1
+        pandn  xmm1,xmm2
+        movdqa xmm2,xmm1
+        por    xmm2,xmm0
+        cmp    rdx,rax
+        jne    <all+0x60>

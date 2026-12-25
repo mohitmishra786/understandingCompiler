@@ -1,0 +1,17 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/every.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+step 1                       0.24     0.23     0.27     none     none
+step 2                       0.27     0.27     0.29     none     none
+step 4                       0.44     0.43     0.45     none     none
+step 8                       0.81     0.78     0.85     none     none
+step 16                      1.51     1.41     1.59     none     none
+step 32                      2.95     2.86     3.03     none     none
+step 64                      3.14     3.04     3.47     none     none
+step 128                     3.76     3.66     4.01     none     none

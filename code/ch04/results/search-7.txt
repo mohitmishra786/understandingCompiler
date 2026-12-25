@@ -1,0 +1,8 @@
+$ gcc -O2 search.c -o search && ./search 7
+shift  multiplier  excess  first wrong input
+    8          37       3  90
+    9          74       6  90
+   10         147       5  209
+   11         293       3  none
+   12         586       6  none
+   13        1171       5  none

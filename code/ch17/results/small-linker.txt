@@ -1,0 +1,6 @@
+$ gcc -O2 link.c -o link
+$ gcc -O2 -c price.c tax.c
+$ ./link 1000 price.o tax.o
+price(1000) = 1190
+$ ./link 1000 price.o
+undefined reference to `tax'

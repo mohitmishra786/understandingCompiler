@@ -1,0 +1,19 @@
+$ gcc -O2 -c c/primes.c -o c.o && nm -S c.o
+0000000000000000 0000000000000076 T fill_primes
+0000000000000000 0000000000000100 b prime
+0000000000000080 000000000000000c T prime_c
+$ g++ -std=c++20 -O2 -c cpp/primes.cc -o cpp.o && nm -CS cpp.o
+0000000000000000 0000000000000100 r primes
+0000000000000000 000000000000000c T prime_cpp
+$ rustc -O --crate-type=lib --emit=obj rust/primes.rs -o rs.o && nm \
+    -CS rs.o
+0000000000000000 0000000000000100 r primes::PRIMES
+0000000000000000 000000000000000e T prime_rs
+$ zig build-obj -O ReleaseFast zig/primes.zig && nm -S primes.o
+0000000000000000 0000000000000100 r __anon_954
+0000000000000000 0000000000000011 T prime_zig
+0000000000000000 0000000000000011 t primes.prime_zig
+$ go build go/primes.go && go tool nm -size primes | grep ' main.[ip]'
+  49e120        234 T main.init
+  49e220         15 T main.isPrime
+  5a4880        256 D main.primes

@@ -1,0 +1,12 @@
+$ opt -S -passes=mem2reg,dce start.ll | sh ../common/ir.sh | grep -E \
+    ' phi |= add'
+  %years.0 = phi i32 [ 0, %entry ], [ %add1, %while.body ]
+  %steps.0 = phi i32 [ 0, %entry ], [ %add, %while.body ]
+  %atoms.addr.0 = phi i32 [ %atoms, %entry ], [ %div, %while.body ]
+  %add = add nsw i32 %steps.0, 1
+  %add1 = add nsw i32 %years.0, 12
+$ opt -S -passes=mem2reg,adce start.ll | sh ../common/ir.sh | grep -E \
+    ' phi |= add'
+  %years.0 = phi i32 [ 0, %entry ], [ %add1, %while.body ]
+  %atoms.addr.0 = phi i32 [ %atoms, %entry ], [ %div, %while.body ]
+  %add1 = add nsw i32 %years.0, 12

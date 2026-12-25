@@ -1,0 +1,5 @@
+$ gcc -std=c17 bytes.c -o bytes && ./bytes
+byte 0: 78
+byte 1: 56
+byte 2: 34
+byte 3: 12

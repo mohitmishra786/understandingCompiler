@@ -1,0 +1,37 @@
+$ date -u +%F
+2026-12-24
+$ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | sed -n 1p
+Tesla T4, 580.178.04
+$ nvcc --version | grep release
+Cuda compilation tools, release 13.0, V13.0.88
+$ gcc --version | sed -n 1p
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+$ grep -m1 'model name' /proc/cpuinfo
+model name	: Intel(R) Xeon(R) CPU @ 2.00GHz
+$ gcc -std=c17 -O3 -Dscale_and_add=scale_and_add_c -c saxpy.c
+$ nvcc -O3 bench.cu saxpy.o -o bench
+$ CUDA_VISIBLE_DEVICES=0 ./bench
+   elements     loop, us   kernel, us   copies, us
+       1000          0.2          9.0         21.2
+      10000          1.6          9.2         66.6
+     100000         16.0         11.1        347.3
+    1000000        323.4         54.6       2631.9
+   10000000       7043.7        462.2      26039.8
+  100000000      74554.4       4537.4     260841.4
+$ nvcc -O3 -arch=sm_75 -cubin saxpy.cu -o saxpy.cubin
+$ cuobjdump -sass saxpy.cubin | grep -o '/.0[0-9a-f]*.. .*;' | grep -v NOP
+/*0000*/                   MOV R1, c[0x0][0x28] ;
+/*0010*/                   S2R R4, SR_CTAID.X ;
+/*0020*/                   S2R R3, SR_TID.X ;
+/*0030*/                   IMAD R4, R4, c[0x0][0x0], R3 ;
+/*0040*/                   ISETP.GE.AND P0, PT, R4, c[0x0][0x174], PT ;
+/*0050*/               @P0 EXIT ;
+/*0060*/                   MOV R5, 0x4 ;
+/*0070*/                   IMAD.WIDE R2, R4, R5, c[0x0][0x168] ;
+/*0080*/                   IMAD.WIDE R4, R4, R5, c[0x0][0x160] ;
+/*0090*/                   LDG.E.SYS R2, [R2] ;
+/*00a0*/                   LDG.E.SYS R7, [R4] ;
+/*00b0*/                   FFMA R7, R2, c[0x0][0x170], R7 ;
+/*00c0*/                   STG.E.SYS [R4], R7 ;
+/*00d0*/                   EXIT ;
+/*00e0*/                   BRA 0xe0;

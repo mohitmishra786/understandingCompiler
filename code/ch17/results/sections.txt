@@ -1,0 +1,15 @@
+$ gcc sections.c -o sections && ./sections price.o
+ 0                      at     0,    0 bytes
+ 1 .text                at    64,   12 bytes
+ 2 .rela.text           at   296,   24 bytes
+ 3 .data                at    76,    0 bytes
+ 4 .bss                 at    76,    0 bytes
+ 5 .comment             at    76,   19 bytes
+ 6 .note.GNU-stack      at    95,    0 bytes
+ 7 .eh_frame            at    96,   56 bytes
+ 8 .rela.eh_frame       at   320,   24 bytes
+ 9 .symtab              at   152,  120 bytes
+10 .strtab              at   272,   19 bytes
+11 .shstrtab            at   344,   89 bytes
+$ objdump -s -j .text price.o | tail -1
+ 0000 5389fbe8 00000000 01d85bc3           S.........[.

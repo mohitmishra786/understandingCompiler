@@ -1,0 +1,19 @@
+$ rustc -O --crate-type=lib --emit=llvm-ir water.rs && sh \
+    ../common/ir.sh <water.ll
+define i32 @water(i32 %wet) {
+start:
+  %0 = sub i32 10, %wet
+  %spec.store.select = call i32 @llvm.smax.i32(i32 %0, i32 0)
+  %_0 = shl nuw i32 %spec.store.select, 1
+  ret i32 %_0
+}
+$ zig build-obj -O ReleaseFast -femit-llvm-ir=zig.ll water.zig
+$ sed '/dbg_value/d; s/, !dbg.*//; s/ !dbg.*{/ {/' zig.ll | sh \
+    ../common/ir.sh | sed -n '/@water.water/,/^}/p'
+define i32 @water.water(i32 %0) {
+Entry:
+  %1 = sub nsw i32 10, %0
+  %spec.store.select = call i32 @llvm.smax.i32(i32 %1, i32 0)
+  %2 = shl nuw nsw i32 %spec.store.select, 1
+  ret i32 %2
+}

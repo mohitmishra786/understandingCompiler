@@ -1,0 +1,16 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ gcc -O2 draw.c -o draw && ./draw
+medians of the pools: 98186 and 100188 ns
+ samples   median right  minimum right    95% of the ratios
+       1          70.7%          69.3%      0.929 to 1.115
+       3          78.9%          81.1%      0.967 to 1.073
+       5          84.2%          82.9%      0.978 to 1.062
+      11          93.6%          87.9%      0.993 to 1.048
+      31          99.6%          89.0%      1.004 to 1.036
+     101         100.0%          84.1%      1.011 to 1.029
+     301         100.0%          71.0%      1.015 to 1.025

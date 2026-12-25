@@ -1,0 +1,10 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c c/room.c -o meet -lpthread && ./meet
+relaxed          nobody     416   one  995127   both    4457
+release, acquire nobody     543   one  996337   both    3120
+seq_cst          nobody   82806   one  917194   both       0

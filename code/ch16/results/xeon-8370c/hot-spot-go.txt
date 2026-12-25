@@ -1,0 +1,21 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: Go 1.26.12
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ go build go/shop.go && ./shop cpu.pprof
+ok
+$ go tool pprof -top shop cpu.pprof 2>/dev/null | head -12
+File: shop
+Build ID: d84d5ecd769996c439ed5c7ffc32c705131ca954
+Type: cpu
+Time: 2026-12-25 06:20:53 UTC
+Duration: 1.05s, Total samples = 1.08s (103.32%)
+Showing nodes accounting for 1.08s, 100% of 1.08s total
+      flat  flat%   sum%        cum   cum%
+     0.37s 34.26% 34.26%      0.65s 60.19%  main.find
+     0.19s 17.59% 51.85%      0.19s 17.59%  memeqbody
+     0.09s  8.33% 60.19%      0.09s  8.33%  runtime.memequal
+     0.06s  5.56% 65.74%      0.19s 17.59%  fmt.(*pp).doPrintf
+     0.04s  3.70% 69.44%      0.04s  3.70%  runtime.memmove

@@ -1,0 +1,18 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   176d6700949cf6bfba13f5b69a81dc582de54bbd
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/popcount.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+loop                         0.83     0.83     0.87     2.81    10.00
+neighbors                    1.77     1.77     1.83     6.00    10.00
+builtin                      1.77     1.77     1.81     6.00    10.00
+$ gcc -O2 -march=native bench.c c/popcount.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+loop                         0.74     0.74     0.75     2.51    10.00
+neighbors                    0.74     0.74     0.75     2.51    10.00
+builtin                      1.77     1.77     1.78     6.00    10.00

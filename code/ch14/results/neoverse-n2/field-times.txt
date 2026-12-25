@@ -1,0 +1,17 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/field.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ sh times.sh gcc
+gcc, no profile              1.20     1.19     1.22     4.05    13.52
+gcc, right profile           1.19     1.17     1.25     4.03    13.52
+gcc, wrong profile           1.27     1.24     1.29     4.28    14.36
+$ sh times.sh clang
+clang, no profile            1.18     1.18     1.20     4.00    12.49
+clang, right profile         1.20     1.18     1.21     4.06    12.42
+clang, wrong profile         1.22     1.18     1.32     4.11    12.49

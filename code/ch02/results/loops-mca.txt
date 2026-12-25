@@ -1,0 +1,20 @@
+$ llvm-mca -mcpu=znver3 product.s | head -9
+Iterations:        100
+Instructions:      400
+Total Cycles:      310
+Total uOps:        400
+
+Dispatch Width:    6
+uOps Per Cycle:    1.29
+IPC:               1.29
+Block RThroughput: 0.7
+$ llvm-mca -mcpu=znver3 scale.s | head -9
+Iterations:        100
+Instructions:      600
+Total Cycles:      114
+Total uOps:        600
+
+Dispatch Width:    6
+uOps Per Cycle:    5.26
+IPC:               5.26
+Block RThroughput: 1.0

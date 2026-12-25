@@ -1,0 +1,9 @@
+$ gcc -O2 -c price.c tax.c main.c
+$ objdump -dr -M intel price.o | tail -7
+   0:   53                      push   rbx
+   1:   89 fb                   mov    ebx,edi
+   3:   e8 00 00 00 00          call   8 <price+0x8>
+                        4: R_X86_64_PLT32       tax-0x4
+   8:   01 d8                   add    eax,ebx
+   a:   5b                      pop    rbx
+   b:   c3                      ret

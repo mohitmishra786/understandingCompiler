@@ -1,0 +1,14 @@
+$ clang -O2 -Rpass=inline -c c/fare.c -o fare.o
+c/fare.c:11:21: remark: 'discount' inlined into 'fare' with
+    (cost=-15025, threshold=337) at callsite fare:2:21; [-Rpass=inline]
+   11 |     return log_fare(discount(120 + 80 * zones));
+      |                     ^
+$ gcc -O2 -fopt-info-inline -c c/fare.c -o fare.o
+c/fare.c:11:12: optimized:  Inlining discount/1 into fare/2.
+$ rustc -O --crate-type=lib -C remark=inline -C debuginfo=1 rust/fare.rs
+note: rust/fare.rs:12:14 inline (missed): log_fare will not be inlined
+    into fare_rs because its definition is unavailable
+
+$ go build -gcflags=-m -o fare go/fare.go 2>&1 | grep discount
+go/fare.go:8:6: can inline discount
+go/fare.go:20:25: inlining call to discount

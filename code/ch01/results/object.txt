@@ -1,0 +1,5 @@
+$ objdump -d -M intel --no-addresses add.o | tail -4
+
+<add>:
+        8d 04 37                lea    eax,[rdi+rsi*1]
+        c3                      ret

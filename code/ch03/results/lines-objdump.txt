@@ -1,0 +1,35 @@
+$ gcc -g -O2 -fno-tree-vectorize -c c/lines.c -o lines.o
+$ objdump -d -l -M intel --no-show-raw-insn --no-addresses lines.o | \
+    tail -n +8
+scaled_sum():
+c/lines.c:5 (discriminator 2)
+        test   rsi,rsi
+        jle    <scaled_sum+0x40>
+c/lines.c:6
+        movsxd rdx,edx
+        lea    rsi,[rdi+rsi*4]
+        lea    rcx,[rdx+rdx*4]
+c/lines.c:4
+        xor    edx,edx
+c/lines.c:6
+        add    rcx,rcx
+        data16 cs nop WORD PTR [rax+rax*1+0x0]
+c/lines.c:7
+        movsxd rax,DWORD PTR [rdi]
+c/lines.c:5 (discriminator 2)
+        add    rdi,0x4
+c/lines.c:7
+        add    rax,rcx
+        add    rdx,rax
+c/lines.c:5 (discriminator 2)
+        cmp    rsi,rdi
+        jne    <scaled_sum+0x20>
+c/lines.c:10
+        mov    rax,rdx
+        ret
+        cs nop WORD PTR [rax+rax*1+0x0]
+c/lines.c:4
+        xor    edx,edx
+c/lines.c:10
+        mov    rax,rdx
+        ret

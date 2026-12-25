@@ -1,0 +1,38 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: Clang 23.1.8, GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ clang -O2 -fno-unroll-loops bench.c c/dot.c -o bench && ./bench
+per call:
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 elements                   2.23     2.16     2.67     none     none
+8 elements                   4.37     4.32     4.49     none     none
+16 elements                  6.86     6.79     7.01     none     none
+32 elements                 15.82    15.78    16.34     none     none
+64 elements                 36.99    36.83    38.02     none     none
+128 elements                89.96    89.69    96.07     none     none
+256 elements               209.24   209.00   211.68     none     none
+512 elements               448.37   447.32   451.26     none     none
+1024 elements              928.26   924.18   989.49     none     none
+2048 elements             1882.98  1878.80  1911.51     none     none
+per element:
+2048 elements                0.92     0.92     0.95     none     none
+$ gcc -O2 bench.c c/dot.c -o bench && ./bench
+per call:
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 elements                   2.16     2.16     2.29     none     none
+8 elements                   3.09     3.09     3.23     none     none
+16 elements                  5.46     5.40     5.86     none     none
+32 elements                 13.43    13.40    16.19     none     none
+64 elements                 35.07    34.91    35.62     none     none
+128 elements                74.95    74.89    76.05     none     none
+256 elements               194.34   193.89   196.04     none     none
+512 elements               439.80   439.11   445.34     none     none
+1024 elements              915.92   914.05   922.45     none     none
+2048 elements             1873.56  1868.10  1964.31     none     none
+per element:
+2048 elements                0.91     0.91     0.92     none     none

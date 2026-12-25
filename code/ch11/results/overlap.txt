@@ -1,0 +1,8 @@
+$ gcc -O2 -c c/mix.c -fopt-info-vec-missed 2>&1 | grep need
+c/mix.c:6:24: missed: would need a runtime alias check
+$ gcc -O2 -c c/mix.c -fopt-info-vec-optimized
+c/mix.c:15:24: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 16
+$ gcc -O3 -c c/mix.c -fopt-info-vec-optimized 2>&1 | grep vers
+c/mix.c:6:24: optimized:  loop versioned for vectorization because of
+    possible aliasing

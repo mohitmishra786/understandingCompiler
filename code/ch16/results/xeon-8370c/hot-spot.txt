@@ -1,0 +1,15 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ gcc -O2 -g shop.c -o shop
+$ perf record -q -o perf.data ./shop 60 >/dev/null 2>&1
+$ perf report -i perf.data --stdio 2>/dev/null | grep '%' | head -6
+    34.86%  shop     libc.so.6         [.] __strcmp_evex
+    12.17%  shop     shop              [.] find
+    10.25%  shop     libc.so.6         [.] __printf_fp_buffer_1.isra.0
+     6.76%  shop     libc.so.6         [.] __mpn_divrem
+     6.13%  shop     shop              [.] strcmp@plt
+     5.85%  shop     libc.so.6         [.] __printf_buffer

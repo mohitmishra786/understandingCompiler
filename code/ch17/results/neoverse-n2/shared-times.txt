@@ -1,0 +1,16 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   fc6ceb0c0fd1a85a279e0d219b2801863a5aa4cc
+Date:     2026-12-25
+
+$ gcc -O2 -fPIC -shared tax.c -o libtax.so
+$ gcc -O2 bench.c tax.c -o bench && ./bench && ./bench 'in another file'
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+in the same file             2.37     2.36     2.49     8.06    13.00
+in another file              2.37     2.36     2.53     8.05    13.00
+$ gcc -O2 bench.c -L. -ltax -Wl,-rpath,. -o bench && ./bench 'in a shared library'
+in a shared library          2.38     2.36     2.47     8.09    17.00
+$ gcc -O2 -fno-plt bench.c -L. -ltax -Wl,-rpath,. -o bench && ./bench 'with -fno-plt'
+with -fno-plt                2.38     2.38     2.91     8.09    17.00

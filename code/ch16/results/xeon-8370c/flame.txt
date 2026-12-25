@@ -1,0 +1,21 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ sh flame.sh fp
+main;cut 88
+main;dinner;stir 285
+main;lunch;stir 53
+              [stir-------------------------------------------][stir---]
+[cut---------][dinner-----------------------------------------][lunch--]
+[main------------------------------------------------------------------]
+$ sh flame.sh dwarf
+main;dinner;fry;stir 293
+main;lunch;cut 85
+main;lunch;fry;stir 45
+[stir-------------------------------------------]               [stir--]
+[fry--------------------------------------------][cut----------][fry---]
+[dinner-----------------------------------------][lunch----------------]
+[main------------------------------------------------------------------]

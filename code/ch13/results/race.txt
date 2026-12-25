@@ -1,0 +1,21 @@
+$ gcc -g -O1 -fsanitize=thread mail.c -o race -lpthread
+$ ./race 2>&1 | grep -E '^500|WARNING|size|mail.c:(15|24)'
+WARNING: ThreadSanitizer: data race
+  Read of size 4 at 0x... by main thread:
+    #0 reader mail.c:24 (race+0x...)
+  Previous write of size 4 at 0x... by thread T1:
+    #0 writer mail.c:15 (race+0x...)
+  Location is global 'price' of size 4 at 0x... (race+0x...)
+SUMMARY: ThreadSanitizer: data race mail.c:24 in reader
+500
+$ gcc -g -O1 -DORDER=memory_order_release -fsanitize=thread mail.c -o \
+    race
+$ ./race
+500
+$ go run -race tickets.go 2>&1 | grep -E 'WARNING|at 0x|go:13|ticket:'
+WARNING: DATA RACE
+Read at 0x... by goroutine n:
+      tickets.go:13 +0x...
+Previous write at 0x... by goroutine n:
+      tickets.go:13 +0x...
+last ticket: 2

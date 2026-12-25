@@ -1,0 +1,154 @@
+# Tests every example with the pinned compilers, and makes every listing and
+# output again.
+name: ci
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  RUN: docker run --rm --security-opt seccomp=unconfined --cap-add SYS_PTRACE
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      chapters: ${{ steps.plan.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the list of examples
+        run: python3 code/tools/gen_index.py --check
+      - id: plan
+        env:
+          # A pull request tests the chapters that it changes, main tests all.
+          BEFORE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          echo "chapters=$(tools/ci_chapters.sh "$BEFORE")" | tee -a "$GITHUB_OUTPUT"
+
+  examples:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        chapter: ${{ fromJSON(needs.plan.outputs.chapters) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+      - name: Copy code/ into an empty folder, where it has to work alone
+        run: cp -R code "$RUNNER_TEMP/alone"
+      - name: Compare every example with its reference
+        run: $RUN -v "$RUNNER_TEMP/alone":/code compiler-book make test-ch${{ matrix.chapter }}
+      - name: Starters fail and solutions pass
+        if: ${{ !cancelled() }}
+        run: $RUN -v "$RUNNER_TEMP/alone":/code compiler-book make exercises-ch${{ matrix.chapter }}
+
+  generated:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        what: [gen_asm, capture]
+    name: ${{ matrix.what == 'gen_asm' && 'listings' || 'output' }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+      - name: Generate the files again and test what each one has to show
+        run: $RUN -v "$PWD/code":/code compiler-book python3 tools/${{ matrix.what }}.py
+      - name: Test the examples of the appendices
+        if: ${{ matrix.what == 'capture' && !cancelled() }}
+        run: $RUN -v "$PWD/code":/code compiler-book python3 tools/run_tests.py B
+      - name: Compare them with the committed files
+        if: ${{ !cancelled() }}
+        run: tools/changed.sh out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: regenerated-${{ matrix.what }}-${{ matrix.os }}
+          path: out
+
+  jit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+        with:
+          file: jit.Dockerfile
+          tag: jit
+      - name: Test the examples that compile while they run
+        run: $RUN -v "$PWD/code":/code jit python3 tools/run_tests.py all
+      - name: Generate their output again
+        run: $RUN -v "$PWD/code":/code jit python3 tools/capture.py
+      - name: Compare it with the committed files
+        if: ${{ !cancelled() }}
+        run: tools/changed.sh out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: regenerated-jit-${{ matrix.os }}
+          path: out
+
+  msvc:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+      - name: Compare the examples with their reference
+        run: python code/tools/run_msvc.py
+      - name: Check the facts that the text states
+        run: python code/tools/gen_asm.py --loose
+      - name: Write what this run would commit
+        if: ${{ !cancelled() }}
+        run: |
+          python code/tools/gen_asm.py
+          tools/changed.sh out || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: regenerated-windows
+          path: out
+
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test some chapters with the compiler of Apple, as appendix B says
+        run: cc --version && make -C code ch01 ch04 ch12 test-appendix
+
+  explorer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Open the Compiler Explorer links that changed
+        run: python3 code/tools/explorer.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: explorer
+          path: code/explorer.json

@@ -1,0 +1,32 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Clang 23.1.8, GCC 16.2.0
+Commit:   47f0ca288cbb92bec191fde14fa8add65faea5a5
+Date:     2026-12-24
+
+$ clang -O2 -fno-unroll-loops count.c c/dot.c -o count
+$ perf stat -e cycles:u,instructions:u ./count 100000 2>&1 | cut -c1-48
+1.22847e+09
+
+ Performance counter stats for './count 100000':
+
+         400801003      cycles:u
+        1230618947      instructions:u
+
+       0.104834845 seconds time elapsed
+
+       0.104875000 seconds user
+       0.000000000 seconds sys
+$ gcc -O2 count.c c/dot.c -o count
+$ perf stat -e cycles:u,instructions:u ./count 100000 2>&1 | cut -c1-48
+1.22847e+09
+
+ Performance counter stats for './count 100000':
+
+         399308886      cycles:u
+         770829078      instructions:u
+
+       0.104329585 seconds time elapsed
+
+       0.103269000 seconds user
+       0.001002000 seconds sys

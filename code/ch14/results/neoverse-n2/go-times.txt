@@ -1,0 +1,10 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Go 1.26.12
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ go build go/tariff.go && ./tariff cpu.pprof
+-1739915576, best 6.52 ns for one price
+$ go build -pgo=cpu.pprof go/tariff.go && ./tariff
+-1739915576, best 5.37 ns for one price

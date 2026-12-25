@@ -1,0 +1,21 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: Go 1.26.12
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ go build go/shop.go && ./shop cpu.pprof
+ok
+$ go tool pprof -top shop cpu.pprof 2>/dev/null | head -12
+File: shop
+Build ID: 43bd4d36e833031ef31e711d1c7b7232d5d84402
+Type: cpu
+Time: 2026-12-25 06:08:01 UTC
+Duration: 712.43ms, Total samples = 720ms (101.06%)
+Showing nodes accounting for 720ms, 100% of 720ms total
+      flat  flat%   sum%        cum   cum%
+     280ms 38.89% 38.89%      500ms 69.44%  main.find
+     200ms 27.78% 66.67%      200ms 27.78%  memeqbody
+      40ms  5.56% 72.22%       40ms  5.56%  main.checksum
+      30ms  4.17% 76.39%       40ms  5.56%  fmt.(*fmt).fmtInteger
+      20ms  2.78% 79.17%       30ms  4.17%  runtime.convT64

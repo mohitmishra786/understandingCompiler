@@ -1,0 +1,35 @@
+$ llvm-mca -mcpu=znver3 -iterations=2 -timeline one.s | sed \
+    's/,\s.*//' | sed -n '/0123456789/p; /^\[[0-2],/p'
+                    0123456789          0123
+Index     0123456789          0123456789
+[0,0]     DeeeeeeeeeeER  .    .    .    .  .   mulss    xmm0
+[0,1]     D===eeeeeeeeeeER    .    .    .  .   mulss    xmm0
+[0,2]     D======eeeeeeeeeeER .    .    .  .   mulss    xmm0
+[0,3]     D=========eeeeeeeeeeER   .    .  .   mulss    xmm0
+[0,4]     DeE------------------R   .    .  .   add      rax
+[0,5]     D=eE-----------------R   .    .  .   cmp      rax
+[0,6]     .D=eE----------------R   .    .  .   jl       .LBB1_2
+[1,0]     .D===========eeeeeeeeeeER.    .  .   mulss    xmm0
+[1,1]     .D==============eeeeeeeeeeER  .  .   mulss    xmm0
+[1,2]     .D=================eeeeeeeeeeER  .   mulss    xmm0
+[1,3]     .D====================eeeeeeeeeeER   mulss    xmm0
+[1,4]     .DeE-----------------------------R   add      rax
+[1,5]     . DeE----------------------------R   cmp      rax
+[1,6]     . D=eE---------------------------R   jl       .LBB1_2
+$ llvm-mca -mcpu=znver3 -iterations=2 -timeline four.s | sed \
+    's/,\s.*//' | sed -n '/0123456789/p; /^\[[0-2],/p'
+Index     0123456789
+[0,0]     DeeeeeeeeeeER  ..   mulss     xmm0
+[0,1]     DeeeeeeeeeeER  ..   mulss     xmm3
+[0,2]     D=eeeeeeeeeeER ..   mulss     xmm2
+[0,3]     D=eeeeeeeeeeER ..   mulss     xmm1
+[0,4]     DeE----------R ..   add       rax
+[0,5]     D=eE---------R ..   cmp       rax
+[0,6]     .D=eE--------R ..   jl        .LBB0_2
+[1,0]     .D==eeeeeeeeeeER.   mulss     xmm0
+[1,1]     .D==eeeeeeeeeeER.   mulss     xmm3
+[1,2]     .D===eeeeeeeeeeER   mulss     xmm2
+[1,3]     .D===eeeeeeeeeeER   mulss     xmm1
+[1,4]     .DeE------------R   add       rax
+[1,5]     . DeE-----------R   cmp       rax
+[1,6]     . D=eE----------R   jl        .LBB0_2

@@ -1,0 +1,25 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: .NET SDK 11.0.101
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ dotnet build csharp/boxes.csproj -c Release -o out >build.log
+$ dotnet out/boxes.dll 7
+         10 calls 78430.80 ns each
+        100 calls    32.37 ns each
+      1,000 calls    16.44 ns each
+     10,000 calls    45.44 ns each
+    100,000 calls     1.24 ns each
+  1,000,000 calls     1.09 ns each
+ 10,000,000 calls     1.05 ns each
+100,000,000 calls     1.05 ns each
+$ DOTNET_TieredCompilation=0 dotnet out/boxes.dll 7
+         10 calls 165004.50 ns each
+        100 calls     5.96 ns each
+      1,000 calls     1.99 ns each
+     10,000 calls     1.58 ns each
+    100,000 calls     1.54 ns each
+  1,000,000 calls     1.57 ns each
+ 10,000,000 calls     1.56 ns each
+100,000,000 calls     1.56 ns each

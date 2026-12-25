@@ -1,0 +1,14 @@
+$ objdump -dr -M intel --no-show-raw-insn --disassemble=state_text \
+    state.o | tail -n +7 | head -8
+0000000000000000 <state_text>:
+   0:   test   edi,edi
+   2:   mov    edx,0x0
+                        3: R_X86_64_32  .rodata.str1.1+0xa
+   7:   mov    eax,0x0
+                        8: R_X86_64_32  .rodata.str1.1
+   c:   cmovne rax,rdx
+  10:   ret
+$ readelf -p .rodata.str1.1 state.o | tail -n +3
+  [     0]  not ready
+  [     a]  ready
+

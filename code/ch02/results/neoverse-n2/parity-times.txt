@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/parity.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+table, alone                 0.96     0.96     1.01     3.28    17.00
+folding, alone               2.06     2.06     2.44     7.00    19.00
+table, other work            5.71     5.53     5.93    19.10    46.00
+folding, other work          4.46     4.41     5.02    15.13    48.00
+other work only              4.29     4.24     4.53    14.58    42.00

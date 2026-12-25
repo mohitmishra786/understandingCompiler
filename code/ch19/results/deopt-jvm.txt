@@ -1,0 +1,11 @@
+$ javac -d . java/Shop.java
+$ grep -oE '4 +Shop::total .*|^now.*' log.txt
+4       Shop::total @ 11 (41 bytes)
+4       Shop::total (41 bytes)
+now the second class is loaded
+4       Shop::total @ 11 (41 bytes)   made not entrant: marked for
+    deoptimization
+4       Shop::total (41 bytes)   made not entrant: marked for
+    deoptimization
+4       Shop::total @ 11 (41 bytes)
+4       Shop::total (41 bytes)

@@ -1,0 +1,15 @@
+int seventh(int x);
+int smaller(int a, int b);
+unsigned rotate(unsigned x);
+unsigned load_big(const unsigned char *p);
+int sum_ints(const int *a, int n);
+float sum_floats(const float *a, int n);
+void clear(int *a, int n);
+int gcd(int a, int b);
+int digit_sum(int n);
+int to_hundred(void);
+int up_to(int n);
+int is_larger(int x);
+int checked_late(const int *p);
+int paid_twice(const int *price, float *mean);
+int borrowed(int x);

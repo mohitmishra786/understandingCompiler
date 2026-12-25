@@ -1,0 +1,11 @@
+$ ./tiny same fold dead <price.txt | tail -5
+  x1 = 12
+  y1 = price0 * 12
+  x2 = price0 * 12
+  z1 = y1 + x2
+  out z1
+$ ./tiny same fold same dead <price.txt | tail -4
+  x1 = 12
+  y1 = price0 * 12
+  z1 = y1 + y1
+  out z1

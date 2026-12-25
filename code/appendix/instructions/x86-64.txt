@@ -1,0 +1,67 @@
+# Moving
+mov rax, rbx | copy a register
+mov rax, [rbx] | load 8 bytes
+mov [rbx], rax | store 8 bytes
+movzx eax, byte ptr [rbx] | load a byte, zeros above it
+movsx eax, byte ptr [rbx] | load a byte, copies of its sign above it
+movsxd rax, ebx | make 64 bits from 32 with a sign (also `cdqe`)
+lea rax, [rbx+rcx*4] | compute an address, or any such sum
+xchg rax, rbx | exchange two registers
+push rbx | store on the stack
+pop rbx | load from the stack
+bswap eax | reverse the bytes
+# Arithmetic
+add eax, ebx | sum, sets the flags (also `sub`)
+adc rax, rbx | sum with the carry (also `sbb`)
+inc eax | add 1 (also `dec`)
+neg eax | change the sign
+imul eax, ebx | product, lower half
+mul rbx | product with both halves, in `rdx` and `rax`
+div ebx | quotient of `edx:eax`, 32 bits
+idiv rbx | the same with a sign, 64 bits
+cdq | fill `edx` with the sign of `eax` (`cqo` for 64 bits)
+# Bits
+and eax, ebx | bits set in both (also `or`)
+xor eax, eax | a register becomes 0
+not eax | exchange 0 and 1
+shl eax, 3 | shift left (also `sal`)
+sar eax, 3 | shift right, copies of the sign come in (`shr`: zeros)
+rol eax, 7 | rotate
+popcnt eax, ebx | count the ones
+bsr eax, ebx | position of the highest one
+blsr eax, ebx | clear the lowest one (`blsi`: keep only it)
+bt eax, ebx | copy one bit into the carry
+# Comparing and choosing
+cmp eax, ebx | subtract and keep only the flags
+test eax, eax | `and`, keep only the flags
+setl al | a condition as 0 or 1
+cmovl eax, ebx | copy if a condition is true
+jl next | jump if a condition is true
+jmp next | jump
+call next | jump and store the way back
+ret | jump back
+# Floating point, one value
+movss xmm0, dword ptr [rbx] | load a `float`
+addss xmm0, xmm1 | sum (`sd` in place of `ss`: `double`)
+mulss xmm0, xmm1 | product
+divss xmm0, xmm1 | quotient
+maxss xmm0, xmm1 | the larger one
+ucomiss xmm0, xmm1 | compare
+cvtsi2ss xmm0, eax | make a `float` from an `int`
+# Vectors
+movups xmm0, xmmword ptr [rbx] | load 16 bytes from any address
+addps xmm0, xmm1 | four sums of `float`
+mulps xmm0, xmm1 | four products
+paddd xmm0, xmm1 | four sums of `int` (`b`, `w`, `q`: other sizes)
+pmuludq xmm0, xmm1 | two products with 64 bits
+pcmpgtd xmm0, xmm1 | compare four `int`, all ones for true
+pand xmm0, xmm1 | bits set in both (also `por`, `pandn`, `pxor`)
+pshufd xmm0, xmm1, 78 | put four values into a new order
+punpckldq xmm0, xmm1 | take turns with the lower halves
+psrldq xmm0, 8 | move all bytes down
+pavgb xmm0, xmm1 | mean of 16 bytes
+pmovmskb eax, xmm0 | one bit from each byte
+# Several threads
+lock add dword ptr [rbx], 1 | add in memory, as one step
+lock cmpxchg dword ptr [rbx], ecx | store if the old value is as expected
+mfence | wait until all stores are visible

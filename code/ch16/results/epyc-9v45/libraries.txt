@@ -1,0 +1,14 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Go 1.26.12
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ g++ -O2 digits.cc -lbenchmark -lpthread -o digits
+$ ./digits 2>/dev/null
+-----------------------------------------------------
+Benchmark           Time             CPU   Iterations
+-----------------------------------------------------
+digits_of        1.52 ns         1.52 ns    470187815
+$ go test -bench . digits_test.go | grep Benchmark
+BenchmarkDigits-4   	604406762	         1.971 ns/op

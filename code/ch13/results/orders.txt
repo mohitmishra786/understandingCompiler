@@ -1,0 +1,9 @@
+$ gcc -O2 show.c c/orders.c -o show && ./show
+go in, then look
+  nobody walks in  4
+  one walks in     2
+  both walk in     0
+look, then go in
+  nobody walks in  0
+  one walks in     2
+  both walk in     4

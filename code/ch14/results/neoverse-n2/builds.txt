@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ bash times.sh
+                              all    one file       size
+gcc                        6.96 s      0.18 s     850 KB
+gcc, LTO                   8.45 s      7.15 s     829 KB
+clang                      2.44 s      0.08 s     684 KB
+clang, LTO                 6.50 s      4.81 s     902 KB
+clang, ThinLTO             5.02 s      4.05 s     951 KB
+clang, ThinLTO, cache      5.04 s      0.29 s     951 KB

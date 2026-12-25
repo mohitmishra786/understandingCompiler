@@ -1,0 +1,27 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ awk -v n=9 -f make.awk >flat.c && gcc -w flat.c -o flat && ./flat
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc 200
+gcc -O1, 29 kB               5.96     5.88     6.00    21.54    45.05
+gcc -O2, 29 kB               6.00     5.96     6.04    21.73    30.62
+gcc -O3, 29 kB               6.00     5.96     6.88    21.81    30.50
+gcc -Os, 25 kB               8.00     7.96     8.05    28.57    41.95
+gcc -Oz, 25 kB               8.00     7.96     8.05    28.57    41.95
+$ bash times.sh gcc 20000
+gcc -O1, 2568 kB            18.76    18.00    20.59    63.74    43.08
+gcc -O2, 2603 kB            14.28    13.99    15.30    47.66    28.74
+gcc -O3, 2603 kB            14.48    14.07    16.26    48.24    28.74
+gcc -Os, 2276 kB            17.59    16.83    18.88    59.81    40.43
+gcc -Oz, 2276 kB            17.96    17.55    22.20    60.87    40.43
+$ bash times.sh clang 20000
+clang -O1, 3355 kB          23.32    22.21    24.89    78.50    52.92
+clang -O2, 3195 kB          15.73    14.87    18.97    51.17    32.92
+clang -O3, 3195 kB          15.76    15.54    17.21    53.53    32.92
+clang -Os, 3248 kB          16.11    15.80    18.26    54.37    33.58
+clang -Oz, 2330 kB          22.51    21.92    23.78    74.78    59.81

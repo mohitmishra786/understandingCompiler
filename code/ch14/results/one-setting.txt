@@ -1,0 +1,8 @@
+$ gcc -O2 show.c c/settings.c c/total.c -o show && ./show
+499500
+$ nm show | grep -c ' every$'
+1
+$ gcc -O2 -flto show.c c/settings.c c/total.c -o show && ./show
+499500
+$ nm show | grep -c ' every$'
+0

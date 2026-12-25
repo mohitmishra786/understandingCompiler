@@ -1,0 +1,21 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Go 1.26.12
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ go build go/shop.go && ./shop cpu.pprof
+ok
+$ go tool pprof -top shop cpu.pprof 2>/dev/null | head -12
+File: shop
+Build ID: 667412853cddc42580235ba3f1fc6dfd9b5e938b
+Type: cpu
+Time: 2026-12-25 06:07:46 UTC
+Duration: 799.56ms, Total samples = 810ms (101.31%)
+Showing nodes accounting for 810ms, 100% of 810ms total
+      flat  flat%   sum%        cum   cum%
+     280ms 34.57% 34.57%      510ms 62.96%  main.find
+     230ms 28.40% 62.96%      230ms 28.40%  runtime.memequal
+      40ms  4.94% 67.90%      150ms 18.52%  fmt.(*pp).doPrintf
+      30ms  3.70% 71.60%       30ms  3.70%  runtime.mallocgcTiny
+      30ms  3.70% 75.31%       30ms  3.70%  runtime.procPin (inline)

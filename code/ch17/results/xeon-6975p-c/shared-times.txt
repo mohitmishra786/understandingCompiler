@@ -1,0 +1,16 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   fc6ceb0c0fd1a85a279e0d219b2801863a5aa4cc
+Date:     2026-12-25
+
+$ gcc -O2 -fPIC -shared tax.c -o libtax.so
+$ gcc -O2 bench.c tax.c -o bench && ./bench && ./bench 'in another file'
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+in the same file             2.82     2.82     2.96    11.01    13.00
+in another file              2.82     2.82     2.97    11.01    13.00
+$ gcc -O2 bench.c -L. -ltax -Wl,-rpath,. -o bench && ./bench 'in a shared library'
+in a shared library          2.82     2.82     2.98    11.01    14.00
+$ gcc -O2 -fno-plt bench.c -L. -ltax -Wl,-rpath,. -o bench && ./bench 'with -fno-plt'
+with -fno-plt                2.82     2.82     2.99    11.01    13.00

@@ -1,0 +1,23 @@
+$ rustc -O --crate-type=lib --emit=mir water.rs
+$ sed -n '/bb0/,$p' water.mir | grep -v Storage
+    bb0: {
+        _2 = Sub(const 10_i32, copy _1);
+        _4 = copy _2;
+        _3 = Lt(move _4, const 0_i32);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _2 = const 0_i32;
+        goto -> bb3;
+    }
+
+    bb2: {
+        goto -> bb3;
+    }
+
+    bb3: {
+        _0 = Mul(move _2, const 2_i32);
+        return;
+    }
+}

@@ -1,0 +1,13 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/tree.c -o bench && ./bench && ./bench without
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+without                      3.67     3.67     4.00    12.50    11.71
+$ gcc -O2 -fno-omit-frame-pointer bench.c c/tree.c -o bench
+$ ./bench 'with a frame pointer'
+with a frame pointer         3.66     3.65     5.59    12.44    11.71

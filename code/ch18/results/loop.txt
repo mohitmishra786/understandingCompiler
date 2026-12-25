@@ -1,0 +1,7 @@
+$ opt -S -passes=mem2reg start.ll | sh ../common/ir.sh | grep -B1 phi
+for.cond:
+  %most.0 = phi i32 [ 0, %entry ], [ %most.1, %for.inc ]
+  %i.0 = phi i32 [ 0, %entry ], [ %inc, %for.inc ]
+--
+if.end:
+  %most.1 = phi i32 [ %1, %if.then ], [ %most.0, %for.body ]

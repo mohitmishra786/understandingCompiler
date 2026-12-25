@@ -1,0 +1,13 @@
+$ clang -E water.c -o water.i
+$ clang -O2 -S -emit-llvm water.i -o water.ll
+$ clang -O2 -S water.ll -o water.s
+$ clang -c water.s && clang water.o main.c -o water
+$ wc -c water.c water.i water.ll water.s water.o water | head -6
+  162 water.c
+  235 water.i
+ 1508 water.ll
+  621 water.s
+ 1024 water.o
+16040 water
+$ ./water
+14 0

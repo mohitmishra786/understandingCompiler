@@ -1,0 +1,8 @@
+$ gcc -O2 -g tour.c -o tour
+$ gdb -q -batch -ex 'b 10' -ex r -ex 'info locals' tour 2>&1 | tail -2
+i = <optimized out>
+way = <optimized out>
+$ gcc -Og -g tour.c -o tour
+$ gdb -q -batch -ex 'b 10' -ex r -ex 'info locals' tour 2>&1 | tail -2
+east = 3
+north = 1

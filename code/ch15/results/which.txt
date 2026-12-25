@@ -1,0 +1,4 @@
+$ sh which.sh rain.c
+-O3 for rain.c is -O2 and: -fpeel-loops -fpredictive-commoning
+    -ftree-partial-pre -fvect-cost-model=dynamic
+the code is the same

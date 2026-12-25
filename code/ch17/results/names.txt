@@ -1,0 +1,17 @@
+$ gcc -c area.c -o c.o && nm c.o
+0000000000000000 T area
+$ g++ -c area.cc -o cc.o && nm cc.o && nm -C cc.o
+0000000000000013 T _Z4aread
+0000000000000000 T _Z4areaii
+0000000000000013 T area(double)
+0000000000000000 T area(int, int)
+$ rustc -O --crate-type=lib --emit=obj area.rs -o rs.o && nm rs.o && \
+    nm -C rs.o
+0000000000000000 T _RNvNtCse0A7rT4ccpa_4area6shapes4area
+0000000000000000 T area::shapes::area
+$ go tool compile -p shapes -o go.o area.go && go tool nm go.o | grep \
+    ' T '
+     646 T shapes.Area
+$ zig build-obj -O ReleaseFast area.zig -femit-bin=zig.o && nm zig.o \
+    | grep ' T '
+0000000000000000 T area_for_c

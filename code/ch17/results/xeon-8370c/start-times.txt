@@ -1,0 +1,12 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   fc6ceb0c0fd1a85a279e0d219b2801863a5aa4cc
+Date:     2026-12-25
+
+$ sh times.sh
+empty, static                   204    187    834
+empty, C library shared         325    291   4482
+5,000 functions, one file       322    295   3841
+5,000 shared, when needed       413    380   2330
+5,000 shared, at the start      941    893   2283

@@ -1,0 +1,17 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c wrong/ticket.c -o meet -lpthread && ./meet
+the next ticket is 1010275
+$ gcc -O2 meet.c c/ticket.c -o meet -lpthread && ./meet
+the next ticket is 2000001
+$ gcc -O2 bench.c c/ticket.c -o bench -lpthread && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+plain, 1 thread              1.97     1.85     2.07     7.64     4.00
+atomic, 1 thread             8.01     7.91     8.05    30.99     6.00
+atomic, 2 threads           42.45    41.00    45.87   164.17     6.00
+atomic, 4 threads           61.48    58.87    62.52   236.87     6.00

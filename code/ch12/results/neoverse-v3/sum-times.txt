@@ -1,0 +1,12 @@
+CPU:      Neoverse-V3, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   99393e3143784c4303afb5dbe114baaaf2ede128
+Date:     2026-12-24
+
+$ gcc -O3 bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+plain                        0.15     0.15     0.17     0.47     1.01
+checked                      0.40     0.40     0.41     1.29     6.00
+wide                         0.30     0.30     0.35     0.97     1.26

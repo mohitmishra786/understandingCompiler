@@ -1,0 +1,24 @@
+$ clang -O1 -Xclang -disable-llvm-passes -fno-discard-value-names -S \
+    -emit-llvm water.c -o start.ll
+$ sh ../common/ir.sh <start.ll
+define i32 @water(i32 %wet) {
+entry:
+  %wet.addr = alloca i32
+  %dry = alloca i32
+  store i32 %wet, ptr %wet.addr
+  %0 = load i32, ptr %wet.addr
+  %sub = sub nsw i32 10, %0
+  store i32 %sub, ptr %dry
+  %1 = load i32, ptr %dry
+  %cmp = icmp slt i32 %1, 0
+  br i1 %cmp, label %if.then, label %if.end
+
+if.then:
+  store i32 0, ptr %dry
+  br label %if.end
+
+if.end:
+  %2 = load i32, ptr %dry
+  %mul = mul nsw i32 %2, 2
+  ret i32 %mul
+}

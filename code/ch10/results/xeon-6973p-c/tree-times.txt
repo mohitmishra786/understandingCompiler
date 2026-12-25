@@ -1,0 +1,22 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-if-conversion -fno-if-conversion2 -fno-tree-loop-if-convert bench.c c/tree.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10 levels                    1.32     1.31     1.41     none     none
+14 levels                    1.16     1.15     1.24     none     none
+18 levels                    1.08     1.05     1.28     none     none
+22 levels                    1.07     1.03     1.13     none     none
+26 levels                    1.09     1.05     1.11     none     none
+$ gcc -O2 -fno-tree-vectorize bench.c c/tree.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10 levels                    0.66     0.66     0.67     none     none
+14 levels                    0.79     0.79     0.79     none     none
+18 levels                    0.92     0.91     0.94     none     none
+22 levels                    1.14     1.13     1.15     none     none
+26 levels                    1.32     1.31     1.35     none     none

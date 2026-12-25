@@ -1,0 +1,9 @@
+$ gcc main.o price.o tax.o -o shop && ./shop
+1190
+$ nm shop | grep -E ' (price|tax)$'
+0000000000401160 T price
+0000000000401170 T tax
+$ gcc byhand.c c/patch.c -o byhand && ./byhand 401164 401170
+08 00 00 00
+$ objdump -d -M intel shop | grep 'call.*<tax>'
+  401163:       e8 08 00 00 00          call   401170 <tax>

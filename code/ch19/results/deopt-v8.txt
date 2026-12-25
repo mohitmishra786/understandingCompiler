@@ -1,0 +1,4 @@
+$ node --trace-deopt js/total.js | grep 'JSFunction total' | grep -oE \
+    'reason: (overflow|wrong map)' | uniq
+reason: overflow
+reason: wrong map

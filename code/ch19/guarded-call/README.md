@@ -1,0 +1,26 @@
+# A guess with a check
+
+## Question
+
+You know that a pointer nearly always points to the same function. How can you use this without
+being wrong?
+
+## Hint
+
+Compare the pointer with the address of the function that you expect.
+
+## Explanation
+
+If the comparison is true, the body of the expected function stands right there, and the compiler
+can optimize it together with the loop. If it is false, the program calls through the pointer as
+before. The result is right in both cases. The guess decides only about the time.
+
+C++ and Go ask for the type of the object, which is a comparison with one address too. Rust and
+Zig compare functions like C.
+
+## Answer
+
+Ask first, use the body of the expected function if the answer is yes, and call otherwise.
+
+<!-- explorer -->
+[Open this example in Compiler Explorer](https://godbolt.org/clientstate/eNqtV21v2zYQ%2Fis3DQgkv8ixk7WDEncdBqwfV3T5FgUuLVE2EZlUSSqp6%2Fq%2F7%2FgiW7Jdt8FqwJHFl7vn7p57yGwCRZVigqsgud8ELA%2BS8SAoCV%2FUZEGDJMiCQaBELTPzUgq%2BAC00KcMMt2hgXEMvo1yrgf3N3SPsVZJlNArxJYpuUr7fOEPDMqf5Cw2YwaokjJsRsBuaYUnzOkODnYm2y5e4Svkm5YAfu13VK5jC5Y0bKoQE64XZQXzcAsdHvx%2B5BeZjtvSnYG2G1ts9e4i8BUl1LblZgwNbg3LUc0uBKeCUyHINpHwma%2BWijeFfAUQ9DoDwHGqF67SCucjXsKSSxtAb%2Fd%2Fk%2FtSIYTp1wOEPaIKH%2Fv7nCK73G09%2Fkh%2FMHfIyE6uKlVTuuRtki%2FGrCU6JSjtSB8N%2FJjBUOp9m49fBdtCsywzHJ1fj388sfmiWT7ot0e%2B3m0JpWWca7ohkRQE%2BmU9M6pqUNt8unj09wVXHpXmLX2%2FhvU1cwTjuSw7snbEjnqiULKewaXJkp5u0m5zfwLbj6YNrmZ%2FnawSTnQ9L6j93GchIWcZwZ%2BgKBL%2BCI8f1swCsgELxQXegl0j%2FAkvpCE0%2Fa4qm0%2BCvNNijmXmLntwe84V2pHYwd2T26HTcIlPUarqPNvSPoEyr6SXB5hAgNKJ0uBA2ck2brpvTJcMHcfWxHYnr4FNNlaGNbRIzoNeVbWPBKWLogWEnYlS45JnppV1D8lyi3oIo0J4m8%2B9E3G3n8xGzAkJSawG9CqmVrzlZsWyWEaVv3XZHr96b8MJ2fdNvPlPV8M1Bqr6bxiPQ2ZJmjw50eAKhA2DlwZtveOglvOu0mwK7bdCwEWXmiORwcXGwx5s93oV0xdUdJepS7CXemj3nvJ2TrDOK1e9PLlsydNWRIVkr3dahX%2B%2B5mK1wvqQPKa%2FqOXQKVPjUz6RydUyAXU0iGL4xz6b3j%2BJsWmY0Mj2M%2FbKiYPMbwwcE4FmObWxauqh5ZqOA%2BdrwncmG8VTFKf8BhDajiND%2BSA7nwxZin%2BeTUWAvYP6SpNIySQo%2BMyBm9JOzOtjlAU%2FWcx6ixpzlRyd3vn%2B2QEs8k9vLWn3i15wpvRyPLy8vD4rfKvh1p%2BAL0S53RbJHHIcV4jIVYqtKSI2BFCudBmbECpJ2ooHtSGVBMrppQzTDkW3drV%2FuDm93TGyaQc%2Fs1nDKTanB9Ul02iR840AaXRtvbr%2B3%2FA0Lx4cMeDIecfGdvSaprhh75Tbvu%2Fhjs918FyLhgvGSGbm2aCyGd147tM%2Bcp1kLFCLQSLBqAOIRkimKo0%2FDjRmw06luNCzuEiLVJgB9UlZ9p1kopqhh5IyZkBwGdDY0hLnx77fQeuv3G98GXDsUi26z3QnTL16Y%2Bk05vn7tbvBVObFlNGmcpLoinGWtyHxs9g9yMH4vMV0lD9NAPKZBdE4By%2FHkVbcNWk3wW6cJvrBFuwvoZ8v6nbjhdEfdWqJwwMW3OXu6k5js0N%2BQr%2Ff3gxMEu%2Bue3oZTjdqZQ58Ar1dzKt1dwlwe5rTRxjw2Z%2BUOp5U4g9NrXM8dzzjlxMdcmHDoKYyz6FjouioX7m7dF7v4oybSt8ZSGLv%2FJ2aO6oN9ngYQb6zlbXTi4O2c9afL9uVy%2FHp8IF54pJeUKPo33jtgWIgV08NCYh6HlbA9aAr7sP0PNV3Mxg%3D%3D)

@@ -1,0 +1,3 @@
+# x86-64-v2 has popcnt and SSE4.2, and no AVX. -mtune may name a new processor: it
+# changes the choice of instructions and never needs a new one.
+-O2 -march=x86-64-v2 -mtune=znver5

@@ -1,0 +1,6 @@
+$ gcc -O2 -fno-tree-vectorize -c c/row.c && size row.o
+   text    data     bss     dec     hex filename
+  11899       0       0   11899    2e7b row.o
+$ gcc -O2 -fno-tree-vectorize -DCOPY -c c/row.c && size row.o
+   text    data     bss     dec     hex filename
+ 158739       0       0  158739   26c13 row.o

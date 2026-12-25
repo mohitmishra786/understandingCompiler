@@ -1,0 +1,14 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/parity.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+table, alone                 2.16     2.16     3.86     none     none
+folding, alone               2.47     2.47     2.81     none     none
+table, other work            4.87     4.45     6.77     none     none
+folding, other work          3.91     3.88     4.57     none     none
+other work only              3.76     3.74     4.22     none     none

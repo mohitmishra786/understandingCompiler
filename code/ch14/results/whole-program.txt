@@ -1,0 +1,9 @@
+$ clang++ -O2 -flto=thin -fuse-ld=lld show.cc cpp/tariff.cc -o show
+$ objdump -dC -M intel show | sed -n '/<total(/,/ret/p' | grep -c \
+    'call.*PTR'
+1
+$ clang++ -O2 -flto=thin -fuse-ld=lld -fvisibility=hidden \
+    -fwhole-program-vtables show.cc cpp/tariff.cc -o show
+$ objdump -dC -M intel show | sed -n '/<total(/,/ret/p' | grep -c \
+    'call.*PTR'
+0

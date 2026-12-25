@@ -1,0 +1,8 @@
+$ go build -gcflags=-m=2 go/budget.go 2>&1 | grep -E 'inline \
+    (stir|point)|call to stir' | sed 's/ as: .*//'
+go/budget.go:5:6: can inline stir with cost 32
+go/budget.go:14:6: cannot inline pointKey: function too complex: cost
+    107 exceeds budget 80
+go/budget.go:15:23: inlining call to stir
+go/budget.go:15:18: inlining call to stir
+go/budget.go:15:13: inlining call to stir

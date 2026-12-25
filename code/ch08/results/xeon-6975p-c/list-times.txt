@@ -1,0 +1,15 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/sums.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1000, array                  0.26     0.26     0.28     1.00     4.02
+1000, tidy list              1.31     1.30     1.32     5.04     4.01
+1000, mixed list             1.31     1.30     1.34     5.04     4.01
+2000000, array               0.31     0.30     0.32     1.16     4.00
+2000000, tidy list           1.82     1.78     1.85     6.89     4.00
+2000000, mixed list         44.78    40.63    57.67   172.00     4.00

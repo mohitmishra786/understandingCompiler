@@ -1,0 +1,11 @@
+{
+  "id": "YOUR_USER_NAME/one-loop-on-a-card",
+  "title": "One loop on a card",
+  "code_file": "job.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "machine_shape": "NvidiaTeslaT4"
+}

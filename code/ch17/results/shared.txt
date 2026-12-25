@@ -1,0 +1,17 @@
+$ gcc -O2 -fPIC -shared tax.c -o libtax.so
+$ gcc -O2 shop.c -L. -ltax -Wl,-rpath,. -Wl,-z,lazy -o shop && ./shop
+open
+1190
+2380
+$ objdump -d -M intel shop | grep -E 'call.*<tax'
+  4011a3:       e8 a8 fe ff ff          call   401050 <tax@plt>
+$ objdump -d -M intel -j .plt shop | tail -3
+  401050:       ff 25 ba 2f 00 00       jmp    QWORD PTR [rip+0x2fba]  
+         # 404010 <tax@Base>
+  401056:       68 02 00 00 00          push   0x2
+  40105b:       e9 c0 ff ff ff          jmp    401020 <_init+0x20>
+$ objdump -R shop | grep tax
+0000000000404010 R_X86_64_JUMP_SLOT  tax@Base
+$ sh slot.sh ./shop
+tax@plt + 6 in section .plt of shop
+tax in section .text of ./libtax.so

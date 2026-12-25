@@ -1,0 +1,25 @@
+$ gcc -w -g -fsanitize=undefined,address mistakes.c -o checked
+$ ./checked o 9
+mistakes.c:14:34: runtime error: signed integer overflow: 9 +
+    2147483642 cannot be represented in type 'int'
+-2147483645
+$ ./checked i 4 2>&1 | grep 'out of bounds'
+mistakes.c:15:27: runtime error: index 4 out of bounds for type 'int
+    [4]'
+$ ./checked s 32
+mistakes.c:16:24: runtime error: shift exponent 32 is too large for
+    32-bit type 'int'
+1
+$ ./checked f 0 2>&1 | grep SUMMARY
+SUMMARY: AddressSanitizer: heap-use-after-free mistakes.c:17 in make
+$ ./checked n 0
+mistakes.c:18:22: runtime error: null pointer passed as argument 1,
+    which is declared to never be null
+1
+$ clang -w -g -fsanitize=memory mistakes.c -o checked
+$ ./checked u 5 2>&1 | grep SUMMARY
+SUMMARY: MemorySanitizer: use-of-uninitialized-value mistakes.c:24:1 in
+    make
+$ clang -w -g -O1 -fsanitize=memory mistakes.c -o checked
+$ ./checked u 5
+1

@@ -1,0 +1,11 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   fdec739da9d41cf02a866ea5d2d53ef31cb26aa9
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/cost.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+divisor in a variable        3.54     3.53     3.59    12.00     5.00
+divisor is 10                1.22     1.18     1.30     4.12     6.00

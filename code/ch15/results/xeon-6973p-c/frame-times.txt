@@ -1,0 +1,13 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/tree.c -o bench && ./bench && ./bench without
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+without                      0.67     0.66     1.58     none     none
+$ gcc -O2 -fno-omit-frame-pointer bench.c c/tree.c -o bench
+$ ./bench 'with a frame pointer'
+with a frame pointer         0.71     0.70     0.90     none     none

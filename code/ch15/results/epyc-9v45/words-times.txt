@@ -1,0 +1,20 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   41c9c669b3220cd2d8df6cb843fe687293e79c8f
+Date:     2026-12-25
+
+$ bash times.sh gcc
+gcc   -O0    2651 bytes  0.185 0.203 0.222
+gcc   -O1    2400 bytes  0.146 0.155 0.168
+gcc   -O2    2362 bytes  0.121 0.129 0.142
+gcc   -O3    2394 bytes  0.125 0.134 0.148
+gcc   -Os    2064 bytes  0.126 0.134 0.158
+gcc   -Oz    2048 bytes  0.122 0.135 0.146
+$ bash times.sh clang
+clang -O0    3069 bytes  0.189 0.198 0.252
+clang -O1    2614 bytes  0.122 0.131 0.146
+clang -O2    2662 bytes  0.122 0.133 0.147
+clang -O3    2678 bytes  0.117 0.123 0.137
+clang -Os    2521 bytes  0.115 0.125 0.143
+clang -Oz    2399 bytes  0.127 0.136 0.149

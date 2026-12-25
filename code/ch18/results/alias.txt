@@ -1,0 +1,9 @@
+$ clang -O2 -fno-discard-value-names -S -emit-llvm c/bill.c
+$ opt -passes=aa-eval -print-all-alias-modref-info -disable-output \
+    bill.ll 2>&1 | sed -n '/^Function/p; /Alias:/p'
+Function: bill: 2 pointers, 0 call sites
+  MayAlias:     i32* %price, i32* %sold
+Function: bill_mean: 2 pointers, 0 call sites
+  MayAlias:     double* %mean, i32* %price
+Function: bill_shop: 2 pointers, 0 call sites
+  NoAlias:      i32* %s, i32* %sold

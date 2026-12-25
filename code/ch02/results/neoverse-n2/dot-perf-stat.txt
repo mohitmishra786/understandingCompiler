@@ -1,0 +1,36 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Clang 23.1.8, GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ clang -O2 -fno-unroll-loops count.c c/dot.c -o count
+$ perf stat -e cycles:u,instructions:u,branches:u,branch-misses:u ./count 100000 2>&1
+1.22847e+09
+
+ Performance counter stats for './count 100000':
+
+         407616953      cycles:u                                                              
+         616399513      instructions:u                   #    1.51  insn per cycle            
+          51820969      branches:u                                                            
+            102983      branch-misses:u                  #    0.20% of all branches           
+
+       0.121184424 seconds time elapsed
+
+       0.120262000 seconds user
+       0.000993000 seconds sys
+$ gcc -O2 count.c c/dot.c -o count
+$ perf stat -e cycles:u,instructions:u,branches:u,branch-misses:u ./count 100000 2>&1
+1.22847e+09
+
+ Performance counter stats for './count 100000':
+
+         409747166      cycles:u                                                              
+        1230198900      instructions:u                   #    3.00  insn per cycle            
+         205220734      branches:u                                                            
+            102877      branch-misses:u                  #    0.05% of all branches           
+
+       0.121851186 seconds time elapsed
+
+       0.120938000 seconds user
+       0.000999000 seconds sys

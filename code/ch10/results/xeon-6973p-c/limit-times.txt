@@ -1,0 +1,12 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/limit.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+only the copy                0.02     0.02     0.02     none     none
+one at a time                0.71     0.69     0.73     none     none
+four at a time               0.11     0.11     0.41     none     none

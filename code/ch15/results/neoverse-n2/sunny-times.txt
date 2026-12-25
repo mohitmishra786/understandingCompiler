@@ -1,0 +1,24 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/sunny.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc -O0 -Og -O1 -O2 -O3 -Os -Oz
+gcc -O0, 124 bytes           2.15     2.15     2.21     7.32    18.29
+gcc -Og, 52 bytes            0.48     0.48     0.83     1.63     7.08
+gcc -O1, 60 bytes            0.43     0.43     0.69     1.47     6.02
+gcc -O2, 68 bytes            0.43     0.43     0.60     1.46     6.02
+gcc -O3, 192 bytes           0.14     0.14     0.14     0.49     1.53
+gcc -Os, 48 bytes            0.59     0.59     0.76     2.01     8.01
+gcc -Oz, 48 bytes            0.59     0.59     0.69     2.01     8.01
+$ bash times.sh clang -O0 -O1 -O2 -O3 -Os -Oz
+clang -O0, 128 bytes         2.58     2.46     3.12     8.72    18.23
+clang -O1, 56 bytes          0.46     0.46     0.49     1.57     6.01
+clang -O2, 304 bytes         0.11     0.11     0.27     0.38     1.03
+clang -O3, 304 bytes         0.11     0.11     0.11     0.38     1.03
+clang -Os, 56 bytes          0.46     0.46     0.67     1.57     6.01
+clang -Oz, 44 bytes          0.46     0.46     0.49     1.57     6.01

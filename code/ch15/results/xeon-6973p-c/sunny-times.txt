@@ -1,0 +1,24 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/sunny.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc -O0 -Og -O1 -O2 -O3 -Os -Oz
+gcc -O0, 96 bytes            1.78     1.75     2.10     none     none
+gcc -Og, 57 bytes            0.53     0.53     0.84     none     none
+gcc -O1, 61 bytes            0.26     0.26     0.37     none     none
+gcc -O2, 69 bytes            0.25     0.25     0.29     none     none
+gcc -O3, 209 bytes           0.07     0.07     0.07     none     none
+gcc -Os, 33 bytes            0.35     0.31     0.57     none     none
+gcc -Oz, 32 bytes            0.29     0.29     0.46     none     none
+$ bash times.sh clang -O0 -O1 -O2 -O3 -Os -Oz
+clang -O0, 82 bytes          1.78     1.71     1.91     none     none
+clang -O1, 43 bytes          0.26     0.26     0.48     none     none
+clang -O2, 200 bytes         0.06     0.06     0.07     none     none
+clang -O3, 200 bytes         0.07     0.07     0.07     none     none
+clang -Os, 39 bytes          0.25     0.25     0.61     none     none
+clang -Oz, 37 bytes          0.29     0.29     0.47     none     none

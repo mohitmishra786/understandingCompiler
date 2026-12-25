@@ -1,0 +1,3 @@
+$ gcc -O2 show.c c/chains.c -o show && ./show
+in the order of the source: 1
+with four chains:           -nan

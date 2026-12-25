@@ -1,0 +1,11 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-unroll-loops bench.c c/add.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1 per round                  0.36     0.36     0.40     1.22     7.01
+4 per round                  0.30     0.30     0.32     1.01     5.27

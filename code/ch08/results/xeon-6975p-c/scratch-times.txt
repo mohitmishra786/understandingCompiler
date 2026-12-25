@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/scratch.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+table on the heap           42.59    42.07    43.65   164.31   640.01
+table on the stack          29.24    28.88    30.00   112.82   506.01

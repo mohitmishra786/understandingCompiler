@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/overlapped.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+plain                        0.27     0.26     0.34     1.05     7.02
+overlapped                   0.31     0.31     0.36     1.20     8.01

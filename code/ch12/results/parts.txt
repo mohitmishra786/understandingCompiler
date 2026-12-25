@@ -1,0 +1,6 @@
+$ gcc -O0 show.c c/parts.c -o show && ./show
+total 55, used -1
+$ gcc -O2 show.c c/parts.c -o show && ./show
+total 55, used 10
+$ gcc -O3 show.c c/parts.c -o show && ./show
+total 10, used 4

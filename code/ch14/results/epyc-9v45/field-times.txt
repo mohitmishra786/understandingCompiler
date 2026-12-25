@@ -1,0 +1,17 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/field.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ sh times.sh gcc
+gcc, no profile              0.84     0.83     0.92     none     none
+gcc, right profile           0.63     0.61     0.69     none     none
+gcc, wrong profile           1.13     1.10     1.67     none     none
+$ sh times.sh clang
+clang, no profile            0.85     0.81     1.12     none     none
+clang, right profile         0.76     0.74     0.82     none     none
+clang, wrong profile         1.00     0.98     1.10     none     none

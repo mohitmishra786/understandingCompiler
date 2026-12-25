@@ -1,0 +1,7 @@
+$ sh again.sh
+           102200248 : taken branches (-65.8%)
+           298900249 : taken branches
+          2109235813 : executed instructions
+          2110235813 : executed instructions (+0.0%)
+49970400000
+49970400000

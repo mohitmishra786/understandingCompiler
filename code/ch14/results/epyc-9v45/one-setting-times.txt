@@ -1,0 +1,14 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+total                        0.23     0.23     0.31     none     none
+$ gcc -O2 -flto bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+total                        0.19     0.19     0.24     none     none

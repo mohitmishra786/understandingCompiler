@@ -1,0 +1,9 @@
+$ objdump -dr price.o | grep -A1 'bl'
+Disassembly of section .text:
+
+--
+  10:   94000000        bl      0 <tax>
+                        10: R_AARCH64_CALL26    tax
+$ gcc main.o price.o tax.o -o shop
+$ objdump -d shop | grep 'bl.*<tax>'
+  4006b0:       9400000c        bl      4006e0 <tax>

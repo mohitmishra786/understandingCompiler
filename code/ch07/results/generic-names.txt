@@ -1,0 +1,16 @@
+$ g++ -O2 -c cpp/largest.cc -o cpp.o && nm -C cpp.o | grep 'largest<'
+W double largest<double>(double const*, long)
+W int largest<int>(int const*, long)
+$ rustc --crate-type=lib --emit=obj -O rust/largest.rs -o rust.o && \
+    nm -C rust.o | grep '::<'
+t largest::largest::<f64>
+t largest::largest::<i32>
+$ go build go/largest.go && go tool nm largest | grep 'largest\['
+R main..dict.largest[float64]
+R main..dict.largest[int]
+R main..dict.largest[main.meters]
+R main..dict.largest[main.seconds]
+R main..dict.largest[string]
+T main.largest[go.shape.float64]
+T main.largest[go.shape.int]
+T main.largest[go.shape.string]

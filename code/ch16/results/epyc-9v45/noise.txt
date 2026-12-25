@@ -1,0 +1,28 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 samples.c -o samples && ./samples
+slower by         chain     walk
+ 0%                 204        2
+ 1%                1241        6
+ 2%                1498        3
+ 3%                1457        5
+ 4%                1690        3
+ 5%                1287        8
+ 6%                1349        7
+ 7%                1143        4
+ 8%                  42       10
+ 9%                   7        5
+10%                   3        8
+11%                   0       10
+12%                   1       13
+13%                   2        6
+14%                   1       11
+15% and more         75     9899
+fastest            4847    88704
+median             5067   123886
+99% below          5248   150536
+slowest           56725   590025

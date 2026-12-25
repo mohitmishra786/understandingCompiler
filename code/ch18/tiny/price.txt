@@ -1,0 +1,6 @@
+x = 3 * 4
+y = price * x
+x = price * 12
+z = y + x
+w = z * z
+out z

@@ -1,0 +1,11 @@
+$ rustc -O show.rs && ./show
+0
+$ rustc show.rs && ./show 2>&1 | head -4
+thread 'main' panicked at rust/slot.rs:3:31:
+attempt to negate with overflow
+$ zig build-exe -O ReleaseSafe show.zig && ./show 2>&1 | head -1
+thread panic: integer overflow
+$ zig build-exe -O ReleaseFast show.zig && ./show
+8
+$ zig build-exe -O ReleaseFast seen.zig && ./seen
+Segmentation fault (core dumped)

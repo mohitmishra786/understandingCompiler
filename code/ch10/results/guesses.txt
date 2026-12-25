@@ -1,0 +1,8 @@
+$ gcc show.c c/guess.c -o show && ./show
+1200 jumps                last  counter  history
+always                          0        0        6
+a loop of 4 rounds            599      300        9
+a loop of 12 rounds           199      100      113
+yes and no in turn           1199      600        4
+two yes, two no               599      899        6
+random                        597      592      602

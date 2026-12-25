@@ -1,0 +1,3 @@
+# Exercise 2: this is fast here, and it crashes at the customer. All customers have an
+# x86-64 processor of 2009 or later. Keep `popcnt`, and nothing newer.
+-O3 -march=x86-64-v4

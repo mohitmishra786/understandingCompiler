@@ -1,0 +1,37 @@
+$ for l in 0 g 1 2 3 s z; do echo -O$l $(sh flags.sh $l | wc -l); done
+-O0 51
+-Og 81
+-O1 93
+-O2 144
+-O3 157
+-Os 135
+-Oz 135
+$ diff O2 O3 | grep '^>'
+> -fgcse-after-reload
+> -fipa-cp-clone
+> -floop-interchange
+> -floop-unroll-and-jam
+> -fpeel-loops
+> -fpredictive-commoning
+> -fsplit-loops
+> -fsplit-paths
+> -ftree-loop-distribution
+> -ftree-partial-pre
+> -funroll-completely-grow-size
+> -funswitch-loops
+> -fversion-loops-for-strides
+$ diff O2 Os | grep '^[<>]'
+< -falign-functions
+< -falign-jumps
+< -falign-labels
+< -falign-loops
+< -foptimize-strlen
+< -ftree-loop-vectorize
+< -ftree-slp-vectorize
+< -funroll-loops
+< -munroll-only-small-loops
+$ gcc -O2 -S -o level.s rain.c
+$ gcc $(sh flags.sh 2) -S -o options.s rain.c
+$ grep -c '(%rsp)' level.s options.s
+level.s:0
+options.s:13

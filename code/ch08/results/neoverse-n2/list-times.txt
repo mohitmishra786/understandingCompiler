@@ -1,0 +1,15 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/sums.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1000, array                  0.35     0.34     0.35     1.18     4.02
+1000, tidy list              1.18     1.18     1.20     4.02     3.01
+1000, mixed list             1.18     1.18     1.20     4.02     3.01
+2000000, array               0.39     0.39     0.47     1.33     4.00
+2000000, tidy list           1.30     1.28     1.34     4.37     3.00
+2000000, mixed list        129.13   127.65   130.52   437.18     3.00

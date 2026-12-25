@@ -1,0 +1,11 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   fdec739da9d41cf02a866ea5d2d53ef31cb26aa9
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/cost.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+divisor in a variable        3.88     3.87     3.90     none     none
+divisor is 10                1.56     1.55     1.59     none     none

@@ -1,0 +1,40 @@
+$ gcc -O2 -fprofile-generate -c c/field.c -o field.o
+$ gcc -O2 -fprofile-generate train.c field.o -o train
+$ ./train plain.csv
+32000 fields
+$ ls field.*
+field.gcda
+field.o
+$ gcc -O2 -fprofile-use -S -masm=intel c/field.c -o field.s
+$ grep -vE '^[[:space:]]+[.]|^[.]L[A-Z]' field.s | sed -n \
+    '/^field/,/ret/p'
+field_length:
+        xor     ecx, ecx
+        xor     edx, edx
+        jmp     .L9
+.L10:
+        test    al, al
+        je      .L1
+        cmp     al, 10
+        je      .L1
+.L3:
+        add     rdx, 1
+.L9:
+        movzx   eax, BYTE PTR [rdi+rdx]
+        cmp     al, 34
+        je      .L19
+        cmp     al, 92
+        je      .L17
+        cmp     al, 44
+        jne     .L10
+        test    cl, 1
+        jne     .L10
+.L1:
+        mov     rax, rdx
+        ret
+field_length.cold:
+.L17:
+        cmp     BYTE PTR [rdi+1+rdx], 0
+        je      .L3
+        add     rdx, 1
+        jmp     .L3

@@ -1,0 +1,16 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   dc80c5b11f7b7ba96c25916d57243e05fd1e28c8
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/sea.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+row after row                0.46     0.46     0.47     1.55     5.00
+column after column          2.66     2.57     2.85     8.87     6.00
+$ gcc -O3 -fno-tree-vectorize bench.c c/sea.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+row after row                0.46     0.46     0.46     1.55     5.00
+column after column          0.46     0.46     0.46     1.55     5.00

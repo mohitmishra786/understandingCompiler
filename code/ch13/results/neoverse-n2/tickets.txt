@@ -1,0 +1,17 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c wrong/ticket.c -o meet -lpthread && ./meet
+the next ticket is 1020033
+$ gcc -O2 meet.c c/ticket.c -o meet -lpthread && ./meet
+the next ticket is 2000001
+$ gcc -O2 bench.c c/ticket.c -o bench -lpthread && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+plain, 1 thread              1.76     1.76     1.91     6.00     9.00
+atomic, 1 thread             4.42     4.12     4.44    15.00    17.00
+atomic, 2 threads           17.17    14.06    19.17    58.24    17.00
+atomic, 4 threads           30.01    26.75    33.69   101.84    17.00

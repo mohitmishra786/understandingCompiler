@@ -1,0 +1,14 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Node.js 26.15.1
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ node js/total.js
+small, not yet hot        23.18 ns
+small                      0.46 ns
+large, the first time     31.86 ns
+large                      0.78 ns
+with 2.5, first time      79.48 ns
+with 2.5                   0.63 ns
+small again                0.51 ns

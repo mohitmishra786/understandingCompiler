@@ -1,0 +1,15 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 -g shop.c -o shop
+$ perf record -q -o perf.data ./shop 60 >/dev/null 2>&1
+$ perf report -i perf.data --stdio 2>/dev/null | grep '%' | head -6
+    48.28%  shop     libc.so.6         [.] __strcmp_evex
+     8.24%  shop     libc.so.6         [.] __printf_fp_buffer_1.isra.0
+     7.79%  shop     shop              [.] find
+     6.85%  shop     libc.so.6         [.] hack_digit
+     5.39%  shop     libc.so.6         [.] __printf_buffer
+     4.56%  shop     libc.so.6         [.] __mpn_divrem

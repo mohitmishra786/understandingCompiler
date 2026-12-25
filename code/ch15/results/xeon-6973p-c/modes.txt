@@ -1,0 +1,20 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: rustc 1.100.1, Go 1.26.12, Zig 0.17.1
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ bash times.sh
+rustc                               4515 kB  0.245 0.254 0.259
+rustc -C opt-level=1                4497 kB  0.083 0.085 0.087
+rustc -O                            4497 kB  0.077 0.079 0.081
+rustc -O -C overflow-checks=on      4497 kB  0.082 0.084 0.087
+rustc -C opt-level=z                4497 kB  0.081 0.083 0.086
+rustc -O -C lto=fat -C strip=symbols   295 kB  0.080 0.083 0.085
+go build                            2404 kB  0.081 0.082 0.087
+go build -gcflags=-N -l             2404 kB  0.137 0.140 0.142
+go build -ldflags=-s -w             1593 kB  0.079 0.082 0.087
+zig -O debug                       10076 kB  0.167 0.170 0.173
+zig -O safe                         3730 kB  0.076 0.079 0.083
+zig -O fast                         3954 kB  0.075 0.077 0.079
+zig -O small                         136 kB  0.079 0.081 0.086

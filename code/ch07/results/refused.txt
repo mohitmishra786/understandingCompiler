@@ -1,0 +1,12 @@
+$ gcc -O2 -c wrong/refused.c
+wrong/refused.c: In function ‘price_and_tax’:
+wrong/refused.c:7:50: error: cannot tail-call: return value must be a
+    call
+    7 |     __attribute__((musttail)) return price(item) + 5;
+      |                                      ~~~~~~~~~~~~^~~
+$ clang -O2 -c wrong/refused.c
+wrong/refused.c:7:31: error: 'musttail' attribute requires that the
+    return value is the result of a function call
+    7 |     __attribute__((musttail)) return price(item) + 5;
+      |                               ^
+1 error generated.

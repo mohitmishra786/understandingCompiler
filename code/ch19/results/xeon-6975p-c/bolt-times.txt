@@ -1,0 +1,9 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: none
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ sh times.sh
+parcels    92 ms
+faster     91 ms

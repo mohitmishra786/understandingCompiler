@@ -1,0 +1,17 @@
+$ gcc -O2 -fdump-tree-ssa=/dev/stdout -c water.c | sed -n '/bb 2/,/^}/p'
+  <bb 2> :
+  dry_3 = 10 - wet_2(D);
+  if (dry_3 < 0)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  dry_4 = 0;
+
+  <bb 4> :
+  # dry_1 = PHI <dry_3(2), dry_4(3)>
+  _5 = dry_1 * 2;
+  return _5;
+
+}

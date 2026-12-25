@@ -1,0 +1,20 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ bash times.sh gcc
+gcc   -O0    2651 bytes  0.203 0.215 0.236
+gcc   -O1    2400 bytes  0.152 0.178 0.202
+gcc   -O2    2362 bytes  0.137 0.152 0.180
+gcc   -O3    2394 bytes  0.139 0.142 0.195
+gcc   -Os    2064 bytes  0.139 0.147 0.178
+gcc   -Oz    2048 bytes  0.132 0.140 0.173
+$ bash times.sh clang
+clang -O0    3069 bytes  0.199 0.207 0.267
+clang -O1    2614 bytes  0.133 0.142 0.152
+clang -O2    2662 bytes  0.133 0.145 0.168
+clang -O3    2678 bytes  0.131 0.139 0.159
+clang -Os    2521 bytes  0.131 0.136 0.158
+clang -Oz    2399 bytes  0.150 0.154 0.175

@@ -1,0 +1,27 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ awk -v n=9 -f make.awk >flat.c && gcc -w flat.c -o flat && ./flat
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc 200
+gcc -O1, 27 kB               5.35     5.29     5.48     none     none
+gcc -O2, 28 kB               5.25     5.20     5.31     none     none
+gcc -O3, 29 kB               5.17     5.13     9.24     none     none
+gcc -Os, 22 kB               7.46     7.40    83.72     none     none
+gcc -Oz, 21 kB               8.70     8.63     8.76     none     none
+$ bash times.sh gcc 20000
+gcc -O1, 2548 kB            25.35    24.51    29.00     none     none
+gcc -O2, 2547 kB            24.94    24.25    27.27     none     none
+gcc -O3, 2599 kB            13.65    13.33    16.48     none     none
+gcc -Os, 1988 kB            25.47    24.79    27.36     none     none
+gcc -Oz, 1968 kB            25.82    25.02    29.56     none     none
+$ bash times.sh clang 20000
+clang -O1, 3282 kB          36.16    35.17    38.22     none     none
+clang -O2, 3121 kB          14.25    13.91    16.66     none     none
+clang -O3, 3121 kB          14.46    14.24    15.93     none     none
+clang -Os, 3233 kB          20.18    19.76    22.48     none     none
+clang -Oz, 2316 kB          23.07    22.86    25.68     none     none

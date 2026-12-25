@@ -1,0 +1,15 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ sh times.sh $(uname -m | sed -n s/x86_64/-march=x86-64-v3/p)
+NAME has   0 letters:  13.2 ns, target 16 bytes into a line
+NAME has  16 letters:  13.2 ns, target  0 bytes into a line
+NAME has  32 letters:  13.2 ns, target 48 bytes into a line
+NAME has  48 letters:  13.2 ns, target 32 bytes into a line
+NAME has  64 letters:  13.1 ns, target 16 bytes into a line
+NAME has  80 letters:  13.1 ns, target  0 bytes into a line
+NAME has  96 letters:  15.8 ns, target 48 bytes into a line
+NAME has 112 letters:  13.1 ns, target 32 bytes into a line

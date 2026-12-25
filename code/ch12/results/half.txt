@@ -1,0 +1,4 @@
+$ gcc -O2 show.c c/half.c -o show && ./show
+half(-7) is -3, half_size(-7) is -4
+$ clang -O2 show.c c/half.c -o show && ./show
+half(-7) is -3, half_size(-7) is 2147483644

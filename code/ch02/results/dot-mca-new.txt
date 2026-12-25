@@ -1,0 +1,10 @@
+$ llvm-mca -mcpu=graniterapids -iterations=1000 loop.s | head -9
+Iterations:        1000
+Instructions:      6000
+Total Cycles:      3015
+Total uOps:        6000
+
+Dispatch Width:    6
+uOps Per Cycle:    1.99
+IPC:               1.99
+Block RThroughput: 1.0

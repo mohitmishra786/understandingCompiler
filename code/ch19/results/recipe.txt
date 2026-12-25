@@ -1,0 +1,10 @@
+$ gcc -O2 show.c c/*.c -o show
+$ ./show code.bin 100 +5 '*3' -1
+interpreted: 314
+translated:  314
+$ objdump -D -b binary -m i386:x86-64 -M intel code.bin | tail -n +8
+   0:   48 89 f8                mov    rax,rdi
+   3:   48 05 05 00 00 00       add    rax,0x5
+   9:   48 69 c0 03 00 00 00    imul   rax,rax,0x3
+  10:   48 2d 01 00 00 00       sub    rax,0x1
+  16:   c3                      ret

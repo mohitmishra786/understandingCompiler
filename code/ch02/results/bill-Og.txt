@@ -1,0 +1,13 @@
+$ gcc -g -Og -DWITH_MAIN c/bill.c -o bill
+$ gdb -q -batch -x session.gdb ./bill
+Breakpoint 1 at 0x401126: file c/bill.c, line 6.
+
+Breakpoint 1, bill (hours=hours@entry=6, rate=rate@entry=40) at
+    c/bill.c:6
+6           int base = hours * rate;
+7           int extra = base / 10;
+8           int total = base + extra + 25;
+9           return total;
+base = 240
+extra = 24
+total = 289

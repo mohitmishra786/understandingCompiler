@@ -1,0 +1,12 @@
+$ clang -O2 -fprofile-generate train.c c/field.c -o train
+$ ./train plain.csv
+32000 fields
+$ llvm-profdata merge *.profraw -o field.profdata
+$ llvm-profdata show --counts --function=field_length field.profdata \
+    | sed -n 2,5p
+  field_length:
+    Hash: 0x029b199b1fcecc18
+    Counters: 9
+    Block counts: [4000, 546940, 550350, 550350, 0, 3410, 550940,
+    32000, 29705]
+$ clang -O2 -fprofile-use=field.profdata train.c c/field.c -o train

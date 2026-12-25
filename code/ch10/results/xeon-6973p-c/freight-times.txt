@@ -1,0 +1,36 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-if-conversion -fno-if-conversion2 -fno-tree-loop-if-convert bench.c c/freight.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0% heavy                     0.29     0.28     0.34     none     none
+10% heavy                    1.10     1.09     1.15     none     none
+20% heavy                    1.75     1.74     1.77     none     none
+30% heavy                    2.28     2.26     2.32     none     none
+40% heavy                    2.80     2.78     2.94     none     none
+50% heavy                    3.25     3.23     3.36     none     none
+60% heavy                    3.03     3.01     3.05     none     none
+70% heavy                    2.54     2.52     2.69     none     none
+80% heavy                    1.98     1.97     2.07     none     none
+90% heavy                    1.24     1.24     1.26     none     none
+100% heavy                   0.27     0.26     0.29     none     none
+50% heavy, sorted            0.26     0.26     0.28     none     none
+$ gcc -O2 -fno-tree-vectorize bench.c c/freight.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0% heavy                     0.65     0.61     0.69     none     none
+10% heavy                    0.63     0.59     0.65     none     none
+20% heavy                    0.63     0.59     0.64     none     none
+30% heavy                    0.63     0.61     0.64     none     none
+40% heavy                    0.62     0.57     0.64     none     none
+50% heavy                    0.60     0.52     0.63     none     none
+60% heavy                    0.59     0.58     0.61     none     none
+70% heavy                    0.60     0.55     0.61     none     none
+80% heavy                    0.60     0.55     0.62     none     none
+90% heavy                    0.59     0.58     0.61     none     none
+100% heavy                   0.59     0.55     0.61     none     none
+50% heavy, sorted            0.59     0.54     0.61     none     none

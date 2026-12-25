@@ -1,0 +1,16 @@
+$ gcc -O2 -Q --help=optimizers | grep vect-cost
+  -fvect-cost-model=[unlimited|dynamic|cheap|very-cheap]       
+    very-cheap
+$ gcc -O2 -c c/warmer.c -fdump-tree-vect-details=vect.txt
+$ grep -E 'Vector (in|out)side|Scalar it' vect.txt | head -3
+  Vector inside of loop cost: 28
+  Scalar iteration cost: 28
+  Vector outside cost: 88
+$ gcc -O2 -fvect-cost-model=cheap -c c/warmer.c -fopt-info-vec
+c/warmer.c:4:24: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+$ gcc -O2 -fvect-cost-model=dynamic -c c/warmer.c -fopt-info-vec
+c/warmer.c:4:24: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+$ gcc -O3 -Q --help=optimizers | grep vect-cost
+  -fvect-cost-model=[unlimited|dynamic|cheap|very-cheap]        dynamic

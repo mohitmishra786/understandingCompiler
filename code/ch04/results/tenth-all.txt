@@ -1,0 +1,2 @@
+$ gcc -O2 -fno-ipa-icf all.c c/tenth.c -o all && ./all
+4294967296 numbers, 0 wrong results

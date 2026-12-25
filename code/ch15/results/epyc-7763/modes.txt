@@ -1,0 +1,20 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: rustc 1.100.1, Go 1.26.12, Zig 0.17.1
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ bash times.sh
+rustc                               4515 kB  0.449 0.465 0.485
+rustc -C opt-level=1                4497 kB  0.064 0.068 0.073
+rustc -O                            4497 kB  0.051 0.056 0.066
+rustc -O -C overflow-checks=on      4497 kB  0.047 0.053 0.056
+rustc -C opt-level=z                4497 kB  0.067 0.072 0.090
+rustc -O -C lto=fat -C strip=symbols   295 kB  0.045 0.050 0.053
+go build                            2404 kB  0.059 0.061 0.070
+go build -gcflags=-N -l             2404 kB  0.140 0.154 0.168
+go build -ldflags=-s -w             1593 kB  0.057 0.063 0.068
+zig -O debug                       10353 kB  0.201 0.215 0.226
+zig -O safe                         3733 kB  0.043 0.048 0.049
+zig -O fast                         4008 kB  0.048 0.050 0.055
+zig -O small                         136 kB  0.051 0.055 0.058

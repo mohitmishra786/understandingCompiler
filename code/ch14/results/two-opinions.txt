@@ -1,0 +1,13 @@
+$ gcc -O2 -Wall -Wextra shop.c rate.c -o shop && ./shop
+1089889894%
+$ gcc -O2 -flto shop.c rate.c -o shop
+shop.c:3:12: warning: type of ‘rate’ does not match original
+    declaration [-Wlto-type-mismatch]
+    3 | extern int rate; /* in percent */
+      |            ^
+rate.c:2:7: note: type ‘float’ should match type ‘int’
+    2 | float rate = 7.7f;
+      |       ^
+rate.c:2:7: note: ‘rate’ was previously declared here
+rate.c:2:7: note: code may be misoptimized unless
+    ‘-fno-strict-aliasing’ is used

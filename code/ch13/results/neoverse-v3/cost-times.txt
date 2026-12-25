@@ -1,0 +1,15 @@
+CPU:      Neoverse-V3, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 bench.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+store, relaxed               0.36     0.36     0.42     1.17     6.00
+store, release               0.36     0.31     0.45     1.17     6.00
+store, seq_cst               0.36     0.31     0.42     1.17     6.00
+load, relaxed                0.45     0.43     0.48     1.45     7.00
+load, acquire                0.45     0.43     0.48     1.44     7.00
+load, seq_cst                0.45     0.44     0.46     1.44     7.00

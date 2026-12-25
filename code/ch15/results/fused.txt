@@ -1,0 +1,6 @@
+$ gcc -O2 show.c c/change.c -o show && ./show
+0
+$ gcc -O2 -march=x86-64-v3 show.c c/change.c -o show && ./show
+-5.55112e-17
+$ gcc -O2 -march=x86-64-v3 -std=c17 show.c c/change.c -o show && ./show
+0

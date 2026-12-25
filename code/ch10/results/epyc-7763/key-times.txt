@@ -1,0 +1,16 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-if-conversion -fno-if-conversion2 -fno-tree-loop-if-convert bench.c c/key.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+a letter in 50               0.64     0.63     0.70     none     none
+letters at random            3.60     3.58     3.85     none     none
+$ gcc -O2 -fno-tree-vectorize bench.c c/key.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+a letter in 50               1.25     1.24     1.27     none     none
+letters at random            1.24     1.24     1.26     none     none

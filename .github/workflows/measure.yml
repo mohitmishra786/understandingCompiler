@@ -1,0 +1,57 @@
+# Times that the book prints. The results are downloaded and committed by
+# hand, because every run may land on another processor.
+name: measure
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: Number of the chapter
+        required: true
+      x86:
+        description: x86-64 machines, as a JSON list of numbers
+        default: "[1, 2, 3, 4]"
+permissions:
+  contents: read
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  x86-64:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: ${{ fromJSON(inputs.x86) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps: &steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/compilers
+      - run: sudo sysctl kernel.perf_event_paranoid=-1
+      - env:
+          CHAPTER: ${{ inputs.chapter }}
+        run: |
+          docker run --rm --security-opt seccomp=unconfined --cap-add PERFMON --cap-add SYS_PTRACE -e GITHUB_SHA \
+            -e CPU_NAME="$(lscpu | sed -n 's/^Model name: *//p' | head -1)" \
+            -v "$PWD/code":/code compiler-book python3 tools/measure.py out "$CHAPTER"
+      - uses: ./.github/actions/compilers
+        if: ${{ inputs.chapter == '19' }}
+        with:
+          file: jit.Dockerfile
+          tag: jit
+      - if: ${{ inputs.chapter == '19' }}
+        run: |
+          docker run --rm -e GITHUB_SHA -e CPU_NAME="$(lscpu | sed -n 's/^Model name: *//p' | head -1)" \
+            -v "$PWD/code":/code jit python3 tools/measure.py out 19
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: measure-${{ runner.arch }}-${{ matrix.sample }}
+          path: code/out
+  arm64:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [1, 2]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps: *steps

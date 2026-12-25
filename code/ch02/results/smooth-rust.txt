@@ -1,0 +1,6 @@
+$ rustc -O --crate-type=lib -C debuginfo=1 -C \
+    llvm-args=-pass-remarks=loop-vectorize rust/smooth.rs
+remark: rust/smooth.rs:11:22: vectorized loop (vectorization width: 4,
+    interleaved count: 2)
+remark: rust/smooth.rs:11:22: vectorized loop (vectorization width: 4,
+    interleaved count: 2)

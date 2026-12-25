@@ -1,0 +1,14 @@
+$ clang -O2 -Rpass=loop-vectorize -Rpass-analysis=loop-vectorize -c \
+    c/smooth.c -o smooth.o
+c/smooth.c:6:14: remark: loop not vectorized: unsafe dependent memory
+    operations in loop. Use #pragma clang loop distribute(enable) to
+    allow loop distribution to attempt to isolate the offending
+    operations into a separate loop
+Backward loop carried data dependence. Memory location is the same as
+    accessed at c/smooth.c:6:37 [-Rpass-analysis=loop-vectorize]
+    6 |         x[i] = 0.5f * x[i] + 0.5f * x[i - 1];
+      |              ^
+c/smooth.c:14:5: remark: vectorized loop (vectorization width: 4,
+    interleaved count: 2) [-Rpass=loop-vectorize]
+   14 |     for (long i = 1; i < count; i++)
+      |     ^

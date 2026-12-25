@@ -1,0 +1,17 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 ruler.c -o ruler && ./ruler
+1 at once
+  copy 1: 0.979 ns at the start, 0.983 ns after 3 s
+2 at once
+  copy 1: 0.986 ns at the start, 0.969 ns after 3 s
+  copy 2: 0.985 ns at the start, 0.969 ns after 3 s
+4 at once
+  copy 1: 1.018 ns at the start, 1.046 ns after 3 s
+  copy 2: 1.019 ns at the start, 1.046 ns after 3 s
+  copy 3: 1.019 ns at the start, 1.046 ns after 3 s
+  copy 4: 1.019 ns at the start, 1.046 ns after 3 s

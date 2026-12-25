@@ -1,0 +1,11 @@
+$ node --print-bytecode --print-bytecode-filter=full js/boxes.js 7 | \
+    grep -oE '[A-Z][A-Za-z]+ .*FBV.*|Lda.*|Return'
+LdaImmutableCurrentContextSlot [2]
+Div a0, FBV[1]
+BitwiseOrSmi [0], FBV[0]
+Return
+$ grep 'completed compiling' log.txt | grep -v OSR | grep -oE \
+    '(full|block) |target [A-Z]+' | paste - -
+full    target MAGLEV
+block   target MAGLEV
+block   target TURBOFAN

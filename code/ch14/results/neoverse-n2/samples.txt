@@ -1,0 +1,19 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ cd by-samples && sh samples.sh
+field_length:2033:0
+ 1: 7
+ 3: 384
+ 4: 157
+ 5: 563
+ 6: 11
+ 9: 725
+ 12: 186
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+no profile                   1.18     1.17     1.23     4.00    12.49
+samples                      1.34     1.32     1.36     4.53    13.38

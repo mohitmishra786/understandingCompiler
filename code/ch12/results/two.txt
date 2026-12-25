@@ -1,0 +1,11 @@
+$ gcc -O0 wrong/show.c wrong/two.c -o show && ./show
+returned 2, in memory 2
+$ gcc -O2 wrong/show.c wrong/two.c -o show && ./show
+returned 1, in memory 2
+$ gcc -O2 -fno-strict-aliasing wrong/show.c wrong/two.c -o show && \
+    ./show
+returned 2, in memory 2
+$ gcc -O2 -Wall -fno-diagnostics-show-caret -c wrong/sign.c wrong/two.c
+wrong/sign.c: In function ‘below_zero’:
+wrong/sign.c:6:13: warning: dereferencing type-punned pointer will
+    break strict-aliasing rules [-Wstrict-aliasing]

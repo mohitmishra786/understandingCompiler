@@ -1,0 +1,16 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O3 meters.c -o meters && ./meters
+start
+499 meters
+$ grep -m1 -ow avx512vl /proc/cpuinfo | wc -l
+0
+$ gcc -O3 -march=x86-64-v4 meters.c -o meters
+$ ./meters; echo exit $?
+start
+Illegal instruction (core dumped)
+exit 132

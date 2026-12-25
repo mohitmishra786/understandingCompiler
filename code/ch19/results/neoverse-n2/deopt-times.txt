@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Node.js 26.15.1
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ node js/total.js
+small, not yet hot        27.51 ns
+small                      0.73 ns
+large, the first time     38.37 ns
+large                      1.14 ns
+with 2.5, first time      74.55 ns
+with 2.5                   1.45 ns
+small again                0.61 ns

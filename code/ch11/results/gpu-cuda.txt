@@ -1,0 +1,34 @@
+$ clang -x cuda --cuda-device-only -nogpuinc -nogpulib \
+    --cuda-gpu-arch=sm_75 -O2 -S saxpy.cu -o -
+.visible .entry scale_and_add(
+        .param .u64 .ptr .align 1 scale_and_add_param_0,
+        .param .u64 .ptr .align 1 scale_and_add_param_1,
+        .param .f32 scale_and_add_param_2,
+        .param .u32 scale_and_add_param_3
+)
+{
+        .reg .pred      %p<2>;
+        .reg .b32       %r<10>;
+        .reg .b64       %rd<8>;
+        ld.param.b64    %rd3, [scale_and_add_param_0];
+        ld.param.b64    %rd4, [scale_and_add_param_1];
+        cvta.to.global.u64      %rd1, %rd4;
+        cvta.to.global.u64      %rd2, %rd3;
+        ld.param.b32    %r3, [scale_and_add_param_3];
+        mov.u32         %r4, %ctaid.x;
+        mov.u32         %r5, %ntid.x;
+        mov.u32         %r6, %tid.x;
+        mad.lo.s32      %r1, %r4, %r5, %r6;
+        setp.ge.s32     %p1, %r1, %r3;
+        @%p1 bra        $L__BB0_2;
+        ld.param.b32    %r2, [scale_and_add_param_2];
+        mul.wide.s32    %rd5, %r1, 4;
+        add.s64         %rd6, %rd1, %rd5;
+        ld.global.b32   %r7, [%rd6];
+        add.s64         %rd7, %rd2, %rd5;
+        ld.global.b32   %r8, [%rd7];
+        fma.rn.f32      %r9, %r2, %r7, %r8;
+        st.global.b32   [%rd7], %r9;
+$L__BB0_2:
+        ret;
+}

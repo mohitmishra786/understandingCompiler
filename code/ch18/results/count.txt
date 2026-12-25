@@ -1,0 +1,17 @@
+$ sh count.sh
+146
+8 instcombine
+8 simplifycfg
+5 lcssa
+5 loop-simplify
+4 sroa
+$ clang -O2 -mllvm -print-changed=quiet -mllvm \
+    -filter-print-funcs=water -c water.c 2>&1 | sed -n '/isel/q; \
+    s/.*Dump After \([A-Za-z0-9]*\) on.*/\1/p'
+SimplifyCFGPass
+SROAPass
+GlobalOptPass
+InstCombinePass
+CorrelatedValuePropagationPass
+TailCallElimPass
+PostOrderFunctionAttrsPass

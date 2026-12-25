@@ -1,0 +1,18 @@
+$ grep -nE '0x0[8C]\]|imul|Total' move.s
+22:       mov      esi, dword ptr [rdi+0x08]
+31:       mov      dword ptr [rdi+0x08], -1
+44:       mov      dword ptr [rdi+0x0C], esi
+46:       mov      rsi, gword ptr [rsi+0x08]
+47:       mov      rsi, gword ptr [rsi+0x08]
+54:       mov      dword ptr [rdi+0x08], 1
+74:       mov      dword ptr [rdi+0x08], -1
+85:       mov      ebx, dword ptr [rdi+0x0C]
+86:       imul     ebx, dword ptr [rax+0x38]
+91:       mov      rsi, gword ptr [rsi+0x08]
+92:       mov      rsi, gword ptr [rsi+0x08]
+100:       mov      dword ptr [rdi+0x08], esi
+127:       mov      dword ptr [rdi+0x08], -2
+150:       cmp      r14d, dword ptr [rdi+0x08]
+191:       mov      dword ptr [r15+0x08], -2
+200:; Total bytes of code 564
+319:; Total bytes of code 614

@@ -1,0 +1,16 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 compare.c c/interval.c -o compare && ./compare
+A against A, and in the middle another program starts
+  first A, then B  0.9612
+  in pairs         0.9981
+0.0% more work: 1.0008, 95% from 0.9984 to 1.0038
+0.5% more work: 1.0056, 95% from 1.0019 to 1.0078
+1.0% more work: 1.0087, 95% from 1.0065 to 1.0117
+2.0% more work: 1.0213, 95% from 1.0177 to 1.0238
+5.0% more work: 1.0520, 95% from 1.0477 to 1.0563
+A against A, 200 times: 7 intervals without 1

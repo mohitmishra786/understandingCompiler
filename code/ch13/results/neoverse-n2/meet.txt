@@ -1,0 +1,10 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c c/room.c -o meet -lpthread && ./meet
+relaxed          nobody     486   one  268483   both  731031
+release, acquire nobody  213073   one  786927   both       0
+seq_cst          nobody  237663   one  762337   both       0

@@ -1,0 +1,61 @@
+# Which optimizations
+-O0 | none, for the debugger | /Od
+-Og | only what leaves the debugger useful |
+-O1 | the ones that cost little time |
+-O2 | the usual choice for a release | /O2
+-O3 | larger code where it may be faster |
+-Os | like `-O2`, but smaller | /O1
+-Oz | as small as possible |
+-flto | keep the program open until it is linked | /GL
+-flto=thin | the same with summaries, in parallel |
+-fprofile-generate | count while the program runs | /GENPROFILE
+# Which processor
+-march=x86-64-v3 | may use AVX2, BMI and FMA | /arch:AVX2
+-march=native | may use all that this machine has |
+-mtune=znver5 | order the instructions for one processor | /favor:AMD64
+-mprefer-vector-width=512 | choose the width of vectors | /vlen=512
+# What may be assumed
+-fwrapv | signed numbers wrap around |
+-fno-strict-aliasing | types may share a place |
+-fno-delete-null-pointer-checks | address 0 may be used |
+-ffp-contract=off | never join a product and a sum | /fp:precise
+-frounding-math | the direction of rounding may change | /fp:strict
+-ffast-math | all of the freedoms for floats | /fp:fast
+-fassociative-math | floats may be added in any order |
+-ffinite-math-only | no infinity and no NaN |
+-fno-math-errno | functions need not set `errno` |
+-fno-builtin | `memcpy` and others are plain functions | /Oi-
+# One optimization
+-fno-inline | expand no call | /Ob0
+-foptimize-sibling-calls | turn calls at the end into jumps |
+-funroll-loops | copy the body of more loops |
+-fno-tree-vectorize | no vectors, name of GCC |
+-fno-vectorize | no vectors in loops, name of Clang |
+-fno-slp-vectorize | no vectors outside of loops, name of Clang |
+-floop-interchange | exchange two loops |
+-fmodulo-sched | let the rounds of a loop overlap |
+-fipa-cp-clone | copy a function for one argument |
+-ffunction-sections | let the linker drop single functions | /Gy
+# Reports and listings
+-S | write assembly | /FA
+-masm=intel | the notation of this book |
+-g | store lines and variables | /Z7
+-fno-omit-frame-pointer | keep the chain of frames for `perf` |
+-fopt-info | what was optimized, GCC |
+-fopt-info-vec-missed | which loops stayed as they were, GCC | /Qvec-report:2
+-Rpass=inline | what was expanded, Clang |
+-Rpass-missed=loop-vectorize | which loops stayed as they were, Clang | /Qvec-report:2
+-fsave-optimization-record | all remarks in a file |
+-fdump-tree-optimized | the last GIMPLE |
+-emit-llvm | LLVM IR in place of machine code |
+# Safety
+-Wall | the common warnings | /W4
+-fsanitize=address | look for wrong addresses at run time | /fsanitize=address
+-fsanitize=undefined | look for undefined behavior |
+-fsanitize=thread | look for data races |
+-fsanitize=memory | look for unset memory |
+-fsanitize=type | look for types that share a place |
+-fstack-protector-strong | check the frame before the return | /GS
+-fhardened | several of these protections together |
+-ftrivial-auto-var-init=zero | clear local variables |
+-D_FORTIFY_SOURCE=3 | check the sizes of copies |

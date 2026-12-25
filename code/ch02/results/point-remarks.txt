@@ -1,0 +1,3 @@
+$ go build -gcflags=-m -o point go/point.go 2>&1 | grep point.go:1
+go/point.go:10:7: &point{...} does not escape
+go/point.go:16:7: &point{...} escapes to heap

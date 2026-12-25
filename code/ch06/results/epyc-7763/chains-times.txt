@@ -1,0 +1,16 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1 chain                      0.90     0.90     1.01     none     none
+2 chains                     0.45     0.45     0.50     none     none
+4 chains                     0.24     0.24     0.27     none     none
+6 chains                     0.16     0.16     0.20     none     none
+8 chains                     0.16     0.16     0.19     none     none
+12 chains                    0.16     0.16     0.19     none     none
+16 chains                    0.16     0.16     0.20     none     none

@@ -1,0 +1,18 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   99393e3143784c4303afb5dbe114baaaf2ede128
+Date:     2026-12-24
+
+$ gcc -O3 bench.c c/twice.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+int, <=                      0.06     0.06     0.08     0.22     1.51
+unsigned, <=                 0.26     0.26     0.28     1.01     5.00
+size_t, <                    0.06     0.06     0.08     0.22     1.51
+$ clang -O2 bench.c c/twice.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+int, <=                      0.05     0.05     0.08     0.18     1.13
+unsigned, <=                 0.05     0.05     0.08     0.20     1.26
+size_t, <                    0.05     0.05     0.07     0.18     1.13

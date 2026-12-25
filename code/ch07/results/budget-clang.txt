@@ -1,0 +1,13 @@
+$ clang -O2 -Rpass=inline -fno-caret-diagnostics -c c/budget.c
+c/budget.c:17:22: remark: 'stir' inlined into 'point_key' with
+    (cost=10, threshold=337) at callsite point_key:2:22; [-Rpass=inline]
+c/budget.c:17:17: remark: 'stir' inlined into 'point_key' with
+    (cost=10, threshold=337) at callsite point_key:2:17; [-Rpass=inline]
+c/budget.c:17:12: remark: 'stir' inlined into 'point_key' with
+    (cost=-14990, threshold=337) at callsite point_key:2:12;
+    [-Rpass=inline]
+c/budget.c:22:12: remark: 'point_key' inlined into 'line_key' with
+    (cost=105, threshold=337) at callsite line_key:2:12; [-Rpass=inline]
+c/budget.c:23:12: remark: 'point_key' inlined into 'line_key' with
+    (cost=-14895, threshold=337) at callsite line_key:3:12;
+    [-Rpass=inline]

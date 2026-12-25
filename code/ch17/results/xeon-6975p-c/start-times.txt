@@ -1,0 +1,12 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   fc6ceb0c0fd1a85a279e0d219b2801863a5aa4cc
+Date:     2026-12-25
+
+$ sh times.sh
+empty, static                   150    137    286
+empty, C library shared         217    203    365
+5,000 functions, one file       220    203    396
+5,000 shared, when needed       269    252    405
+5,000 shared, at the start      663    633    864

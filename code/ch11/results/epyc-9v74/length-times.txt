@@ -1,0 +1,36 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   abe2dfe3c8acae8bbd3a05e0dcc4785f190d3c25
+Date:     2026-12-24
+
+$ gcc -O3 -fno-tree-vectorize bench.c c/warmer.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+3 numbers                    0.59     0.59     0.79     none     none
+7 numbers                    0.34     0.34     0.48     none     none
+8 numbers                    0.30     0.30     0.30     none     none
+15 numbers                   0.28     0.24     0.38     none     none
+16 numbers                   0.23     0.23     0.34     none     none
+100 numbers                  0.17     0.17     0.17     none     none
+4096 numbers                 0.15     0.15     0.15     none     none
+$ gcc -O3 bench.c c/warmer.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+3 numbers                    0.69     0.59     0.81     none     none
+7 numbers                    0.42     0.42     0.64     none     none
+8 numbers                    0.37     0.37     0.56     none     none
+15 numbers                   0.20     0.20     0.20     none     none
+16 numbers                   0.22     0.22     0.22     none     none
+100 numbers                  0.10     0.10     0.10     none     none
+4096 numbers                 0.08     0.08     0.08     none     none
+$ gcc -O3 -march=native bench.c c/warmer.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+3 numbers                    2.45     2.45     2.96     none     none
+7 numbers                    1.06     1.06     1.28     none     none
+8 numbers                    0.93     0.92     1.15     none     none
+15 numbers                   0.49     0.49     0.64     none     none
+16 numbers                   0.24     0.24     0.28     none     none
+100 numbers                  0.08     0.07     0.26     none     none
+4096 numbers                 0.04     0.04     0.04     none     none

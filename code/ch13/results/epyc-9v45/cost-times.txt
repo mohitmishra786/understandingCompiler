@@ -1,0 +1,15 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 bench.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+store, relaxed               0.22     0.22     0.30     none     none
+store, release               0.23     0.22     0.26     none     none
+store, seq_cst               4.46     4.42     4.57     none     none
+load, relaxed                0.22     0.22     0.29     none     none
+load, acquire                0.22     0.22     0.25     none     none
+load, seq_cst                0.22     0.22     0.29     none     none

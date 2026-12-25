@@ -1,0 +1,7 @@
+$ go build go/constants.go
+$ go tool nm -size constants | grep -E ' \
+    main.(init|months|yearDays|each)'
+  49e1a0          6 T main.each
+  49e120        115 T main.init
+  579c00         96 D main.months
+  5a4118          8 D main.yearDays

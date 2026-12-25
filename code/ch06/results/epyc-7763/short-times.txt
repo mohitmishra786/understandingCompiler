@@ -1,0 +1,26 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-unroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               3.32     3.31     3.34     none     none
+4096 numbers              3780.19  3780.12  5038.19     none     none
+$ gcc -O2 -funroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               3.72     3.70     3.91     none     none
+4096 numbers              3775.19  3774.50  4646.12     none     none
+$ clang -O2 -fno-unroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               3.34     3.33     3.37     none     none
+4096 numbers              3783.31  3782.63  4370.06     none     none
+$ clang -O2 bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               4.12     4.10     4.17     none     none
+4096 numbers              3778.94  3778.25  5177.19     none     none

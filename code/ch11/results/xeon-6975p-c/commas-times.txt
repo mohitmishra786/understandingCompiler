@@ -1,0 +1,18 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   abe2dfe3c8acae8bbd3a05e0dcc4785f190d3c25
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/count.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+commas                       0.26     0.26     0.32     1.03     7.00
+$ gcc -O2 bench.c c/count.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+commas                       0.14     0.14     0.37     0.55     2.32
+$ clang -O2 bench.c c/count.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+commas                       0.34     0.33     0.37     1.28     4.76

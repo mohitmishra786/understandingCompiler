@@ -1,0 +1,18 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   121cbf80c39b724f39049b6811e4153ccdc0f1fe
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/readings.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+no hint                      0.30     0.30     0.33     1.03     5.01
+expect no                    0.30     0.30     0.32     1.03     5.01
+expect yes                   0.60     0.60     0.62     2.04     5.01
+$ clang -O2 bench.c c/readings.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+no hint                      0.30     0.30     0.32     1.03     5.01
+expect no                    0.30     0.30     0.31     1.02     5.01
+expect yes                   0.60     0.60     0.61     2.04     5.01

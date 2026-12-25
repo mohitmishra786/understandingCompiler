@@ -1,0 +1,26 @@
+$ gcc -O2 -fprofile-generate -c c/boxes.c -o boxes.o
+$ gcc -O2 -fprofile-generate bench.c boxes.o -o bench
+$ gcc -O2 -fprofile-use -S -masm=intel c/boxes.c -o boxes.s
+$ grep -vE '^[[:space:]]+[.]|^[.]L[A-Z]' boxes.s
+boxes:
+        mov     rcx, rdx
+        cmp     esi, 12
+        jne     .L2
+        movsxd  rdx, edi
+        mov     eax, edi
+        imul    rdx, rdx, 715827883
+        sar     eax, 31
+        sar     rdx, 33
+        sub     edx, eax
+        lea     eax, [rdx+rdx*2]
+        sal     eax, 2
+        sub     edi, eax
+        mov     eax, edx
+        mov     DWORD PTR [rcx], edi
+        ret
+.L2:
+        mov     eax, edi
+        cdq
+        idiv    esi
+        mov     DWORD PTR [rcx], edx
+        ret

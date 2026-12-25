@@ -1,0 +1,82 @@
+16 go    large: as in the book
+ 1 gcc   add: as in the book
+ 1 clang add: as in the book
+ 2 gcc   read_any: as in the book
+ 2 clang read_any: as in the book
+ 3 clang blur: as in the book
+ 4 gcc   discount: as in the book
+ 4 clang discount: as in the book
+ 4 gcc   fare: as in the book
+ 4 clang fare: as in the book
+ 5 gcc   seconds: as in the book
+ 5 clang seconds: as in the book
+ 6 gcc   is_teen: as in the book
+ 6 clang is_teen: as in the book
+ 7 gcc   weeks: as in the book
+ 7 clang weeks: as in the book
+ 8 gcc   fits_five: as in the book
+ 8 clang fits_five: as in the book
+ 9 gcc   rotate_7: as in the book
+ 9 clang rotate_7: as in the book
+ 9 gcc   rotate_7: as in the book
+ 9 clang rotate_7: as in the book
+10 gcc   is_vowel: as in the book
+10 clang is_vowel: as in the book
+11 gcc   share: as in the book
+11 clang share: as in the book
+12 gcc   scale: as in the book
+12 clang scale: as in the book
+13 gcc   gcd: as in the book
+13 clang gcd: as in the book
+14 gcc   digit_sum: as in the book
+14 clang digit_sum: as in the book
+15 gcc   length: as in the book
+15 clang length: as in the book
+17 gcc   label_width: as in the book
+17 clang label_width: as in the book
+17 gcc   label_width: as in the book
+17 clang label_width: as in the book
+18 gcc   root: as in the book
+18 clang root: as in the book
+18 gcc   root: as in the book
+18 clang root: as in the book
+19 gcc   cheaper: as in the book
+19 clang cheaper: as in the book
+20 gcc   cheaper: as in the book
+20 clang cheaper: as in the book
+21 gcc   raise: as in the book
+21 clang raise: as in the book
+22 gcc   commas: as in the book
+22 clang commas: as in the book
+23 gcc   twice: as in the book
+23 clang twice: as in the book
+24 gcc   copy_all: as in the book
+24 clang copy_all: as in the book
+25 gcc   next_ticket: as in the book
+25 clang next_ticket: as in the book
+26 gcc   give_back: as in the book
+26 clang give_back: as in the book
+27 gcc   total: as in the book
+27 clang total: as in the book
+28 gcc   total_letters: as in the book
+28 clang total_letters: as in the book
+29 gcc   visitor: as in the book
+29 clang visitor: as in the book
+30 gcc   change: as in the book
+30 clang change: as in the book
+31 gcc   used: as in the book
+31 clang used: as in the book
+31 gcc   hidden: as in the book
+31 clang hidden: as in the book
+32 gcc   bill: as in the book
+32 clang bill: as in the book
+33 gcc   total: as in the book
+33 clang total: as in the book
+34 gcc   patch_arm: as in the book
+34 clang patch_arm: as in the book
+35 clang water: as in the book
+36 gcc   bill_mean: as in the book
+36 clang bill_mean: as in the book
+37 gcc   total_guarded: as in the book
+37 clang total_guarded: as in the book
+38 gcc   price_virtual: as in the book

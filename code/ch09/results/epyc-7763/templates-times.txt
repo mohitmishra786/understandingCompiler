@@ -1,0 +1,14 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   1ac0285e91d6f8adc5cb741b5bdd262d55383219
+Date:     2026-12-24
+
+$ sh build.sh
+ms        numbers      old      new
+g++           256      207      110
+clang++       256      115       69
+g++          1000      895      132
+clang++      1000      456       94
+g++          4000     7051      277
+clang++      4000     3414      298

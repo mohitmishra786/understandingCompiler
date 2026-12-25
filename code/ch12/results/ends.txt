@@ -1,0 +1,3 @@
+$ gcc -O2 show.c c/until_one.c -o show && timeout 5 ./show
+$ clang -O2 show.c c/until_one.c -o show && timeout 5 ./show
+until_one(0) is 1

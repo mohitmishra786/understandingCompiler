@@ -1,0 +1,12 @@
+$ gcc -O2 -fopt-info-loop -c c/split.c
+c/split.c:7:24: optimized: Loop 1 distributed: split to 0 loops and 2
+    library calls.
+$ gcc -O3 -fopt-info-loop -c c/split.c
+c/split.c:7:24: optimized: Loop 1 distributed: split to 0 loops and 2
+    library calls.
+c/split.c:18:24: optimized: Loop 1 distributed: split to 2 loops and 0
+    library calls.
+c/split.c:18:24: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+c/split.c:18:24: optimized: loop with 2 iterations completely unrolled
+    (header execution count 36207767)

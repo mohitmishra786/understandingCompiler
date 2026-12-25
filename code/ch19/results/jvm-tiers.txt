@@ -1,0 +1,12 @@
+$ javac -d . java/Boxes.java
+$ javap -c Boxes | sed -n '/int full/,/ireturn/p'
+  static int full(int);
+    Code:
+         0: iload_0
+         1: getstatic     #7                  // Field PER_BOX:I
+         4: idiv
+         5: ireturn
+$ grep -o '[34] *Boxes::full.*' log.txt
+3       Boxes::full (6 bytes)
+4       Boxes::full (6 bytes)
+3       Boxes::full (6 bytes)   made not entrant: not used

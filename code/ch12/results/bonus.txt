@@ -1,0 +1,8 @@
+$ gcc -O2 -Wall -Wextra -c wrong/bonus.c
+$ clang -O2 -Wall -fno-caret-diagnostics -c wrong/bonus.c
+wrong/bonus.c:5:9: warning: variable 'dollars' is used uninitialized
+    whenever 'if' condition is false [-Wsometimes-uninitialized]
+wrong/bonus.c:7:12: note: uninitialized use occurs here
+wrong/bonus.c:5:5: note: remove the 'if' if its condition is always true
+wrong/bonus.c:4:16: note: initialize the variable 'dollars' to silence
+    this warning

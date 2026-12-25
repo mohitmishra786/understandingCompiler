@@ -1,0 +1,10 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c c/room.c -o meet -lpthread && ./meet
+relaxed          nobody     130   one  999052   both     818
+release, acquire nobody     148   one  998840   both    1012
+seq_cst          nobody    4607   one  995393   both       0

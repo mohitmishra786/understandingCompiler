@@ -1,0 +1,5 @@
+$ gcc -O2 show.c c/order.c -o show && ./show
+as in the source: 2258580 jumps
+  start quote? flip backslash? skip end? return next
+the best order: 582350 jumps
+  start flip next quote? backslash? end? return skip

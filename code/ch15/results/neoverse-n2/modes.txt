@@ -1,0 +1,20 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: rustc 1.100.1, Go 1.26.12, Zig 0.17.1
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ bash times.sh
+rustc                               4589 kB  0.411 0.420 0.426
+rustc -C opt-level=1                4578 kB  0.072 0.074 0.076
+rustc -O                            4578 kB  0.059 0.061 0.063
+rustc -O -C overflow-checks=on      4578 kB  0.060 0.063 0.067
+rustc -C opt-level=z                4579 kB  0.071 0.075 0.079
+rustc -O -C lto=fat -C strip=symbols   332 kB  0.057 0.060 0.064
+go build                            2332 kB  0.060 0.062 0.064
+go build -gcflags=-N -l             2332 kB  0.160 0.163 0.169
+go build -ldflags=-s -w             1573 kB  0.058 0.063 0.065
+zig -O debug                        4241 kB  0.261 0.267 0.277
+zig -O safe                         3531 kB  0.060 0.061 0.064
+zig -O fast                         3926 kB  0.060 0.062 0.065
+zig -O small                         134 kB  0.062 0.065 0.067

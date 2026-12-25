@@ -1,0 +1,8 @@
+$ rustc -O --crate-type rlib sensor.rs
+$ rustc -O --extern sensor=libsensor.rlib station.rs
+$ nm -C station | grep -oE 'sensor::.*'
+sensor::celsius_checked
+sensor::asleep
+$ rustc -O -C lto=fat --extern sensor=libsensor.rlib station.rs
+$ nm -C station | grep -oE 'sensor::.*'
+sensor::asleep

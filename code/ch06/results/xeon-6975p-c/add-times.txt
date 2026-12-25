@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-unroll-loops bench.c c/add.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1 per round                  0.22     0.22     0.33     0.87     6.02
+4 per round                  0.18     0.18     0.23     0.72     3.77

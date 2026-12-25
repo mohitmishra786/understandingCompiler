@@ -1,0 +1,27 @@
+$ gcc -O2 -fdump-tree-ccp1 -c c/parking.c
+$ grep -vE '^$|^;; |Global' *.ccp1
+int parking (int minutes)
+{
+  int paid;
+  int cents;
+  int cents_per_hour;
+  int free;
+  int _6;
+  <bb 2> :
+  paid_5 = minutes_4(D) + -15;
+  _6 = paid_5 * 4;
+  return _6;
+}
+Folding predicate 1 != 0 to 1
+Removing basic block 4
+Merging blocks 2 and 3
+Merging blocks 2 and 5
+int minutes_per_week ()
+{
+  int week;
+  int day;
+  int hours;
+  <bb 2> :
+  // predicted unlikely by early return (on trees) predictor.
+  return 10080;
+}

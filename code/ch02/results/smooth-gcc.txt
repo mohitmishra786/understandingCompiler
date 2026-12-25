@@ -1,0 +1,5 @@
+$ gcc -O3 -fopt-info-vec -c c/smooth.c -o smooth.o
+c/smooth.c:14:24: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+c/smooth.c:14:24: optimized: epilogue loop vectorized using 8 byte
+    vectors and unroll factor 2

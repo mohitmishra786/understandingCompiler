@@ -1,0 +1,16 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+1 chain                      0.74     0.74     0.82     2.89     2.50
+2 chains                     0.38     0.37     0.44     1.46     2.51
+4 chains                     0.19     0.19     0.23     0.75     1.76
+6 chains                     0.16     0.16     0.20     0.65     1.51
+8 chains                     0.13     0.13     0.17     0.51     1.38
+12 chains                    0.13     0.13     0.16     0.51     1.26
+16 chains                    0.13     0.13     0.16     0.51     1.20

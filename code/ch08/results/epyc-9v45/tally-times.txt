@@ -1,0 +1,12 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -pthread bench.c c/tally.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+one thread                   0.43     0.41     0.44     none     none
+two, on one line             9.37     8.50     9.83     none     none
+two, on two lines            0.45     0.42     0.48     none     none

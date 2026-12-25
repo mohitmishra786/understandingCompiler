@@ -1,0 +1,23 @@
+$ sed -n '/(Tier0)$/,/Total/p' code.txt | grep '^  '
+       push     rbp
+       sub      rsp, 16
+       lea      rbp, [rsp+0x10]
+       mov      dword ptr [rbp-0x04], edi
+       mov      rdi, CONSTANT
+       call     [CORINFO_HELP_GET_NONGCSTATIC_BASE]
+       mov      eax, dword ptr [rbp-0x04]
+       cdq
+       idiv     edx:eax, dword ptr [(reloc)]
+       add      rsp, 16
+       pop      rbp
+       ret
+$ sed -n '/(Tier1)$/,/Total/p' code.txt | grep '^  '
+       mov      edx, CONSTANT
+       mov      eax, edx
+       imul     edx:eax, edi
+       add      edx, edi
+       mov      eax, edx
+       shr      eax, 31
+       sar      edx, 2
+       add      eax, edx
+       ret

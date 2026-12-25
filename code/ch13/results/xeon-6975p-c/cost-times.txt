@@ -1,0 +1,15 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 bench.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+store, relaxed               0.32     0.32     0.45     1.24     6.00
+store, release               0.32     0.32     0.36     1.24     6.00
+store, seq_cst               4.42     4.36     4.86    17.03     7.00
+load, relaxed                0.37     0.37     0.42     1.43     6.00
+load, acquire                0.35     0.35     0.40     1.39     7.00
+load, seq_cst                0.35     0.35     0.40     1.39     7.00

@@ -1,0 +1,24 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: Zig 0.17.1, GCC 16.2.0, Clang 23.1.8, rustc 1.100.1
+Commit:   1ac0285e91d6f8adc5cb741b5bdd262d55383219
+Date:     2026-12-24
+
+$ sh build.sh
+          numbers       ms
+g++             1       78
+clang++         1       62
+rustc           1       31
+zig             1       39
+g++          1000       84
+clang++      1000       66
+rustc        1000       36
+zig          1000       46
+g++         10000      127
+clang++     10000       85
+rustc       10000       68
+zig         10000      104
+g++        100000      688
+clang++    100000      330
+rustc      100000      373
+zig        100000      716

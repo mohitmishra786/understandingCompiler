@@ -1,0 +1,14 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/parity.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+table, alone                 1.54     1.54     1.69     6.01    17.00
+folding, alone               1.79     1.79     2.15     7.01    25.00
+table, other work            2.56     2.56     3.03    10.02    46.00
+folding, other work          2.69     2.69     2.95    10.51    54.00
+other work only              2.56     2.56     2.70    10.01    43.00

@@ -1,0 +1,34 @@
+$ gcc -O2 tiny.c -o tiny && cat price.txt
+x = 3 * 4
+y = price * x
+x = price * 12
+z = y + x
+w = z * z
+out z
+$ ./tiny fold same dead <price.txt
+names:
+  x1 = 3 * 4
+  y1 = price0 * x1
+  x2 = price0 * 12
+  z1 = y1 + x2
+  w1 = z1 * z1
+  out z1
+fold:
+  x1 = 12
+  y1 = price0 * 12
+  x2 = price0 * 12
+  z1 = y1 + x2
+  w1 = z1 * z1
+  out z1
+same:
+  x1 = 12
+  y1 = price0 * 12
+  x2 = y1
+  z1 = y1 + y1
+  w1 = z1 * z1
+  out z1
+dead:
+  x1 = 12
+  y1 = price0 * 12
+  z1 = y1 + y1
+  out z1

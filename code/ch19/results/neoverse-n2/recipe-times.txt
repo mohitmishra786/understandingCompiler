@@ -1,0 +1,12 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+step by step                12.23    12.15    12.47    41.43   189.00
+machine code                 7.70     7.68     7.78    26.10    53.00
+making it                 7284.05  6967.40  9142.60   558.27   421.00

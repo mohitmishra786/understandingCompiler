@@ -1,0 +1,11 @@
+$ gcc show.c -o show && ./show
+C    ticket  24 bytes: paid 0, price 8, used 16, seat 20
+C    sorted  16 bytes: paid 12, price 0, used 13, seat 8
+$ go run go/ticket.go | sed -n 1p
+Go   ticket  24 bytes: paid 0, price 8, used 16, seat 20
+$ rustc show.rs -A dead_code && ./show
+Rust Ticket  16 bytes: paid 12, price 0, used 13, seat 8
+Rust Fixed   24 bytes: paid 0, price 8, used 16, seat 20
+$ zig build-obj zig/ticket.zig && gcc show_zig.c ticket.o -o show && \
+    ./show
+Zig  Ticket  16 bytes: paid 12, price 0, used 13, seat 8

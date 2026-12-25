@@ -1,0 +1,15 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 rounds.c -o rounds && ./rounds
+round 1     386986 ns
+round 2      96491 ns
+round 3      88146 ns
+round 4      92563 ns
+round 5      96410 ns
+round 6      96403 ns
+median       96402 ns
+mean of the first 10     121905 ns, of all 94804 ns

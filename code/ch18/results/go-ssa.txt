@@ -1,0 +1,20 @@
+$ GOSSAFUNC=water+ go tool compile -p main water.go >ssa.txt
+$ sed -n '/^  b1:/,/^name/p' ssa.txt | sed '/^name/q' | grep -vE \
+    'DEAD|^name' | sed 's/^    ([^)]*)/   /'
+  b1:
+    v1 = InitMem <mem>
+    v6 = Arg <int32> {wet} (wet[int32])
+    v7 = Const32 <int32> [0] (dry[int32])
+    v8 = Const32 <int32> [10]
+    v9 = Sub32 <int32> v8 v6 (dry[int32])
+    v10 = Less32 <bool> v9 v7
+    v12 = Const32 <int32> [2]
+    If v10 -> b3 b2
+  b2: <- b1 b3
+    v11 = Phi <int32> v9 v7 (dry[int32])
+    v13 = Mul32 <int32> v11 v12
+    v14 = Copy <mem> v1
+    v15 = MakeResult <int32,mem> v13 v14
+    Ret v15
+  b3: <- b1
+    Plain -> b2

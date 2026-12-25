@@ -1,0 +1,16 @@
+$ gcc -O2 m.c c/state.c c/main.c -o state && ./state
+ready, not ready, 1.5
+$ readelf -x .rodata state | head -5
+
+Hex dump of section '.rodata':
+  0x00402000 01000200 6e6f7420 72656164 79002573 ....not ready.%s
+  0x00402010 2c202573 2c20252e 31660a00 00000000 , %s, %.1f......
+  0x00402020 00000000 0000e03f 00000000 00000040 .......?.......@
+$ objdump -d -M intel --no-show-raw-insn --disassemble=state_text \
+    state | sed -n '/<state_text>:/,/ret/p'
+0000000000401140 <state_text>:
+  401140:       test   edi,edi
+  401142:       mov    edx,0x402008
+  401147:       mov    eax,0x402004
+  40114c:       cmovne rax,rdx
+  401150:       ret

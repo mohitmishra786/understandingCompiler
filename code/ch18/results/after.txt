@@ -1,0 +1,15 @@
+$ opt -S -passes=mem2reg start.ll | sh ../common/ir.sh
+define i32 @water(i32 %wet) {
+entry:
+  %sub = sub nsw i32 10, %wet
+  %cmp = icmp slt i32 %sub, 0
+  br i1 %cmp, label %if.then, label %if.end
+
+if.then:
+  br label %if.end
+
+if.end:
+  %dry.0 = phi i32 [ 0, %if.then ], [ %sub, %entry ]
+  %mul = mul nsw i32 %dry.0, 2
+  ret i32 %mul
+}

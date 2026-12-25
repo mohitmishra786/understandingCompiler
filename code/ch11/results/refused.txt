@@ -1,0 +1,25 @@
+$ gcc -O2 -c c/loops.c -fopt-info-vec-missed 2>&1 | grep -v couldn | \
+    uniq
+c/loops.c:9:17: missed: not vectorized: no vectype for stmt: _4 = *_3;
+ scalar_type: const float
+c/loops.c:15:23: missed: no stmts to vectorize.
+c/loops.c:24:16: missed: statement clobbers memory: _5 = level (_4);
+c/loops.c:33:14: missed: not vectorized: unsupported use in stmt.
+$ clang -O2 -c c/loops.c -Rpass-analysis=loop-vectorize \
+    -fno-caret-diagnostics 2>&1 | sed 's/ .-R.*//'
+c/loops.c:9:13: remark: loop not vectorized: cannot prove it is safe to
+    reorder floating-point operations; allow reordering by specifying
+    '#pragma clang loop vectorize(enable)' before the loop or by
+    providing the compiler option '-ffast-math'
+c/loops.c:24:16: remark: loop not vectorized: call instruction cannot
+    be vectorized
+c/loops.c:24:16: remark: loop not vectorized: instruction cannot be
+    vectorized
+c/loops.c:32:5: remark: loop not vectorized: value that could not be
+    identified as reduction is used outside the loop
+c/loops.c:32:5: remark: loop not vectorized: loop induction variable
+    could not be identified
+c/loops.c:32:5: remark: loop not vectorized: Cannot vectorize
+    uncountable loop
+c/loops.c:32:5: remark: loop not vectorized: could not determine number
+    of loop iterations

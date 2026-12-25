@@ -1,0 +1,15 @@
+$ gcc -O2 show.c badge.c -o badge && ./badge grace
+Grace
+$ ./badge 'a name that is far too long for a badge'; echo exit $?
+Segmentation fault (core dumped)
+exit 139
+$ gcc -O2 -fstack-protector-strong show.c badge.c -o badge
+$ ./badge 'a name that is far too long for a badge'; echo exit $?
+*** stack smashing detected ***: terminated
+Aborted (core dumped)
+exit 134
+$ gcc -O2 -D_FORTIFY_SOURCE=3 show.c badge.c -o badge
+$ ./badge 'a name that is far too long for a badge'; echo exit $?
+*** buffer overflow detected ***: terminated
+Aborted (core dumped)
+exit 134

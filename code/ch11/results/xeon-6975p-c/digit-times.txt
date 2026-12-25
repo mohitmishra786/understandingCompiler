@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   abe2dfe3c8acae8bbd3a05e0dcc4785f190d3c25
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/digits.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+one digit at a time          3.68     3.59     3.80    14.06    60.01
+eight at once                1.29     1.29     1.40     5.04    20.01

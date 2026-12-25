@@ -1,0 +1,22 @@
+$ gcc -O2 main.c tools.c -o all && size all
+   text    data     bss     dec     hex filename
+   5049     472       8    5529    1599 all
+$ gcc -O2 -ffunction-sections -fdata-sections -c main.c tools.c
+$ size -A tools.o | grep -E 'text|rodata'
+.text                0      0
+.text.cut           10      0
+.text.measure       13      0
+.text.paint          4      0
+.text.polish         5      0
+.text.sample        40      0
+.rodata.samples   4000      0
+$ gcc main.o tools.o -Wl,--gc-sections -Wl,--print-gc-sections -o \
+    some 2>&1 | grep tools
+/usr/bin/ld: removing unused section '.text.cut' in file 'tools.o'
+/usr/bin/ld: removing unused section '.text.paint' in file 'tools.o'
+/usr/bin/ld: removing unused section '.text.polish' in file 'tools.o'
+/usr/bin/ld: removing unused section '.text.sample' in file 'tools.o'
+/usr/bin/ld: removing unused section '.rodata.samples' in file 'tools.o'
+$ size some
+   text    data     bss     dec     hex filename
+    814     456       8    1278     4fe some

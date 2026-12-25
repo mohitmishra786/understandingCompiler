@@ -1,0 +1,17 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 run.c c/bill.c -o run
+$ sh count.sh ./run old && sh count.sh ./run old
+./run old        40675477 instructions, hardware counter
+./run old        40675477 instructions, hardware counter
+$ sh count.sh ./run new
+./run new       160395498 instructions, hardware counter
+$ gcc -O2 bench.c c/bill.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+old                          0.37     0.37     0.38     1.26     2.03
+new                          0.46     0.46     0.47     1.57     8.02

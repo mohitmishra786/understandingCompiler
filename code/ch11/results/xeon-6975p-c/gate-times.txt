@@ -1,0 +1,21 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Clang 23.1.8
+Commit:   e6a8dabc3ec57d89d4d2e47f7f6b5fb40748f856
+Date:     2026-12-24
+
+$ clang -O2 -fno-vectorize bench.c c/gate.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+gate                         0.50     0.50     0.56     1.96     7.40
+gate_always                  0.54     0.53     0.56     2.10     8.40
+$ clang -O2 bench.c c/gate.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+gate                         0.56     0.56     0.60     2.18     8.14
+gate_always                  0.20     0.20     0.25     0.77     3.57
+$ clang -O2 -march=x86-64-v3 bench.c c/gate.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+gate                         0.10     0.10     0.13     0.39     1.17
+gate_always                  0.10     0.10     0.12     0.39     1.17

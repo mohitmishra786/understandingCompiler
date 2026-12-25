@@ -1,0 +1,11 @@
+$ gcc -O2 -c tax.c ship.c thanks.c shop.c
+$ ar rcs libshop.a tax.o ship.o thanks.o && ar t libshop.a
+tax.o
+ship.o
+thanks.o
+$ gcc shop.o -L. -lshop -o shop && ./shop
+190
+$ nm shop | grep -E ' (tax|ship|thanks)$'
+0000000000401160 T tax
+$ gcc -L. -lshop shop.o -o shop 2>&1 | grep undefined
+shop.c:(.text.startup+0xa): undefined reference to `tax'

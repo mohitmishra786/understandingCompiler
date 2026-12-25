@@ -1,0 +1,22 @@
+$ clang -fsyntax-only -Xclang -ast-dump water.c | sed -E 's/ \
+    0x[0-9a-f]+//g; s/ <[^L][^>]*>//g; s/ (line|col):[0-9:]+//g' | \
+    sed -n '/DeclStmt/,$p'
+    |-DeclStmt
+    | `-VarDecl used dry 'int' cinit
+    |   `-BinaryOperator 'int' '-'
+    |     |-IntegerLiteral 'int' 10
+    |     `-ImplicitCastExpr 'int' <LValueToRValue>
+    |       `-DeclRefExpr 'int' lvalue ParmVar 'wet' 'int'
+    |-IfStmt
+    | |-BinaryOperator 'int' '<'
+    | | |-ImplicitCastExpr 'int' <LValueToRValue>
+    | | | `-DeclRefExpr 'int' lvalue Var 'dry' 'int'
+    | | `-IntegerLiteral 'int' 0
+    | `-BinaryOperator 'int' '='
+    |   |-DeclRefExpr 'int' lvalue Var 'dry' 'int'
+    |   `-IntegerLiteral 'int' 0
+    `-ReturnStmt
+      `-BinaryOperator 'int' '*'
+        |-ImplicitCastExpr 'int' <LValueToRValue>
+        | `-DeclRefExpr 'int' lvalue Var 'dry' 'int'
+        `-IntegerLiteral 'int' 2

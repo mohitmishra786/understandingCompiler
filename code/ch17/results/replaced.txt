@@ -1,0 +1,9 @@
+$ gcc -O2 -fPIC -shared c/total.c -o libtotal.so
+$ gcc -O2 other.c -L. -ltotal -Wl,-rpath,. -o other && ./other
+140 380
+$ nm -D --defined-only libtotal.so
+0000000000001110 T rate
+0000000000001130 T total
+0000000000001170 T total_inside
+$ clang -O2 -fPIC -shared c/total.c -o libtotal.so && ./other
+380 380

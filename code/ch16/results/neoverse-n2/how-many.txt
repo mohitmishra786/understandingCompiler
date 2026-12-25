@@ -1,0 +1,16 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 draw.c -o draw && ./draw
+medians of the pools: 132844 and 135508 ns
+ samples   median right  minimum right    95% of the ratios
+       1          70.2%          71.7%      0.419 to 2.519
+       3          83.1%          68.9%      0.932 to 1.134
+       5          90.0%          63.2%      0.985 to 1.056
+      11          96.8%          56.2%      0.999 to 1.042
+      31          99.8%          60.2%      1.008 to 1.033
+     101         100.0%          74.2%      1.013 to 1.027
+     301         100.0%          82.3%      1.016 to 1.024

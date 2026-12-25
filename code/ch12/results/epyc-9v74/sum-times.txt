@@ -1,0 +1,12 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   99393e3143784c4303afb5dbe114baaaf2ede128
+Date:     2026-12-24
+
+$ gcc -O3 bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+plain                        0.07     0.07     0.13     none     none
+checked                      0.27     0.27     0.38     none     none
+wide                         0.14     0.14     0.15     none     none

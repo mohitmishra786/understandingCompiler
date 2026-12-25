@@ -1,0 +1,8 @@
+$ awk -v lines=4000 -v quoted=5 -f make.awk >plain.csv
+$ gcc -O2 count.c -o count && ./count plain.csv
+calls          32000
+characters    582350
+quotes          3410
+backslashes        0
+ends           32000
+others        546940

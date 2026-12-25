@@ -1,0 +1,12 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   fc6ceb0c0fd1a85a279e0d219b2801863a5aa4cc
+Date:     2026-12-25
+
+$ sh times.sh
+empty, static                   291    254    475
+empty, C library shared         427    373    542
+5,000 functions, one file       446    401    566
+5,000 shared, when needed       564    505    750
+5,000 shared, at the start     1138   1045   1310

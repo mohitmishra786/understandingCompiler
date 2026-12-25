@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/boxes.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+boxes                        2.29     2.29     2.30     8.05    15.29
+$ gcc -O2 -fprofile-generate bench.c c/boxes.c -o bench && ./bench | tail -1
+boxes                        5.60     5.59     5.70    19.31    93.29
+$ gcc -O2 -fprofile-use bench.c c/boxes.c -o bench && ./bench | tail -1
+boxes                        2.18     2.17     2.20     7.68    19.86

@@ -1,0 +1,6 @@
+$ GO111MODULE=on go build -gcflags=-m . 2>&1 | grep sensor.Celsius
+./station.go:12:34: inlining call to sensor.Celsius
+./station.go:20:21: inlining call to sensor.Celsius
+$ zig build-exe -O ReleaseFast station.zig
+$ nm station | grep -c celsius
+0

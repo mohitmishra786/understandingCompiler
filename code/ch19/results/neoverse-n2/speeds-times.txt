@@ -1,0 +1,11 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 -I ../common share.c -o share -lpthread
+$ ./share parts
+parts       7      7     21     21   all     21 ms
+$ ./share next
+next       11     11     11     11   all     11 ms

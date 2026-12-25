@@ -1,0 +1,16 @@
+$ gcc -O2 -fopt-info-inline-optimized-missed -c c/budget.c
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:23:12: missed:   not inlinable: line_key/3 -> point_key/2,
+    --param max-inline-insns-auto limit reached
+c/budget.c:22:12: missed:   not inlinable: line_key/3 -> point_key/2,
+    --param max-inline-insns-auto limit reached
+$ gcc -O3 -fopt-info-inline-optimized -c c/budget.c
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:17:12: optimized:  Inlining stir/1 into point_key/2.
+c/budget.c:22:12: optimized:  Inlined point_key/6 into line_key/3 which
+    now has time 54.000000 and size 46, net change of +25.
+c/budget.c:23:12: optimized:  Inlined point_key/2 into line_key/3 which
+    now has time 70.000000 and size 71, net change of -8.

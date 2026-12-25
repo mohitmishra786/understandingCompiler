@@ -1,0 +1,15 @@
+$ gcc -c header.c
+header.c:8:1: error: static assertion failed: "the format has 6 bytes"
+    8 | _Static_assert(sizeof(struct header) == 6, "the format has 6
+    bytes");
+      | ^~~~~~~~~~~~~~
+$ rustc --edition 2024 --crate-type=lib -A dead_code header.rs 2>&1 | \
+    sed -n 1,2p
+error[E0080]: evaluation panicked: the format has 6 bytes
+ --> header.rs:7:5
+$ zig build-obj header.zig 2>&1 | grep error
+header.zig:6:31: error: the format has 6 bytes
+$ go build header.go
+# command-line-arguments
+./header.go:10:16: 6 - unsafe.Sizeof(header{}) (constant -2 of type
+    uintptr) overflows uintptr

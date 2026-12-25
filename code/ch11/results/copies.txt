@@ -1,0 +1,9 @@
+$ gcc -O3 -c c/total.c
+$ nm total.o
+                 U __cpu_indicator_init
+                 U __cpu_model
+0000000000000000 i total
+0000000000000250 t total.avx2
+00000000000000d0 t total.avx512f
+0000000000000000 t total.default
+0000000000000000 W total.resolver

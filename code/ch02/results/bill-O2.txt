@@ -1,0 +1,17 @@
+$ gcc -g -O2 -DWITH_MAIN c/bill.c -o bill
+$ gdb -q -batch -x optimized.gdb ./bill
+Breakpoint 1 at 0x401160: file c/bill.c, line 6.
+
+Breakpoint 1, bill (hours=hours@entry=6, rate=rate@entry=40) at
+    c/bill.c:6
+6           int base = hours * rate;
+base = <optimized out>
+extra = <optimized out>
+total = <optimized out>
+9           return total;
+base = 240
+extra = 24
+total = 289
+0x... in main () at c/bill.c:16
+16          printf("%d\n", bill(6, 40));
+Value returned is $1 = 289

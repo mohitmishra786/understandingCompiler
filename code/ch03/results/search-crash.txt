@@ -1,0 +1,20 @@
+$ gcc -g -O1 crash.c c/search.c -o crash && ./crash
+250 is at 1
+Segmentation fault (core dumped)
+$ gcc -g -fsanitize=address crash.c c/search.c -o checked && \
+    ./checked 2>&1 | head -4
+250 is at 1
+=================================================================
+==1==ERROR: AddressSanitizer: global-buffer-overflow on address 0x...
+    at pc 0x... bp 0x... sp 0x...
+READ of size 4 at 0x... thread T0
+$ gdb -q -batch -x crash.gdb ./crash
+250 is at 1
+
+Program received signal SIGSEGV, Segmentation fault.
+find_broken (a=a@entry=0x402030 <prices>, size=size@entry=4,
+    key=key@entry=100) at c/search.c:10
+10              if (a[middle] == key)
+low    = 4611686018427387904
+high   = 18446744073709551615
+middle = 2305843009213693951

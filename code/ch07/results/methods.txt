@@ -1,0 +1,6 @@
+$ cat plain.names
+Program:Area(Port):Task`1[int]
+Program+<Area>d__0:MoveNext():this
+$ cat runtime.names
+Program:Area(Port):Task`1[int]
+Program:Area(Port):int

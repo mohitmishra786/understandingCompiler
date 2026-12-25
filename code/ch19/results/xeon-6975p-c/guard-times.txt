@@ -1,0 +1,20 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+call, plain                  1.09     1.09     1.09     5.04    13.31
+guard, plain                 0.58     0.57     0.59     3.07    13.31
+call, reduced                1.09     1.09     1.10     5.04    12.31
+guard, reduced               1.09     1.09     1.10     5.01    14.31
+$ clang -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+call, plain                  1.09     1.08     1.09     4.98    13.29
+guard, plain                 0.59     0.59     0.59     3.06    14.29
+call, reduced                1.09     1.08     1.09     4.99    12.29
+guard, reduced               1.09     1.09     1.09     4.99    14.29

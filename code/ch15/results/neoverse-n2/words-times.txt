@@ -1,0 +1,20 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ bash times.sh gcc
+gcc   -O0    3269 bytes  0.250 0.253 0.260
+gcc   -O1    2735 bytes  0.150 0.157 0.165
+gcc   -O2    2779 bytes  0.139 0.141 0.143
+gcc   -O3    2779 bytes  0.140 0.143 0.146
+gcc   -Os    2577 bytes  0.141 0.144 0.148
+gcc   -Oz    2577 bytes  0.140 0.144 0.148
+$ bash times.sh clang
+clang -O0    3654 bytes  0.269 0.274 0.279
+clang -O1    2896 bytes  0.137 0.142 0.148
+clang -O2    2900 bytes  0.137 0.141 0.147
+clang -O3    2944 bytes  0.136 0.141 0.148
+clang -Os    2866 bytes  0.135 0.139 0.144
+clang -Oz    2818 bytes  0.139 0.143 0.147

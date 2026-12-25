@@ -1,0 +1,26 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8ca4b79a0de8223c314a3c5efc86bf049d234634
+Date:     2026-12-24
+
+$ gcc -O2 -fno-unroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               4.74     4.15     7.82    18.21    39.07
+4096 numbers              3145.06  3143.75  3748.25 12321.81 28703.75
+$ gcc -O2 -funroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               2.22     2.22     4.09     8.85    42.19
+4096 numbers              3138.37  3137.81  4158.88 12289.31 17956.06
+$ clang -O2 -fno-unroll-loops bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               5.26     5.01     7.93    20.20    40.69
+4096 numbers              3145.87  3143.87  3891.13 12324.94 32798.94
+$ clang -O2 bench.c c/sum.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0 to 7 numbers               6.26     6.13    10.43    23.96    40.47
+4096 numbers              3141.69  3140.94  3784.44 12303.38 19490.25

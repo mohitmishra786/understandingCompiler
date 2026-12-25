@@ -1,0 +1,10 @@
+$ go build -gcflags=-m=2 tariff.go 2>&1 | grep -oE 'cannot inline \
+    letter.*'
+cannot inline letter.price: function too complex: cost 82 exceeds
+    budget 80
+$ go build -pgo=cpu.pprof -gcflags=-m=2 tariff.go 2>&1 | grep -oE \
+    'PGO.*|can inline letter.price with cost [0-9]+|inlining call to \
+    letter.*'
+PGO devirtualizing interface call t.price to letter.price
+can inline letter.price with cost 82
+inlining call to letter.price

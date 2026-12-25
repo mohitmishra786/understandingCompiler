@@ -1,0 +1,13 @@
+$ clang -O2 -fno-unroll-loops -g count.c c/dot.c -o count
+$ valgrind --tool=cachegrind --cachegrind-out-file=cg.out ./count \
+    1000 2>&1 | tail -1
+==1== I refs:        12,437,136
+$ cg_annotate cg.out | awk '/ source file:/ {on = /dot.c/} on' | sed \
+    -n '/float dot/,/}/p'
+        .          float dot(const float *a, const float *b, long count)
+    1,000  (0.0%)  {
+        .              float sum = 0;
+6,146,000 (49.4%)      for (long i = 0; i < count; i++)
+6,144,000 (49.4%)          sum += a[i] * b[i];
+    1,000  (0.0%)      return sum;
+        .          }

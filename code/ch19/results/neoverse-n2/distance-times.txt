@@ -1,0 +1,17 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 -I ../common distance.c -o distance -lpthread
+$ lscpu | grep -E '^(CPU\(s\)|Thread|Core|Socket|NUMA node\(s\))'
+CPU(s):                                  4
+Thread(s) per core:                      1
+Core(s) per cluster:                     4
+Socket(s):                               -
+NUMA node(s):                            1
+$ ./distance
+from 0 to 1:  128.2 ns
+from 0 to 2:  117.5 ns
+from 0 to 3:  151.2 ns

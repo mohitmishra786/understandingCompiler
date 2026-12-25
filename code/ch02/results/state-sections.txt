@@ -1,0 +1,9 @@
+$ gcc -O2 -c c/state.c -o state.o
+$ readelf -SW state.o | cut -c1-24,42-72 | sed -n '3,4p;6p;8,11p'
+Section Headers:
+  [Nr] Name             Address          Off    Size
+  [ 1] .text            0000000000000000 000040 00002d
+  [ 3] .data            0000000000000000 00006d 000000
+  [ 4] .bss             0000000000000000 00006d 000000
+  [ 5] .rodata.str1.1   0000000000000000 00006d 000010
+  [ 6] .rodata.cst8     0000000000000000 000080 000008

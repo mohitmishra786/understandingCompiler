@@ -1,0 +1,16 @@
+$ clang -E -P water.c
+int water(int wet)
+{
+    int dry = 10 - wet;
+    if (dry < 0)
+        dry = 0;
+    return dry * 2;
+}
+$ clang -fsyntax-only -Xclang -dump-tokens water.c 2>&1 | sed \
+    's/Loc=.*//' | sed -n '9,14p'
+identifier       'dry'
+equal            '='
+numeric_constant '10'
+minus            '-'
+identifier       'wet'
+semi             ';'

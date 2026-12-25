@@ -1,0 +1,13 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/customers.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+100, together                0.41     0.38     0.42     1.59     7.20
+100, split                   0.38     0.35     0.40     1.45     7.20
+1000000, together            3.71     3.54     4.28    14.05     7.00
+1000000, split               0.34     0.34     0.37     1.33     7.00

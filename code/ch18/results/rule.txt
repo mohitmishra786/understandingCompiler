@@ -1,0 +1,11 @@
+$ gcc -O2 every.c -o every && ./every
+128 of 256 are wrong
+$ opt -S -passes=instsimplify half.ll | sed -n '/^define/,/^}/p'
+define i8 @promised(i8 %x) {
+  ret i8 %x
+}
+define i8 @wraps(i8 %x) {
+  %twice = mul i8 %x, 2
+  %half = sdiv i8 %twice, 2
+  ret i8 %half
+}

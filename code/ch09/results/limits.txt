@@ -1,0 +1,17 @@
+$ g++ -std=c++20 -c steps.cc 2>&1 | grep -A2 limit
+steps.cc:4:5: error: ‘constexpr’ loop iteration count exceeds limit of
+    262144 (use ‘-fconstexpr-loop-limit=’ to increase the limit)
+    4 |     for (long i = 0; i < n; i++)
+      |     ^~~
+$ clang++ -std=c++20 -c steps.cc 2>&1 | grep -A2 limit
+steps.cc:5:9: note: constexpr evaluation hit maximum step limit;
+    possible infinite loop?
+    5 |         total += i & 1;
+      |         ^
+$ rustc --crate-type=lib steps.rs 2>&1 | head -2
+error: constant evaluation is taking a long time
+  --> steps.rs:3:5
+$ zig build-obj steps.zig 2>&1 | grep -E 'error|raise'
+steps.zig:4:5: error: evaluation exceeded 1000 backwards branches
+steps.zig:4:5: note: use @setEvalBranchQuota() to raise the branch
+    limit from 1000

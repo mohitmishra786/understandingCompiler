@@ -1,0 +1,24 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/sunny.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc -O0 -Og -O1 -O2 -O3 -Os -Oz
+gcc -O0, 96 bytes            1.25     1.25     1.33     none     none
+gcc -Og, 57 bytes            0.79     0.77     0.88     none     none
+gcc -O1, 61 bytes            0.45     0.45     0.67     none     none
+gcc -O2, 69 bytes            0.51     0.51     0.70     none     none
+gcc -O3, 209 bytes           0.08     0.08     0.17     none     none
+gcc -Os, 33 bytes            0.55     0.55     0.78     none     none
+gcc -Oz, 32 bytes            0.55     0.55     0.63     none     none
+$ bash times.sh clang -O0 -O1 -O2 -O3 -Os -Oz
+clang -O0, 82 bytes          1.20     1.19     1.35     none     none
+clang -O1, 43 bytes          0.46     0.46     0.61     none     none
+clang -O2, 200 bytes         0.07     0.07     0.07     none     none
+clang -O3, 200 bytes         0.07     0.07     0.07     none     none
+clang -Os, 39 bytes          0.46     0.46     0.54     none     none
+clang -Oz, 37 bytes          0.55     0.55     0.66     none     none

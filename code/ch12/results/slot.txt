@@ -1,0 +1,16 @@
+$ gcc -O0 show.c c/slot.c -o show && ./show
+          27  slot  7  safe 7
+         -27  slot  7  safe 7
+ -2147483648  slot  0  safe 8
+$ gcc -O1 show.c c/slot.c -o show && ./show
+          27  slot  7  safe 7
+         -27  slot  7  safe 7
+ -2147483648  slot -8  safe 8
+$ gcc -O2 show.c c/slot.c -o show && ./show
+          27  slot  7  safe 7
+         -27  slot  7  safe 7
+ -2147483648  slot  8  safe 8
+$ gcc -O2 -fwrapv show.c c/slot.c -o show && ./show
+          27  slot  7  safe 7
+         -27  slot  7  safe 7
+ -2147483648  slot  0  safe 8

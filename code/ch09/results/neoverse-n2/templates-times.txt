@@ -1,0 +1,14 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   1ac0285e91d6f8adc5cb741b5bdd262d55383219
+Date:     2026-12-24
+
+$ sh build.sh
+ms        numbers      old      new
+g++           256      160       92
+clang++       256      120       72
+g++          1000      677      109
+clang++      1000      484       94
+g++          4000     5712      252
+clang++      4000     3668      289

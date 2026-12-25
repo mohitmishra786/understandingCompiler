@@ -1,0 +1,17 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/every.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+step 1                       0.41     0.39     0.43     1.40     5.00
+step 2                       0.49     0.46     0.51     1.64     5.00
+step 4                       0.72     0.70     0.73     2.42     5.00
+step 8                       1.39     1.38     1.42     4.69     5.00
+step 16                      2.89     2.83     2.99     9.73     5.00
+step 32                      2.76     2.38     3.11     9.34     5.00
+step 64                      1.70     1.66     1.91     5.73     5.00
+step 128                     1.86     1.82     1.93     6.22     5.00

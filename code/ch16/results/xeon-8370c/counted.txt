@@ -1,0 +1,17 @@
+CPU:      Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   54388f2ef25874c878e6eb4eca1b7ae2df95c65f
+Date:     2026-12-25
+
+$ gcc -O2 run.c c/bill.c -o run
+$ sh count.sh ./run old && sh count.sh ./run old
+./run old       180533102 instructions, Cachegrind
+./run old       180533102 instructions, Cachegrind
+$ sh count.sh ./run new
+./run new       200533102 instructions, Cachegrind
+$ gcc -O2 bench.c c/bill.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+old                          0.77     0.76     0.80     none     none
+new                          0.77     0.77     0.79     none     none

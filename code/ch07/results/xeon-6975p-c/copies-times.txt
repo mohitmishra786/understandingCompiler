@@ -1,0 +1,18 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   a29a7a5662237e373a2052e6fea189ad9764d206
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/row.c -o bench && ./bench
+closest memory for code: 64K
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+256 places in turn          10.13     9.23    10.99    38.89   188.01
+the same place               8.35     7.25     8.79    31.96   187.01
+$ gcc -O2 -fno-tree-vectorize -DCOPY bench.c c/row.c -o bench && ./bench
+closest memory for code: 64K
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+256 places in turn          10.94    10.72    11.23    42.08   186.02
+the same place               8.50     8.20     9.19    32.66   185.01

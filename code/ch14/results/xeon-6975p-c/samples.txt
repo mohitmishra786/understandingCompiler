@@ -1,0 +1,19 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ cd by-samples && sh samples.sh
+field_length:2189:0
+ 1: 222
+ 3: 189
+ 4: 372
+ 5: 680
+ 6: 32
+ 9: 597
+ 12: 97
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+no profile                   1.41     1.39     1.44     5.43    15.28
+samples                      1.36     1.35     1.42     5.27    16.16

@@ -1,0 +1,12 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   abe2dfe3c8acae8bbd3a05e0dcc4785f190d3c25
+Date:     2026-12-24
+
+$ gcc show.c -o show && ./show
+sse2       yes
+sse4.2     yes
+avx        yes
+avx2       yes
+avx512f    yes

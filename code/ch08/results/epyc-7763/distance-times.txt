@@ -1,0 +1,24 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   1660062a05d71d59ea98a1428e36043b8a0240b4
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/walk.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+16 KB                        1.24     1.24     1.27     none     none
+32 KB                        1.26     1.24     1.30     none     none
+64 KB                        3.74     3.73     3.75     none     none
+128 KB                       3.74     3.73     3.78     none     none
+256 KB                       3.77     3.76     4.06     none     none
+512 KB                       7.43     7.37     7.87     none     none
+1024 KB                     14.12    14.03    14.31     none     none
+2048 KB                     15.77    15.69    16.08     none     none
+4096 KB                     16.55    16.40    16.67     none     none
+8192 KB                     17.51    17.37    18.09     none     none
+16384 KB                    25.80    22.94    44.80     none     none
+32768 KB                    87.98    62.04   112.80     none     none
+65536 KB                   110.71   102.82   118.72     none     none
+131072 KB                  116.66   113.92   119.86     none     none
+262144 KB                  125.23   120.09   139.89     none     none

@@ -1,0 +1,22 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-if-conversion -fno-if-conversion2 -fno-tree-loop-if-convert bench.c c/tree.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10 levels                    1.29     1.26     1.33     none     none
+14 levels                    1.15     1.09     1.17     none     none
+18 levels                    1.06     1.02     1.10     none     none
+22 levels                    1.06     1.01     1.08     none     none
+26 levels                    1.10     1.07     1.12     none     none
+$ gcc -O2 -fno-tree-vectorize bench.c c/tree.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+10 levels                    1.06     1.05     1.08     none     none
+14 levels                    1.26     1.25     1.82     none     none
+18 levels                    1.40     1.39     1.41     none     none
+22 levels                    1.57     1.57     1.61     none     none
+26 levels                    1.85     1.84     1.87     none     none

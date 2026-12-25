@@ -1,0 +1,20 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+call, plain                  0.70     0.69     0.73     2.67    10.32
+guard, plain                 0.70     0.68     0.71     2.63    11.32
+call, reduced                1.79     1.78    18.16     6.35     8.32
+guard, reduced               0.66     0.63     0.69     2.52    11.32
+$ clang -O2 bench.c c/*.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+call, plain                  0.70     0.70     0.71     2.67    10.29
+guard, plain                 0.67     0.65     0.68     2.56    11.30
+call, reduced                1.79     1.78     1.79     6.35     8.29
+guard, reduced               0.70     0.70     0.78     2.67    10.30

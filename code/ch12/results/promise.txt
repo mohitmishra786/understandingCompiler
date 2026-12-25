@@ -1,0 +1,13 @@
+$ gcc -O0 show.c c/normalize.c -o show && ./show
+restrict  1 8 12 16
+plain     1 8 12 16
+by value  1 2 3 4
+$ gcc -O2 show.c c/normalize.c -o show && ./show
+restrict  1 2 3 4
+plain     1 8 12 16
+by value  1 2 3 4
+$ rustc --crate-type=lib wrong/normalize.rs 2>&1 | head -3
+error[E0502]: cannot borrow `*row` as mutable because it is also
+    borrowed as immutable
+ --> wrong/normalize.rs:9:5
+  |

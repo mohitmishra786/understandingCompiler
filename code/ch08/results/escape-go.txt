@@ -1,0 +1,8 @@
+$ go build -gcflags=-m go/points.go 2>&1 | grep -E 'heap|escape'
+go/points.go:10:7: &point{...} does not escape
+go/points.go:16:2: moved to heap: p
+go/points.go:25:16: make([]byte, 64) does not escape
+go/points.go:31:16: make([]byte, 100000) escapes to heap
+go/points.go:39:9: "wrong number" escapes to heap
+go/points.go:41:13: ... argument does not escape
+go/points.go:41:14: "ok" escapes to heap

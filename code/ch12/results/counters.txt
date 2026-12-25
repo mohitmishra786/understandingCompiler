@@ -1,0 +1,14 @@
+$ gcc -O3 -c c/twice.c -fopt-info-vec-optimized
+c/twice.c:7:27: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+c/twice.c:7:27: optimized: epilogue loop vectorized using 8 byte
+    vectors and unroll factor 2
+c/twice.c:23:26: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+c/twice.c:23:26: optimized: epilogue loop vectorized using 8 byte
+    vectors and unroll factor 2
+$ gcc -O3 -fwrapv -c c/twice.c -fopt-info-vec-optimized
+c/twice.c:23:26: optimized: loop vectorized using 16 byte vectors and
+    unroll factor 4
+c/twice.c:23:26: optimized: epilogue loop vectorized using 8 byte
+    vectors and unroll factor 2

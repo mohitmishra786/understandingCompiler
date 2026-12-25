@@ -1,0 +1,27 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   6fefdc1bf66406b531618c70dfbaec2c5c589631
+Date:     2026-12-25
+
+$ awk -v n=9 -f make.awk >flat.c && gcc -w flat.c -o flat && ./flat
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+$ bash times.sh gcc 200
+gcc -O1, 27 kB               8.87     8.86     9.26     none     none
+gcc -O2, 28 kB               9.22     9.16     9.51     none     none
+gcc -O3, 29 kB               6.91     6.86     8.47     none     none
+gcc -Os, 22 kB               9.31     9.26     9.37     none     none
+gcc -Oz, 21 kB               9.51     9.46     9.57     none     none
+$ bash times.sh gcc 20000
+gcc -O1, 2548 kB            27.40    26.62    29.37     none     none
+gcc -O2, 2547 kB            27.78    27.13    28.62     none     none
+gcc -O3, 2599 kB            13.43    13.38    15.03     none     none
+gcc -Os, 1988 kB            25.86    25.20    27.80     none     none
+gcc -Oz, 1968 kB            25.97    25.03    27.44     none     none
+$ bash times.sh clang 20000
+clang -O1, 3282 kB          32.10    31.29    32.97     none     none
+clang -O2, 3121 kB          13.71    13.66    15.82     none     none
+clang -O3, 3121 kB          13.64    13.56    15.13     none     none
+clang -Os, 3233 kB          21.93    21.51    24.06     none     none
+clang -Oz, 2316 kB          26.05    25.38    27.83     none     none

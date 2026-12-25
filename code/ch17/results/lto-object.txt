@@ -1,0 +1,11 @@
+$ gcc -O2 -flto -c tax.c
+$ size -A tax.o | awk '$1 == ".text" { print $1, $2 }'
+.text 0
+$ size -A tax.o | grep -c lto
+15
+$ nm tax.o
+00000000 T tax
+$ clang -O2 -flto -c tax.c -o bc.o && od -A d -t x1z -N 16 bc.o | \
+    head -1
+0000000 42 43 c0 de 35 14 00 00 05 00 00 00 62 0c 30 24 
+    >BC..5.......b.0$<

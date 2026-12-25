@@ -1,0 +1,18 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   97bcc79ca21cdf253e6d6245316c327f1674d38c
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/phases.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+phase 1                      0.59     0.59     0.59     2.00     5.00
+phase 2                      0.45     0.45     0.46     1.53     5.00
+both                         1.04     1.04     1.04     3.53    10.01
+$ gcc -O3 bench.c c/phases.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+phase 1                      0.59     0.59     0.61     2.00     5.00
+phase 2                      0.29     0.29     0.30     1.00     1.76
+both                         0.88     0.88     0.89     3.00     6.76

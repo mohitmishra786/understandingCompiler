@@ -1,0 +1,12 @@
+$ sh count.sh gcc
+gcc    8 values:  0 written,  0 read back
+gcc   12 values:  0 written,  0 read back
+gcc   14 values:  0 written,  0 read back
+gcc   16 values:  1 written,  1 read back
+gcc   20 values:  5 written,  5 read back
+gcc   24 values:  9 written,  9 read back
+gcc   28 values: 13 written, 13 read back
+gcc   32 values: 17 written, 17 read back
+$ sh count.sh clang | tail -2
+clang 28 values: 13 written, 13 read back
+clang 32 values: 17 written, 17 read back

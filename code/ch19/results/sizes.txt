@@ -1,0 +1,8 @@
+$ sh sizes.sh gcc
+153  tax=EXPAND digits=CALL pad=EXPAND total=EXPAND
+233  tax=CALL digits=EXPAND pad=EXPAND total=CALL
+163  by the rules of the compiler
+$ sh sizes.sh clang
+172  tax=EXPAND digits=CALL pad=EXPAND total=EXPAND
+245  tax=CALL digits=EXPAND pad=EXPAND total=CALL
+180  by the rules of the compiler

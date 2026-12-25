@@ -1,0 +1,13 @@
+$ gdb --version | head -1
+GNU gdb (Debian 16.3-1) 16.3
+$ lldb --version
+lldb version 23.1.8 (https://github.com/llvm/llvm-project revision
+    8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+  clang revision 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3
+  llvm revision 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3
+$ valgrind --version
+valgrind-3.24.0
+$ perf --version
+perf version 6.12.122
+$ objdump --version | head -1
+GNU objdump (GNU Binutils for Debian) 2.44

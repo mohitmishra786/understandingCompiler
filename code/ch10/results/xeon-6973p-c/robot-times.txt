@@ -1,0 +1,12 @@
+CPU:      Intel(R) Xeon(R) 6973P-C, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 bench.c c/robot.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+grouped                      0.61     0.61     0.67     none     none
+a pattern of 16              1.16     1.15     1.18     none     none
+random                       6.68     6.68     6.76     none     none

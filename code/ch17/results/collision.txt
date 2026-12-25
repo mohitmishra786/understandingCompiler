@@ -1,0 +1,9 @@
+$ gcc -c shop.c logbook.c storage.c
+$ gcc shop.o logbook.o storage.o -o shop 2>&1 | grep multiple
+storage.c:(.text+0x0): multiple definition of `level';
+    logbook.o:logbook.c:(.text+0x0): first defined here
+$ ar rcs liblogbook.a logbook.o && ar rcs libstorage.a storage.o
+$ gcc shop.o -L. -llogbook -lstorage -o shop && ./shop
+level 3
+$ gcc shop.o -L. -lstorage -llogbook -o shop && ./shop
+level 80

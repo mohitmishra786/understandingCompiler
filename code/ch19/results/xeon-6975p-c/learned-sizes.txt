@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Clang 23.1.8
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ sh libraries.sh
+library     rules  learned
+Lua        142184   142236  +0.04%
+zlib        34144    34164  +0.06%
+SQLite     532248   527868  -0.82%

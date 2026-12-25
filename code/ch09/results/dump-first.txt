@@ -1,0 +1,40 @@
+$ gcc -O2 -fdump-tree-gimple -c c/parking.c
+$ cat *.gimple
+int parking (int minutes)
+{
+  int D.2972;
+  int free;
+  int cents_per_hour;
+  int cents;
+  int paid;
+
+  free = 15;
+  cents_per_hour = 240;
+  cents = cents_per_hour / 60;
+  paid = minutes - free;
+  D.2972 = paid * cents;
+  return D.2972;
+}
+
+
+int minutes_per_week ()
+{
+  int D.2976;
+  int hours;
+  int day;
+  int week;
+
+  hours = 24;
+  day = hours * 60;
+  week = day * 7;
+  if (week > 10000) goto <D.2974>; else goto <D.2975>;
+  <D.2974>:
+  D.2976 = week;
+  // predicted unlikely by early return (on trees) predictor.
+  return D.2976;
+  <D.2975>:
+  D.2976 = 0;
+  return D.2976;
+}
+
+

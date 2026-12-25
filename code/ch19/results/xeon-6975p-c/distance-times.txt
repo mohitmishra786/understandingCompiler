@@ -1,0 +1,17 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: GCC 16.2.0
+Commit:   8f54b5c1514f3879f7a63a97393602d1bc1c62c4
+Date:     2026-12-25
+
+$ gcc -O2 -I ../common distance.c -o distance -lpthread
+$ lscpu | grep -E '^(CPU\(s\)|Thread|Core|Socket|NUMA node\(s\))'
+CPU(s):                                  4
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+NUMA node(s):                            1
+$ ./distance
+from 0 to 1:   69.7 ns
+from 0 to 2:   25.0 ns
+from 0 to 3:   69.8 ns

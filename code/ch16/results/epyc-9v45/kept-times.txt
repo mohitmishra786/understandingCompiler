@@ -1,0 +1,18 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   09b4518b2fa95e5a9ca6d2e622dc7691ab78f801
+Date:     2026-12-25
+
+$ gcc -O2 bench.c c/kept.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+naive                        0.00     0.00     0.00     none     none
+used                         0.12     0.12     0.33     none     none
+hidden                       1.50     1.48     1.79     none     none
+$ clang -O2 bench.c c/kept.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+naive                        0.00     0.00     0.00     none     none
+used                         0.25     0.25     0.35     none     none
+hidden                       1.55     1.54     2.10     none     none

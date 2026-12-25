@@ -1,0 +1,3 @@
+# -Os keeps the loops short. Each function in a section of its own lets the linker
+# drop the one that nobody calls. Neither of the two is enough alone.
+-Os -ffunction-sections -Wl,--gc-sections

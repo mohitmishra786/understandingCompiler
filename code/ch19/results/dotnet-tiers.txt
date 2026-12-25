@@ -1,0 +1,4 @@
+$ grep -o 'Boxes:Full.*IL size.*' jit.txt
+Boxes:Full(int) [Tier0, IL size=8, code size=45]
+Boxes:Full(int) [Instrumented Tier0, IL size=8, code size=29]
+Boxes:Full(int) [Tier1, IL size=8, code size=22]

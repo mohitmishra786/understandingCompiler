@@ -1,0 +1,29 @@
+$ cat registers.gdb
+set confirm off
+break bill
+run
+disassemble bill
+info registers rdi rsi
+finish
+$ gdb -q -batch -x registers.gdb ./bill
+Breakpoint 1 at 0x401160: file c/bill.c, line 6.
+
+Breakpoint 1, bill (hours=hours@entry=6, rate=rate@entry=40) at
+    c/bill.c:6
+6           int base = hours * rate;
+Dump of assembler code for function bill:
+=> 0x... <+0>:     imul   %esi,%edi
+   0x... <+3>:     movslq %edi,%rax
+   0x... <+6>:     mov    %edi,%edx
+   0x... <+8>:     imul   $0x...,%rax,%rax
+   0x... <+15>:    sar    $0x1f,%edx
+   0x... <+18>:    sar    $0x22,%rax
+   0x... <+22>:    sub    %edx,%eax
+   0x... <+24>:    lea    0x19(%rdi,%rax,1),%eax
+   0x... <+28>:    ret
+End of assembler dump.
+rdi            0x6                 6
+rsi            0x28                40
+0x... in main () at c/bill.c:16
+16          printf("%d\n", bill(6, 40));
+Value returned is $1 = 289

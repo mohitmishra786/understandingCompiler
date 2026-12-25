@@ -1,0 +1,11 @@
+CPU:      Intel(R) Xeon(R) 6975P-C, 4 CPUs
+System:   Linux 7.0.0-1018-aws, x86_64
+Compiler: Clang 23.1.8
+Commit:   a455d745dd7b041d10b2d945645e5068c1f33593
+Date:     2026-12-25
+
+$ clang++ -std=c++20 -O2 bench.cc cpp/tariff.cc -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+any tariff                   1.03     1.03     1.13     4.04    13.03
+letters                      0.11     0.11     0.11     0.46     2.16

@@ -1,0 +1,36 @@
+CPU:      AMD EPYC 7763 64-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   8b071766057ef06b0f084b786e9ffa659f496b33
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize -fno-if-conversion -fno-if-conversion2 -fno-tree-loop-if-convert bench.c c/freight.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0% heavy                     0.63     0.58     0.65     none     none
+10% heavy                    1.07     1.06     1.12     none     none
+20% heavy                    1.70     1.68     1.79     none     none
+30% heavy                    2.50     2.46     2.68     none     none
+40% heavy                    3.42     3.37     3.45     none     none
+50% heavy                    3.89     3.84     3.92     none     none
+60% heavy                    3.45     3.42     3.69     none     none
+70% heavy                    2.66     2.64     3.31     none     none
+80% heavy                    1.95     1.93     2.44     none     none
+90% heavy                    1.32     1.30     1.37     none     none
+100% heavy                   0.52     0.47     0.59     none     none
+50% heavy, sorted            0.58     0.54     0.62     none     none
+$ gcc -O2 -fno-tree-vectorize bench.c c/freight.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+0% heavy                     0.63     0.62     0.64     none     none
+10% heavy                    0.63     0.62     0.64     none     none
+20% heavy                    0.63     0.62     0.64     none     none
+30% heavy                    0.63     0.62     0.64     none     none
+40% heavy                    0.63     0.62     0.68     none     none
+50% heavy                    0.63     0.62     0.66     none     none
+60% heavy                    0.63     0.62     0.66     none     none
+70% heavy                    0.63     0.62     0.66     none     none
+80% heavy                    0.63     0.62     0.71     none     none
+90% heavy                    0.63     0.62     0.63     none     none
+100% heavy                   0.63     0.62     0.64     none     none
+50% heavy, sorted            0.63     0.62     0.65     none     none

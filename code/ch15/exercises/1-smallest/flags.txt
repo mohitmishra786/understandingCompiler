@@ -1,0 +1,2 @@
+# Exercise 1: the code of menu.c must fit into 1,110 bytes. Find the flags.
+-O3 -funroll-loops

@@ -1,0 +1,17 @@
+$ gcc -O2 tour.c -o plain && gcc -O2 -g tour.c -o tables
+$ size plain tables
+   text    data     bss     dec     hex filename
+   1242     544       8    1794     702 plain
+   1242     544       8    1794     702 tables
+$ ls -l plain tables | awk '{ print $5, $9 }'
+15720 plain
+18576 tables
+$ readelf -SW tables | grep -oE '[.]debug[a-z_]*'
+.debug_aranges
+.debug_info
+.debug_abbrev
+.debug_line
+.debug_str
+.debug_line_str
+.debug_loclists
+.debug_rnglists

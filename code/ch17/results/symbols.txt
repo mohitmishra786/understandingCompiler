@@ -1,0 +1,16 @@
+$ gcc -O2 -c shop.c && nm shop.o
+0000000000000000 t discount
+0000000000000000 R greeting
+0000000000000004 D open_hours
+0000000000000030 T pay
+                 U puts
+0000000000000000 d secret
+0000000000000020 W tip
+0000000000000000 B visitors
+$ size -A shop.o | grep -E 'text|data|bss'
+.text               94      0
+.data                8      0
+.bss              4000      0
+.rodata              6      0
+$ ls -l shop.o | awk '{ print $5 }'
+1832

@@ -1,0 +1,18 @@
+CPU:      AMD EPYC 9V74 80-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0, Clang 23.1.8
+Commit:   99393e3143784c4303afb5dbe114baaaf2ede128
+Date:     2026-12-24
+
+$ gcc -O3 bench.c c/twice.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+int, <=                      0.07     0.07     0.10     none     none
+unsigned, <=                 0.29     0.29     0.37     none     none
+size_t, <                    0.07     0.07     0.13     none     none
+$ clang -O2 bench.c c/twice.c -o bench && ./bench
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+int, <=                      0.07     0.07     0.13     none     none
+unsigned, <=                 0.07     0.07     0.13     none     none
+size_t, <                    0.07     0.07     0.13     none     none

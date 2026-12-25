@@ -1,0 +1,18 @@
+CPU:      AMD EPYC 9V45 96-Core Processor, 4 CPUs
+System:   Linux 7.0.0-1020-azure, x86_64
+Compiler: GCC 16.2.0
+Commit:   a29a7a5662237e373a2052e6fea189ad9764d206
+Date:     2026-12-24
+
+$ gcc -O2 -fno-tree-vectorize bench.c c/row.c -o bench && ./bench
+closest memory for code: 32K
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+256 places in turn          13.36    13.07    13.60     none     none
+the same place               6.57     6.49     6.70     none     none
+$ gcc -O2 -fno-tree-vectorize -DCOPY bench.c c/row.c -o bench && ./bench
+closest memory for code: 32K
+                           median      min      max   cycles   instr.
+                               ns       ns       ns   median   median
+256 places in turn          14.38    14.15    14.92     none     none
+the same place               6.33     6.32     6.54     none     none

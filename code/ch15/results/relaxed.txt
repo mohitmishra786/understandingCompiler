@@ -1,0 +1,14 @@
+$ gcc -O2 show.c c/mean.c -o show && ./show
+mean 21
+$ gcc -O2 -ffast-math show.c c/mean.c -o show && ./show
+mean nan
+$ clang -O2 -ffast-math show.c c/mean.c -o show && ./show
+c/mean.c:10:14: warning: use of NaN is undefined behavior due to the
+    currently enabled floating-point options [-Wnan-infinity-disabled]
+   10 |         if (!isnan(reading[i])) {
+      |              ^~~~~~~~~~~~~~~~~
+/usr/include/math.h:980:20: note: expanded from macro 'isnan'
+  980 | #  define isnan(x) __builtin_isnan (x)
+      |                    ^~~~~~~~~~~~~~~~~~~
+1 warning generated.
+mean 21

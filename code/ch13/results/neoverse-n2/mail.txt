@@ -1,0 +1,9 @@
+CPU:      Neoverse-N2, 4 CPUs
+System:   Linux 7.0.0-1020-azure, aarch64
+Compiler: GCC 16.2.0
+Commit:   b0bc98fe86e4f1158ea1144bcd37fad42c113497
+Date:     2026-12-24
+
+$ gcc -O2 meet.c c/mail.c -o meet -lpthread && ./meet
+relaxed          no mail  5427558   500  4543628   0    28814
+release, acquire no mail  4998007   500  5001993   0        0

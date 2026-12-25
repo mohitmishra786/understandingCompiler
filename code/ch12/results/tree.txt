@@ -1,0 +1,12 @@
+$ g++ -O0 wrong/tree.cc -o tree && ./tree
+3 nodes
+$ g++ -O2 wrong/tree.cc -o tree && ./tree || echo status $?
+Segmentation fault (core dumped)
+status 139
+$ g++ -O2 -fno-delete-null-pointer-checks wrong/tree.cc -o tree && \
+    ./tree
+3 nodes
+$ g++ -O2 -Wall -Wextra -fno-diagnostics-show-caret -c wrong/tree.cc
+wrong/tree.cc: In member function ‘int node::size() const’:
+wrong/tree.cc:11:5: warning: ‘nonnull’ argument ‘this’ compared to NULL
+    [-Wnonnull-compare]

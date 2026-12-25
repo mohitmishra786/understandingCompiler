@@ -1,0 +1,4 @@
+$ gcc -O2 -Wall -Wextra -c wrong/fits.c
+$ clang -O2 -fno-caret-diagnostics -c wrong/fits.c
+wrong/fits.c:7:21: warning: pointer comparison always evaluates to
+    false [-Wtautological-compare]

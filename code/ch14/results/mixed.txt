@@ -1,0 +1,6 @@
+$ zig build-exe -O ReleaseFast -lc warmest.zig sensor.c
+$ nm warmest | grep -c ' celsius$'
+1
+$ zig build-exe -O ReleaseFast -lc -flto warmest.zig sensor.c
+$ nm warmest | grep -c ' celsius$'
+0
